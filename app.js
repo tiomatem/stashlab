@@ -20,7 +20,7 @@ de: {
   langLabel: 'Sprache', navLabel: 'Werke', footLabel: 'Fußzeile', noteLabel: 'Hinweise', logoAlt: 'stashlab Logo', cue: 'Zu den Werken',
   status: { ok: 'Verfügbar', soon: 'Bald', wip: 'In Arbeit' }, cta: 'Laden', more: 'Details', less: 'Weniger', install: 'Installation',
   notes: ['Mit KI gebaut.', 'Kostenlos.', 'Ohne Support.', 'Auf eigene Gefahr.'],
-  noTrack: 'Kein Tracking. Keine Cookies.', contact: 'Kontakt', source: 'Quellcode', imprint: 'Impressum', privacy: 'Datenschutz',
+  contact: 'Kontakt', cookies: 'Cookies', ask: 'Statistik mit Google Analytics? Dafür werden Cookies gesetzt.', yes: 'Ja', nope: 'Nein', askLabel: 'Cookies', source: 'Quellcode', imprint: 'Impressum', privacy: 'Datenschutz',
   cursor: { platform: 'Windows · Mac folgt', name: 'Cursor-Sets', line: 'Mauszeiger aus Punkten.', hint: 'Maus hierher.', hintTouch: 'Finger hierher.', zText: 'Text', zLink: 'Link', zBusy: 'Warten', setsLabel: 'Set wählen', sets: ['Punkt', 'Punktraster', 'Chroma'], steps: ['ZIP entpacken.', 'Installationsdatei ausführen.', 'Schema in den Mauseinstellungen wählen.'], facts: [['System', 'Windows 10 und 11']] },
   saver: { platform: 'Mac', name: 'Bildschirmschoner', line: 'Spielt von selbst. Mit Uhr.', alt: 'Zwei Schläger spielen einen Ball hin und her, in der Mitte steht die Uhrzeit', steps: ['Datei öffnen.', 'In den Systemeinstellungen auswählen.', 'Farbthema wählen.'], facts: [['System', 'macOS']] },
   dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Würfel für den Mac.', d: 'W', roll: 'Würfeln', again: 'Nochmal', diceLabel: 'Würfel wählen', hist: 'Verlauf', steps: ['DMG öffnen.', 'In „Programme“ ziehen.', 'Maus an den rechten Bildschirmrand.'], facts: [['System', 'macOS']] },
@@ -31,7 +31,7 @@ en: {
   langLabel: 'Language', navLabel: 'Works', footLabel: 'Footer', noteLabel: 'Notes', logoAlt: 'stashlab logo', cue: 'To the works',
   status: { ok: 'Available', soon: 'Soon', wip: 'In progress' }, cta: 'Download', more: 'Details', less: 'Less', install: 'Install',
   notes: ['Built with AI.', 'Free.', 'No support.', 'At your own risk.'],
-  noTrack: 'No tracking. No cookies.', contact: 'Contact', source: 'Source code', imprint: 'Imprint', privacy: 'Privacy',
+  contact: 'Contact', cookies: 'Cookies', ask: 'Statistics with Google Analytics? This sets cookies.', yes: 'Yes', nope: 'No', askLabel: 'Cookies', source: 'Source code', imprint: 'Imprint', privacy: 'Privacy',
   cursor: { platform: 'Windows · Mac to follow', name: 'Cursor sets', line: 'Pointers made of dots.', hint: 'Mouse here.', hintTouch: 'Finger here.', zText: 'Text', zLink: 'Link', zBusy: 'Wait', setsLabel: 'Choose a set', sets: ['Dot', 'Dot matrix', 'Chroma'], steps: ['Unpack the ZIP.', 'Run the install file.', 'Pick the scheme in mouse settings.'], facts: [['System', 'Windows 10 and 11']] },
   saver: { platform: 'Mac', name: 'Screensaver', line: 'Plays itself. With a clock.', alt: 'Two paddles play a ball back and forth, the time sits in the middle', steps: ['Open the file.', 'Select it in System Settings.', 'Pick a colour theme.'], facts: [['System', 'macOS']] },
   dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Dice for the Mac.', d: 'd', roll: 'Roll', again: 'Again', diceLabel: 'Choose a die', hist: 'History', steps: ['Open the DMG.', 'Drag to “Applications”.', 'Mouse to the right screen edge.'], facts: [['System', 'macOS']] },
@@ -110,7 +110,7 @@ const workHtml = (id, i) => {
 <h2><i>${t.name}</i></h2>
 <p class="w-line">${t.line}</p>
 <p class="w-plat">${t.platform}</p>
-<div class="acts">${ok ? `<a class="cta mag" href="${esc(w.laden)}">${T.cta}</a>` : ''}<button class="gh more mag" type="button" data-more="${id}" aria-expanded="${open}" aria-controls="det-${id}">${open ? T.less : T.more}</button></div>
+<div class="acts">${ok ? `<a class="cta mag" href="${esc(w.laden)}" data-werk="${id}">${T.cta}</a>` : ''}<button class="gh more mag" type="button" data-more="${id}" aria-expanded="${open}" aria-controls="det-${id}">${open ? T.less : T.more}</button></div>
 <div class="det" id="det-${id}"${open ? '' : ' hidden'}>
 <div class="steps"><h3>${t.stepsTitle || T.install}</h3><ol>${t.steps.map((x, k) => `<li><i>${k + 1}</i><span>${x}</span></li>`).join('')}</ol></div>
 <dl>${t.facts.map((f) => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>
@@ -138,12 +138,13 @@ function build() {
   $('rail').innerHTML = ORDER.map((id) => `<a href="#${id}" data-rail="${id}" aria-label="${esc(T[id].name)}"><span>${T[id].name}</span></a>`).join('');
   $('notes').setAttribute('aria-label', T.noteLabel);
   $('notes').querySelector('p').innerHTML = T.notes.join(' ').split(' ').map((x) => `<span class="w">${x}</span>`).join(' ');
-  $('notrack').textContent = T.noTrack;
   $('footnav').setAttribute('aria-label', T.footLabel);
   $('f-contact').textContent = T.contact;
   $('f-source').textContent = T.source;
   $('f-imprint').textContent = T.imprint;
   $('f-privacy').textContent = T.privacy;
+  $('f-cookies').textContent = T.cookies; $('f-cookies').hidden = !GA_ID;
+  paintConsent();
 
   works = ORDER.map((id) => ({ id, el: $(id), stage: $(id).querySelector('.w-stage'), rail: $('rail').querySelector(`[data-rail="${id}"]`) }));
   noteWords = Array.from($('notes').querySelectorAll('.w'));
@@ -221,11 +222,43 @@ function paintDash() {
   });
 }
 
+/* ---------- Statistik: nur mit Einwilligung ----------
+   Ohne Mess-ID gibt es weder Abfrage noch Statistik. Mit Mess-ID fragt die Seite einmal;
+   erst nach „Ja" wird Google Analytics geladen. Die Antwort liegt nur im Browser. */
+
+const GA_ID = '';   // Mess-ID von Google Analytics (G-…). Leer: keine Statistik, keine Abfrage.
+const WAHL = 'stashlab-statistik';
+const wahl = { get() { try { return localStorage.getItem(WAHL); } catch (e) { return null; } }, set(v) { try { localStorage.setItem(WAHL, v); } catch (e) { /* ohne Speicher gilt die Antwort nur für diesen Besuch */ } } };
+let gaAn = false, antwort = GA_ID ? wahl.get() : 'no', fragt = false;
+
+function gaStart() {
+  if (gaAn || !GA_ID) return; gaAn = true;
+  window['ga-disable-' + GA_ID] = false;
+  window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date()); window.gtag('config', GA_ID);
+  const el = document.createElement('script'); el.async = true; el.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID); document.head.appendChild(el);
+}
+function gaStop() {
+  if (!GA_ID) return; window['ga-disable-' + GA_ID] = true; gaAn = false;
+  document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((c) => c.indexOf('_ga') === 0).forEach((c) => { document.cookie = c + '=; Max-Age=0; path=/'; document.cookie = c + '=; Max-Age=0; path=/; domain=.' + location.hostname.replace(/^www\./, ''); });
+}
+function zaehle(name, werte) { if (gaAn && window.gtag) window.gtag('event', name, werte || {}); }
+function paintConsent() {
+  let box = $('consent');
+  if (!GA_ID || (antwort && !fragt)) { if (box) box.remove(); return; }
+  if (!box) { box = document.createElement('div'); box.id = 'consent'; box.className = 'consent'; box.setAttribute('role', 'dialog'); document.body.appendChild(box); }
+  box.setAttribute('aria-label', T.askLabel);
+  box.innerHTML = `<p>${T.ask} <a href="datenschutz.html">${T.privacy}</a></p><div><button class="pill" type="button" data-consent="no">${T.nope}</button><button class="pill" type="button" data-consent="yes">${T.yes}</button></div>`;
+}
+if (antwort === 'yes') gaStart();
+
 /* ---------- Klicks ---------- */
 
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
+  if (d.consent) { antwort = d.consent; fragt = false; wahl.set(antwort); if (antwort === 'yes') gaStart(); else gaStop(); paintConsent(); return; }
+  if (b.id === 'f-cookies') { fragt = true; paintConsent(); return; }
   if (d.lang) { if (d.lang !== S.lang) { S.lang = d.lang; build(); } return; }
   if (d.more) {
     const was = S.open; S.open = was === d.more ? null : d.more;
@@ -243,31 +276,89 @@ document.addEventListener('click', (e) => {
   if (d.row) { const i = +d.i; S[d.row] = S[d.row] === i ? i - 1 : i; S.scene = null; paintDash(); }
 });
 
-/* ---------- Punktfeld im Kopf: Wellen, Maus, Klick ---------- */
+document.addEventListener('click', (e) => { const a = e.target.closest('a[data-werk]'); if (a) zaehle('werk_download', { werk: a.dataset.werk }); });
+if (location.hash === '#cookies' && GA_ID) { fragt = true; }
+
+/* ---------- Punktfeld im Kopf: gebaut wie das Wallpaper Punktum ----------
+   Gleiches Raster, gleiche Formeln: Die Punkte wogen, weichen der Maus aus, leuchten in ihrer Nähe
+   und federn zurück. Ein Klick schickt eine Welle durchs Feld. Unter der Werkliste treten sie zurück. */
 
 const hero = $('top'), field = $('field');
-let mouse = null, rings = [], heroOn = true;
+const PF = { abstand: 12, radius: 1.2, deck: 0.2, wogen: 0.13, reichweite: 150, kraft: 0.6, feder: 0.02 + 0.45 * 0.14 };
+let mouse = null, rings = [], heroOn = true, mausAnteil = 0, mausOrt = { x: -9999, y: -9999 };
+let FLD = null;   // { n, hx, hy, x, y, vx, vy, w, h }
 hero.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const b = hero.getBoundingClientRect(); mouse = { x: e.clientX - b.left, y: e.clientY - b.top }; });
 hero.addEventListener('pointerleave', () => { mouse = null; });
-hero.addEventListener('pointerdown', (e) => { const b = hero.getBoundingClientRect(); rings.push({ x: e.clientX - b.left, y: e.clientY - b.top, t: performance.now() }); if (rings.length > 4) rings.shift(); });
+hero.addEventListener('pointerdown', (e) => { const b = hero.getBoundingClientRect(); rings.push({ x: e.clientX - b.left, y: e.clientY - b.top, t: performance.now() }); if (rings.length > 5) rings.shift(); });
 
-function drawField(t) {
+function layField(w, h) {
+  const a = PF.abstand, cols = Math.floor(w / a) + 1, rows = Math.floor(h / a) + 1, n = cols * rows;
+  const sx = (w - (cols - 1) * a) / 2, sy0 = (h - (rows - 1) * a) / 2;
+  FLD = { n, w, h, hx: new Float32Array(n), hy: new Float32Array(n), x: new Float32Array(n), y: new Float32Array(n), vx: new Float32Array(n), vy: new Float32Array(n) };
+  let i = 0;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { FLD.hx[i] = FLD.x[i] = sx + c * a; FLD.hy[i] = FLD.y[i] = sy0 + r * a; i++; }
+}
+
+const STUFEN = 14;
+function drawField(ms, dtMs) {
   const b = field.getBoundingClientRect(); if (!b.width) return;
   const d = Math.min(2, window.devicePixelRatio || 1), W = Math.round(b.width * d), H = Math.round(b.height * d);
   if (field.width !== W || field.height !== H) { field.width = W; field.height = H; }
+  if (!FLD || FLD.w !== b.width || FLD.h !== b.height) layField(b.width, b.height);
   const cx = field.getContext('2d'); cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, b.width, b.height);
   cx.fillStyle = '#f1f1f1';
-  const sp = b.width < 700 ? 15 : 18, m = mouse, now = performance.now();
-  rings = rings.filter((r) => now - r.t < 2200);
-  for (let y = sp / 2; y < b.height; y += sp) for (let x = sp / 2; x < b.width; x += sp) {
-    let a = 0.17 + 0.12 * (Math.sin(t / 1100 + x / 34 + y / 22) + Math.sin(t / 1700 - x / 50 + y / 40)) / 2, r = 1.15;
-    a *= 0.3 + 0.7 * Math.min(1, (x / b.width) * 1.4) * Math.min(1, 1.5 - y / b.height);
-    if (m) { const dd = Math.hypot(x - m.x, y - m.y), w = Math.exp(-dd * dd / 14000); if (w > 0.04) { a = Math.max(a, w * 0.95); r += w * 2.1; } }
-    for (let k = 0; k < rings.length; k++) {
-      const g = rings[k], age = (now - g.t) / 1000, dd = Math.hypot(x - g.x, y - g.y) - age * 520, w = Math.exp(-dd * dd / 1800) * Math.max(0, 1 - age / 2.2);
-      if (w > 0.04) { a = Math.max(a, w); r += w * 1.8; }
+
+  const ruhig = still.matches, t = ms / 1000, dt = Math.min(2.5, Math.max(0.05, (dtMs || 16.7) / 16.7)), now = performance.now();
+  mausAnteil += ((mouse ? 1 : 0) - mausAnteil) * (1 - Math.pow(0.86, dt)); if (!mouse && mausAnteil < 0.01) mausAnteil = 0;
+  if (mouse) mausOrt = mouse;
+  const mx = mausOrt.x, my = mausOrt.y, anteil = ruhig ? 0 : mausAnteil;
+  const R = PF.reichweite, R2 = R * R, ausschlag = PF.kraft * R * 0.5, bremse = Math.pow(0.82, dt), feder = PF.feder;
+  rings = rings.filter((r) => Math.exp(-(now - r.t) / 1000 * 0.9) >= 0.04);
+  const fr = ruhig ? [] : rings.map((r) => { const alter = (now - r.t) / 1000; return [r.x, r.y, alter * 520, Math.exp(-alter * 0.9)]; });
+
+  // Ruhezone: die Werkliste
+  let zx0 = 0, zy0 = 0, zx1 = -1, zy1 = -1;
+  const z = $('nav').getBoundingClientRect(); if (z.width) { zx0 = z.left - b.left - 14; zy0 = z.top - b.top - 8; zx1 = z.right - b.left + 14; zy1 = z.bottom - b.top + 8; }
+
+  const { n, hx, hy, x, y, vx, vy } = FLD, eimer = Array.from({ length: STUFEN + 1 }, () => []), wach = [];
+  for (let i = 0; i < n; i++) {
+    const ax = hx[i], ay = hy[i];
+    let tx = ax, ty = ay, glanz = 0, welle = 0, px = ax, py = ay;
+    if (anteil > 0.01) {
+      const dx = ax - mx, dy = ay - my, d2 = dx * dx + dy * dy;
+      if (d2 < R2) { const dd = Math.max(0.001, Math.sqrt(d2)), nah = 1 - dd / R, weg = ausschlag * nah * nah * anteil; tx += dx / dd * weg; ty += dy / dd * weg; glanz = 0.8 * nah * anteil; }
     }
-    cx.globalAlpha = Math.max(0, Math.min(1, a)); cx.beginPath(); cx.arc(x, y, r, 0, 6.283); cx.fill();
+    const bewegt = tx !== ax || ty !== ay || vx[i] !== 0 || vy[i] !== 0 || x[i] !== ax || y[i] !== ay;
+    if (bewegt || fr.length) {
+      let X = x[i], Y = y[i], VX = vx[i], VY = vy[i];
+      for (let k = 0; k < fr.length; k++) {
+        const g = fr[k], dx = X - g[0], dy = Y - g[1], dd = Math.max(0.001, Math.sqrt(dx * dx + dy * dy)), ab = dd - g[2];
+        if (ab > -90 && ab < 90) { const q = ab / 36, st = Math.exp(-q * q) * g[3]; VX += dx / dd * st * 1.3 * dt; VY += dy / dd * st * 1.3 * dt; if (st > welle) welle = st; }
+      }
+      VX = (VX + (tx - X) * feder * dt) * bremse; VY = (VY + (ty - Y) * feder * dt) * bremse; X += VX * dt; Y += VY * dt;
+      if (Math.abs(VX) + Math.abs(VY) < 0.003 && Math.abs(X - ax) + Math.abs(Y - ay) < 0.03 && glanz < 0.004 && welle < 0.004) { X = ax; Y = ay; VX = 0; VY = 0; }
+      x[i] = X; y[i] = Y; vx[i] = VX; vy[i] = VY; px = X; py = Y;
+    }
+    let deck = PF.deck + (ruhig ? 0 : PF.wogen * (Math.sin(t * 0.9 + ax / 60 + ay / 38) + Math.sin(t * 0.6 - ax / 88 + ay / 70)) * 0.5);
+    if (zx1 > zx0) {
+      const ox = Math.max(zx0 - ax, ax - zx1, 0), oy = Math.max(zy0 - ay, ay - zy1, 0), weg = Math.sqrt(ox * ox + oy * oy);
+      if (weg < 46) { const f = 0.28 + 0.72 * weg / 46; deck *= f; glanz *= f * f; }
+    }
+    if (glanz > 0.03 || welle > 0.04) wach.push(px, py, glanz, welle, deck);
+    else eimer[Math.max(0, Math.min(STUFEN, Math.round(deck * STUFEN / 0.4)))].push(px, py);
+  }
+  const r0 = PF.radius;
+  for (let k = 1; k <= STUFEN; k++) {
+    const e = eimer[k]; if (!e.length) continue;
+    cx.globalAlpha = k * 0.4 / STUFEN; cx.beginPath();
+    for (let j = 0; j < e.length; j += 2) { cx.moveTo(e[j] + r0, e[j + 1]); cx.arc(e[j], e[j + 1], r0, 0, 6.2832); }
+    cx.fill();
+  }
+  for (let j = 0; j < wach.length; j += 5) {
+    const g = wach[j + 2], w = wach[j + 3]; let a = wach[j + 4], r = r0;
+    if (g > 0.03) { a = Math.min(1, a + g); r = r0 * (1 + 1.1 * g); }
+    if (w > 0.04) { a = Math.max(a, 0.95 * w); r = Math.max(r, r0 * (1 + 1.25 * w)); }
+    cx.globalAlpha = Math.max(0, Math.min(1, a)); cx.beginPath(); cx.arc(wach[j], wach[j + 1], r, 0, 6.2832); cx.fill();
   }
   cx.globalAlpha = 1;
 }
@@ -345,9 +436,12 @@ if (FINE && !still.matches) {
     tx = e.clientX; ty = e.clientY;
     if (!cur.classList.contains('on')) { cx0 = tx; cy0 = ty; cur.classList.add('on'); }
     const t = e.target.nodeType === 1 ? e.target : null; if (!t) return;
+    const snap = t.closest('.lang button');
+    if (snap) { const r = snap.getBoundingClientRect(); tx = r.left + r.width / 2; ty = r.top + r.height / 2; cur.style.setProperty('--s', r.height + 'px'); }
+    cur.classList.toggle('snap', !!snap);
     cur.classList.toggle('hide', !!t.closest('#cur-stage'));
     cur.classList.toggle('text', !!t.closest('input'));
-    cur.classList.toggle('link', !!t.closest('a,button,label'));
+    cur.classList.toggle('link', !snap && !t.closest('.idx') && !!t.closest('a,button,label'));
     const st = t.closest('.w-stage');
     if (st) { const r = st.getBoundingClientRect(); st.style.setProperty('--mx', (e.clientX - r.left) + 'px'); st.style.setProperty('--my', (e.clientY - r.top) + 'px'); }
     const mg = t.closest('.mag');
@@ -372,7 +466,7 @@ function tick(t) {
       if (mqHalf) { mqX -= mqDir * (0.6 + Math.min(40, Math.abs(vel)) * 0.55) * (dt / 16.7); if (mqX <= -mqHalf) mqX += mqHalf; if (mqX > 0) mqX -= mqHalf; mq.style.transform = `translate3d(${mqX.toFixed(1)}px,0,0)`; }
       if (cur) { cx0 += (tx - cx0) * 0.24; cy0 += (ty - cy0) * 0.24; cur.style.transform = `translate3d(${cx0.toFixed(1)}px,${cy0.toFixed(1)}px,0)`; }
     }
-    if (heroOn) drawField(still.matches ? 0 : t);
+    if (heroOn) drawField(still.matches ? 0 : t, dt);
     drawPong();
   }
   if (!still.matches) raf = requestAnimationFrame(tick);

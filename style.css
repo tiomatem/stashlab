@@ -33,7 +33,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .mark span:nth-child(3){left:34%;top:65%;animation:shiftL 4.8s cubic-bezier(.3,1.4,.4,1) 1.72s infinite}
 
 .lang{display:flex;gap:4px;background:var(--card);border-radius:999px;padding:4px}
-.lang button{min-width:52px;height:44px;border:0;border-radius:999px;background:transparent;color:var(--dim);font-weight:600;font-size:13px;transition:background-color .3s,color .3s}
+.lang button{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--dim);font-weight:600;font-size:13px;transition:background-color .3s,color .3s}
 .lang button[aria-pressed="true"]{background:var(--ink);color:#0b0b0b}
 .home-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);text-decoration:none;font-family:var(--tight);font-weight:300;font-size:28px;letter-spacing:-.05em}
 .home-link b{font-weight:500}
@@ -58,8 +58,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .idx a{display:flex;align-items:baseline;gap:16px;min-height:44px;padding:9px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-family:var(--tight);font-size:20px;letter-spacing:-.02em;transition:opacity .35s,padding-left .5s var(--out)}
 .idx a:last-child{border-bottom:1px solid var(--line)}
 .idx i{font-style:normal;font-family:"Inter",sans-serif;font-size:11.5px;letter-spacing:.06em;color:var(--dim);min-width:22px}
-.idx:hover a{opacity:.38}
+.idx:hover a{opacity:.5}
 .idx a:hover{opacity:1;padding-left:14px}
+.idx a:hover i{color:var(--ink)}
 .hero-low{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
 .lockup{display:flex;align-items:center;gap:.2em;font-size:clamp(56px,19.6vw,330px);will-change:translate}
 .lockup .mark{font-size:.74em}
@@ -78,7 +79,7 @@ h1 .b{font-weight:500}
 .js.ready .hero .ch{transform:none}
 .js.ready .hero .mark span{scale:1 1}
 .js.ready .idx a,.js.ready .cue,.js.ready .top .lang{opacity:1}
-.js.ready .idx:hover a{opacity:.38;transition:opacity .35s,padding-left .5s var(--out)}
+.js.ready .idx:hover a{opacity:.5;transition:opacity .35s,padding-left .5s var(--out)}
 .js.ready .idx a:hover{opacity:1}
 
 /* Laufband */
@@ -224,10 +225,11 @@ main{display:block;padding:0 var(--pad)}
 
 /* Fuß */
 .end{border-top:1px solid var(--line);padding:22px var(--pad) 0;overflow:hidden}
-.end-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;font-size:13.5px;color:var(--dim)}
+.end-row{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 24px;font-size:13.5px;color:var(--dim)}
 .end-row nav{display:flex;flex-wrap:wrap;gap:0 22px}
-.end-row a{display:inline-flex;align-items:center;min-height:44px;color:var(--mid);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 1px no-repeat;transition:background-size .5s var(--out),color .3s}
-.end-row a:hover{color:var(--ink);background-size:100% 1px}
+.end-row button{border:0;padding:0;background-color:transparent;font:inherit}
+.end-row a,.end-row button{display:inline-flex;align-items:center;min-height:44px;color:var(--mid);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 1px no-repeat;transition:background-size .5s var(--out),color .3s}
+.end-row a:hover,.end-row button:hover{color:var(--ink);background-size:100% 1px}
 .end-word{display:flex;align-items:center;gap:.2em;font-size:clamp(56px,19.6vw,330px);color:#1c1c1c;margin:clamp(20px,5vw,70px) 0 -.2em;font-family:var(--tight);font-weight:300;letter-spacing:-.055em;line-height:1;white-space:nowrap;translate:0 var(--ey,0px)}
 .end-word .mark{font-size:.74em}
 .end-word b{font-weight:500}
@@ -241,12 +243,19 @@ main{display:block;padding:0 var(--pad)}
 .rail a span{position:absolute;right:30px;white-space:nowrap;font-size:12px;background:var(--card);border-radius:999px;padding:4px 12px;opacity:0;translate:8px 0;transition:opacity .3s,translate .4s var(--out);pointer-events:none}
 .rail a:hover span,.rail a:focus-visible span{opacity:1;translate:0 0}
 
+/* Abfrage zur Statistik */
+.consent{position:fixed;z-index:30;right:var(--pad);bottom:var(--pad);max-width:min(380px,calc(100vw - 2*var(--pad)));background:rgba(20,20,20,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:14px;animation:rise .6s var(--out);--p:var(--ink);--pi:#0b0b0b}
+.consent p{margin:0;font-size:14.5px;color:var(--mid)}
+.consent div{display:flex;gap:6px}
+.consent .pill{flex:1}
+
 /* Eigener Mauszeiger */
 #cur{position:fixed;z-index:99;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;opacity:0;transition:width .35s var(--spring),height .35s var(--spring),margin .35s var(--spring),border-radius .3s,opacity .3s}
 #cur.on{opacity:1}
 #cur.link{width:46px;height:46px;margin:-23px 0 0 -23px}
 #cur.text{width:3px;height:28px;margin:-14px 0 0 -1.5px;border-radius:2px}
 #cur.down{width:10px;height:10px;margin:-5px 0 0 -5px}
+#cur.snap{width:var(--s,44px);height:var(--s,44px);margin:calc(var(--s,44px)/-2) 0 0 calc(var(--s,44px)/-2)}
 #cur.hide{opacity:0}
 .has-cur,.has-cur *{cursor:none!important}
 
@@ -257,7 +266,7 @@ main{display:block;padding:0 var(--pad)}
 .page{min-height:100vh;padding:16px 16px 56px}
 .wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 4px}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;padding:6px 14px 0;font-size:13.5px;color:var(--dim)}
+.foot{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 24px;padding:6px 14px 0;font-size:13.5px;color:var(--dim)}
 .foot nav{display:flex;flex-wrap:wrap;gap:0 22px}
 .foot a{display:inline-flex;align-items:center;min-height:44px}
 .text{background:var(--card);border-radius:30px;padding:clamp(22px,4vw,44px);display:flex;flex-direction:column;gap:28px;animation:rise .8s var(--out)}
@@ -292,7 +301,6 @@ main{display:block;padding:0 var(--pad)}
 @media (max-width:520px){
   .w-stage{border-radius:26px;margin:0 -4px}
   .stage{padding:18px}
-  .top .lang button{height:40px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
