@@ -24,7 +24,7 @@ de: {
   contact: 'Kontakt', source: 'Quellcode', imprint: 'Impressum', privacy: 'Datenschutz',
   cursor: { platform: 'Windows 10 und 11', name: 'Cursor-Sets', line: '14 animierte Sets für Windows.', setsLabel: 'Set wählen', fits: 'Passt zu', all: 'Alle 14 Sets', gifAlt: 'Animation der Zeiger Normal, Link, Beschäftigt und Text', pngAlt: 'Alle 17 Zeiger des Sets auf hellem und dunklem Grund', steps: ['ZIP entpacken.', 'Rechtsklick auf „Installieren.inf“, dann „Installieren“.', 'In den Mauseinstellungen „Übernehmen“.'], facts: [['System', 'Windows 10 und 11'], ['Sets', '14'], ['Zeiger je Set', '17'], ['Lizenz', 'CC BY 4.0']] },
   saver: { platform: 'Mac', name: 'Bildschirmschoner', line: 'Spielt von selbst. Mit Uhr.', alt: 'Zwei Schläger spielen einen Ball hin und her, in der Mitte steht die Uhrzeit', steps: ['Datei öffnen.', 'In den Systemeinstellungen auswählen.', 'Farbthema wählen.'], facts: [['System', 'macOS']] },
-  dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Würfelleiste für den Mac.', d: 'W', roll: 'Würfeln', again: 'Nochmal', diceLabel: 'Würfel wählen', hist: 'Verlauf', steps: ['DMG öffnen.', '„Würfelwerk“ in „Programme“ ziehen.', 'Beim ersten Start unter „Datenschutz & Sicherheit“ auf „Trotzdem öffnen“.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.7.5'], ['Apple-Prüfung', 'nicht notarisiert']] },
+  dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Würfelleiste für den Mac.', viewsLabel: 'Ansicht wählen', views: ['Dunkel', 'Warm', 'Am Mac', 'Eingeklappt'], viewAlt: 'Würfelwerk am rechten Bildschirmrand', steps: ['DMG öffnen.', '„Würfelwerk“ in „Programme“ ziehen.', 'Beim ersten Start unter „Datenschutz & Sicherheit“ auf „Trotzdem öffnen“.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.7.5'], ['Apple-Prüfung', 'nicht notarisiert']] },
   punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper aus Punkten. Mit Uhr und Wetter.', alt: 'Punktfeld mit Uhrzeit und Datum', stepsTitle: 'Stand', steps: ['Läuft am Mac.', 'Uhr, Wetter und Einstellungen sind drin.', 'Paket zum Laden folgt.'], facts: [['System', 'macOS'], ['Download', 'noch keiner']] },
   morse: { platform: 'Mac', name: 'Morse', line: 'Mail für den Mac.', inLabel: 'Text', codeAlt: 'Der Text als Morsezeichen', stepsTitle: 'Stand', steps: ['Design steht.', 'Bau läuft an.', 'Freie Fassung geplant.'], facts: [['System', 'macOS'], ['Download', 'noch keiner'], ['KI', 'optional']] },
   dash: { platform: 'Home Assistant · Handy', name: 'Zuhause Dots', line: 'Handy-Dashboard für Home Assistant.', shotsLabel: 'Ansicht wählen', shots: ['Start', 'Licht', 'Rollos', 'Küche', 'Energie', 'Szene'], shotAlt: 'Ansicht mit Beispieldaten', demo: 'Beispieldaten', steps: ['„zuhause-dots-card.js“ nach „config/www“ kopieren.', 'Als Ressource eintragen (JavaScript-Modul).', 'Beispiel-Dashboard einfügen, eigene Geräte eintragen.'], facts: [['System', 'Home Assistant'], ['Oberfläche', 'Deutsch'], ['Lizenz', 'MIT']] }
@@ -36,7 +36,7 @@ en: {
   contact: 'Contact', source: 'Source code', imprint: 'Imprint', privacy: 'Privacy',
   cursor: { platform: 'Windows 10 and 11', name: 'Cursor sets', line: '14 animated sets for Windows.', setsLabel: 'Choose a set', fits: 'Fits', all: 'All 14 sets', gifAlt: 'Animation of the pointers Normal, Link, Busy and Text', pngAlt: 'All 17 pointers of the set on light and dark ground', steps: ['Unpack the ZIP.', 'Right-click “Installieren.inf”, then “Install”.', 'Click “Apply” in the mouse settings.'], facts: [['System', 'Windows 10 and 11'], ['Sets', '14'], ['Pointers per set', '17'], ['License', 'CC BY 4.0']] },
   saver: { platform: 'Mac', name: 'Screensaver', line: 'Plays itself. With a clock.', alt: 'Two paddles play a ball back and forth, the time sits in the middle', steps: ['Open the file.', 'Select it in System Settings.', 'Pick a colour theme.'], facts: [['System', 'macOS']] },
-  dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Dice bar for the Mac.', d: 'd', roll: 'Roll', again: 'Again', diceLabel: 'Choose a die', hist: 'History', steps: ['Open the DMG.', 'Drag “Würfelwerk” to “Applications”.', 'On first launch choose “Open Anyway” under “Privacy & Security”.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.7.5'], ['Apple check', 'not notarised']] },
+  dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Dice bar for the Mac.', viewsLabel: 'Choose a view', views: ['Dark', 'Warm', 'On the Mac', 'Collapsed'], viewAlt: 'Würfelwerk at the right edge of the screen', steps: ['Open the DMG.', 'Drag “Würfelwerk” to “Applications”.', 'On first launch choose “Open Anyway” under “Privacy & Security”.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.7.5'], ['Apple check', 'not notarised']] },
   punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper made of dots. With clock and weather.', alt: 'Dot field with time and date', stepsTitle: 'Status', steps: ['Runs on the Mac.', 'Clock, weather and settings are in.', 'Download package to follow.'], facts: [['System', 'macOS'], ['Download', 'none yet']] },
   morse: { platform: 'Mac', name: 'Morse', line: 'Mail for the Mac.', inLabel: 'Text', codeAlt: 'The text in Morse code', stepsTitle: 'Status', steps: ['Design settled.', 'Build starting.', 'Free version planned.'], facts: [['System', 'macOS'], ['Download', 'none yet'], ['AI', 'optional']] },
   dash: { platform: 'Home Assistant · phone', name: 'Zuhause Dots', line: 'Phone dashboard for Home Assistant.', shotsLabel: 'Choose a view', shots: ['Home', 'Lights', 'Blinds', 'Kitchen', 'Energy', 'Scene'], shotAlt: 'view with sample data', demo: 'Sample data', steps: ['Copy “zuhause-dots-card.js” to “config/www”.', 'Add it as a resource (JavaScript module).', 'Paste the sample dashboard, enter your own devices.'], facts: [['System', 'Home Assistant'], ['Interface', 'German'], ['License', 'MIT']] }
@@ -63,14 +63,14 @@ const CSETS = [
 const CALL_KB = 31474;
 const FIT_EN = { 'hell und dunkel': 'light and dark', 'helles Windows': 'light Windows', 'dunkles Windows': 'dark Windows' };
 const SHOTS = ['start', 'licht', 'rollos', 'kueche', 'energie', 'szene'];
-const DICE = [4, 6, 8, 10, 12, 20];
+const WVIEWS = [['dunkel', 'png'], ['warm', 'png'], ['offen', 'jpg'], ['griff', 'jpg']];
 
 const firstLang = () => {
   const m = /[?&]lang=(de|en)\b/.exec(location.search);
   if (m) return m[1];
   return (navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en';
 };
-const S = { lang: firstLang(), open: null, cset: 'chroma', shot: 'start', die: 20, val: 17, hist: [], rolled: false, text: 'morse' };
+const S = { lang: firstLang(), open: null, cset: 'chroma', shot: 'start', wview: 'dunkel', text: 'morse' };
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 const still = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -87,11 +87,9 @@ const stages = {
 
   saver: (t) => `<div class="scr"><canvas id="pong" role="img" aria-label="${esc(t.alt)}"></canvas></div>`,
 
-  dice: (t) => `<div class="box dice">
-<div class="row"><div class="big" id="d-val" aria-live="polite"></div><button class="cta mag" type="button" id="d-roll"></button></div>
-<div class="dots" id="d-dots" aria-hidden="true"></div>
-<div class="pills" role="group" aria-label="${t.diceLabel}" id="d-pick">${DICE.map((n) => `<button class="pill" type="button" data-die="${n}">${t.d}${n}</button>`).join('')}</div>
-<div class="hist" id="d-hist"></div>
+  dice: (t) => `<div class="shots ww">
+<div class="ww-view"><img id="ww-img" alt="" width="890" height="1230" loading="lazy"></div>
+<div class="pills" role="group" aria-label="${t.viewsLabel}" id="ww-pick">${WVIEWS.map((v, i) => `<button class="pill" type="button" data-wview="${v[0]}">${t.views[i]}</button>`).join('')}</div>
 </div>`,
 
   punkt: (t) => `<div class="pk" id="pk" role="img" aria-label="${esc(t.alt)}"><canvas id="pk-field"></canvas><div class="pk-ui" aria-hidden="true"><span id="pk-date"></span><b id="pk-time"></b></div></div>`,
@@ -161,7 +159,7 @@ function build() {
   io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); seen.add(e.target.id); io.unobserve(e.target); } }), { threshold: 0.18 });
   works.forEach((w) => { if (!seen.has(w.id)) io.observe(w.el); });
 
-  paintCursor(); paintDice(false); paintMorse(); paintShot(); bindPunktum();
+  paintCursor(); paintWW(); paintMorse(); paintShot(); bindPunktum();
   $('m-in').addEventListener('input', (e) => { S.text = e.target.value.slice(0, 20); paintMorse(); });
   onScroll();
   if (still.matches) { drawField(0); drawPong(); drawPunktum(0); }
@@ -179,23 +177,12 @@ function paintCursor() {
   $('dl-cursor').innerHTML = `<a class="cta mag" href="cursor/downloads/cursor-${c.id}.zip" download data-werk="cursor-${c.id}">${T.cta} · ${c.name} <small>${mb(c.kb)}</small></a><a class="gh more alt mag" href="cursor/downloads/cursor-alle.zip" download data-werk="cursor-alle">${t.all} <small>${mb(CALL_KB)}</small></a>`;
 }
 
-/* ---------- Würfel ---------- */
+/* ---------- Würfelwerk: echte Bilder der Leiste ---------- */
 
-function roll(n) {
-  S.die = n; S.val = 1 + Math.floor(Math.random() * n); S.rolled = true;
-  S.hist = [{ n, v: S.val }].concat(S.hist).slice(0, 4);
-  paintDice(true);
-}
-function paintDice(pop) {
-  const t = T.dice, v = $('d-val');
-  v.textContent = S.val;
-  if (pop) { v.classList.remove('pop'); void v.offsetWidth; v.classList.add('pop'); }
-  $('d-roll').textContent = S.rolled ? t.again : t.roll;
-  const dots = $('d-dots');
-  if (dots.children.length !== S.die) dots.innerHTML = Array.from({ length: S.die }, (_, i) => `<span style="transition-delay:${i * 15}ms"></span>`).join('');
-  Array.from(dots.children).forEach((d, i) => d.classList.toggle('on', i < S.val));
-  $('d-pick').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.die === S.die)));
-  $('d-hist').innerHTML = `<span>${t.hist}</span>` + S.hist.map((h) => `<b>${t.d}${h.n} · ${h.v}</b>`).join('');
+function paintWW() {
+  const i = Math.max(0, WVIEWS.findIndex((v) => v[0] === S.wview)), img = $('ww-img');
+  img.src = `wuerfelwerk/bilder/${WVIEWS[i][0]}.${WVIEWS[i][1]}`; img.alt = `${T.dice.viewAlt}: ${T.dice.views[i]}`;
+  $('ww-pick').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.wview === WVIEWS[i][0])));
 }
 
 /* ---------- Morse ---------- */
@@ -241,8 +228,7 @@ document.addEventListener('click', (e) => {
   }
   if (d.cset) { S.cset = d.cset; paintCursor(); return; }
   if (d.shot) { S.shot = d.shot; paintShot(); return; }
-  if (d.die) { roll(+d.die); return; }
-  if (b.id === 'd-roll') { roll(S.die); return; }
+  if (d.wview) { S.wview = d.wview; paintWW(); return; }
 });
 
 document.addEventListener('click', (e) => { const a = e.target.closest('a[data-werk]'); if (a) zaehle('download-' + a.dataset.werk, 'Download ' + a.dataset.werk); });
