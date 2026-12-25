@@ -9,3 +9,5 @@ Reines HTML, CSS und JavaScript. Kein Build-Schritt, keine Abhängigkeiten, kein
 - `fonts/`: Inter und Inter Tight (SIL Open Font License, Lizenztexte liegen bei)
 
 Mit KI gebaut. Ohne Support.
+
+Nach Änderungen an `style.css` oder `app.js` die Zahl hinter `?v=` in den HTML-Dateien erhöhen, sonst zeigen Browser bis zu zehn Minuten lang die alte Fassung.
