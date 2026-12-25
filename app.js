@@ -5,73 +5,81 @@
 
 /* Stand je Werk. 'ok' zeigt den Knopf zum Laden und braucht eine Adresse in "laden". */
 const WERKE = {
-  cursor: { stand: 'soon', laden: '' },
+  cursor: { stand: 'ok', laden: '' },      // eigene Knöpfe je Set, siehe cursorActs
   saver: { stand: 'soon', laden: '' },
   dice: { stand: 'soon', laden: '' },
   morse: { stand: 'wip', laden: '' },
-  dash: { stand: 'soon', laden: '' }
+  dash: { stand: 'beta', laden: 'dashboard/zuhause-dots.zip' }
 };
 const ORDER = ['cursor', 'saver', 'dice', 'morse', 'dash'];
 const C = { cursor: '#a8e6b4', saver: '#f2d39b', dice: '#f2b8c6', morse: '#b9cdf5', dash: '#cdbff5' };
-const SC = { ok: '#a8e6b4', soon: '#f2d39b', wip: '#cdbff5' };
+const SC = { ok: '#a8e6b4', beta: '#a8e6b4', soon: '#f2d39b', wip: '#cdbff5' };
 
 const COPY = {
 de: {
   langLabel: 'Sprache', navLabel: 'Werke', footLabel: 'Fußzeile', noteLabel: 'Hinweise', logoAlt: 'stashlab Logo', cue: 'Zu den Werken',
-  status: { ok: 'Verfügbar', soon: 'Bald', wip: 'In Arbeit' }, cta: 'Laden', more: 'Details', less: 'Weniger', install: 'Installation',
+  status: { ok: 'Verfügbar', beta: 'Beta', soon: 'Bald', wip: 'In Arbeit' }, cta: 'Laden', more: 'Details', less: 'Weniger', install: 'Installation',
   notes: ['Mit KI gebaut.', 'Kostenlos.', 'Ohne Support.', 'Auf eigene Gefahr.'],
   contact: 'Kontakt', source: 'Quellcode', imprint: 'Impressum', privacy: 'Datenschutz',
-  cursor: { platform: 'Windows · Mac folgt', name: 'Cursor-Sets', line: 'Mauszeiger aus Punkten.', hint: 'Maus hierher.', hintTouch: 'Finger hierher.', zText: 'Text', zLink: 'Link', zBusy: 'Warten', setsLabel: 'Set wählen', sets: ['Punkt', 'Punktraster', 'Chroma'], steps: ['ZIP entpacken.', 'Installationsdatei ausführen.', 'Schema in den Mauseinstellungen wählen.'], facts: [['System', 'Windows 10 und 11']] },
+  cursor: { platform: 'Windows 10 und 11', name: 'Cursor-Sets', line: '14 animierte Sets für Windows.', setsLabel: 'Set wählen', fits: 'Passt zu', all: 'Alle 14 Sets', gifAlt: 'Animation der Zeiger Normal, Link, Beschäftigt und Text', pngAlt: 'Alle 17 Zeiger des Sets auf hellem und dunklem Grund', steps: ['ZIP entpacken.', 'Rechtsklick auf „Installieren.inf“, dann „Installieren“.', 'In den Mauseinstellungen „Übernehmen“.'], facts: [['System', 'Windows 10 und 11'], ['Sets', '14'], ['Zeiger je Set', '17'], ['Lizenz', 'CC BY 4.0']] },
   saver: { platform: 'Mac', name: 'Bildschirmschoner', line: 'Spielt von selbst. Mit Uhr.', alt: 'Zwei Schläger spielen einen Ball hin und her, in der Mitte steht die Uhrzeit', steps: ['Datei öffnen.', 'In den Systemeinstellungen auswählen.', 'Farbthema wählen.'], facts: [['System', 'macOS']] },
   dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Würfel für den Mac.', d: 'W', roll: 'Würfeln', again: 'Nochmal', diceLabel: 'Würfel wählen', hist: 'Verlauf', steps: ['DMG öffnen.', 'In „Programme“ ziehen.', 'Maus an den rechten Bildschirmrand.'], facts: [['System', 'macOS']] },
   morse: { platform: 'Mac', name: 'Morse', line: 'Mail für den Mac.', inLabel: 'Text', codeAlt: 'Der Text als Morsezeichen', stepsTitle: 'Stand', steps: ['Design steht.', 'Bau läuft an.', 'Freie Fassung geplant.'], facts: [['System', 'macOS'], ['Download', 'noch keiner'], ['KI', 'optional']] },
-  dash: { platform: 'Home Assistant · Handy', name: 'Handy-Dashboard', line: 'Dashboard für Home Assistant.', home: 'Zuhause', demo: 'Beispielgeräte', scLabel: 'Szenen', scenes: ['Morgen', 'Gemütlich', 'Schlafen'], rows: ['Licht', 'Rollo'], steps: ['Karte in Home Assistant ablegen.', 'Als Ressource einbinden.', 'Eigene Geräte eintragen.'], facts: [['System', 'Home Assistant'], ['Gerät', 'Android, Hochformat']] }
+  dash: { platform: 'Home Assistant · Handy', name: 'Zuhause Dots', line: 'Handy-Dashboard für Home Assistant.', shotsLabel: 'Ansicht wählen', shots: ['Start', 'Licht', 'Rollos', 'Küche', 'Energie', 'Szene'], shotAlt: 'Ansicht mit Beispieldaten', demo: 'Beispieldaten', steps: ['„zuhause-dots-card.js“ nach „config/www“ kopieren.', 'Als Ressource eintragen (JavaScript-Modul).', 'Beispiel-Dashboard einfügen, eigene Geräte eintragen.'], facts: [['System', 'Home Assistant'], ['Oberfläche', 'Deutsch'], ['Lizenz', 'MIT']] }
 },
 en: {
   langLabel: 'Language', navLabel: 'Works', footLabel: 'Footer', noteLabel: 'Notes', logoAlt: 'stashlab logo', cue: 'To the works',
-  status: { ok: 'Available', soon: 'Soon', wip: 'In progress' }, cta: 'Download', more: 'Details', less: 'Less', install: 'Install',
+  status: { ok: 'Available', beta: 'Beta', soon: 'Soon', wip: 'In progress' }, cta: 'Download', more: 'Details', less: 'Less', install: 'Install',
   notes: ['Built with AI.', 'Free.', 'No support.', 'At your own risk.'],
   contact: 'Contact', source: 'Source code', imprint: 'Imprint', privacy: 'Privacy',
-  cursor: { platform: 'Windows · Mac to follow', name: 'Cursor sets', line: 'Pointers made of dots.', hint: 'Mouse here.', hintTouch: 'Finger here.', zText: 'Text', zLink: 'Link', zBusy: 'Wait', setsLabel: 'Choose a set', sets: ['Dot', 'Dot matrix', 'Chroma'], steps: ['Unpack the ZIP.', 'Run the install file.', 'Pick the scheme in mouse settings.'], facts: [['System', 'Windows 10 and 11']] },
+  cursor: { platform: 'Windows 10 and 11', name: 'Cursor sets', line: '14 animated sets for Windows.', setsLabel: 'Choose a set', fits: 'Fits', all: 'All 14 sets', gifAlt: 'Animation of the pointers Normal, Link, Busy and Text', pngAlt: 'All 17 pointers of the set on light and dark ground', steps: ['Unpack the ZIP.', 'Right-click “Installieren.inf”, then “Install”.', 'Click “Apply” in the mouse settings.'], facts: [['System', 'Windows 10 and 11'], ['Sets', '14'], ['Pointers per set', '17'], ['License', 'CC BY 4.0']] },
   saver: { platform: 'Mac', name: 'Screensaver', line: 'Plays itself. With a clock.', alt: 'Two paddles play a ball back and forth, the time sits in the middle', steps: ['Open the file.', 'Select it in System Settings.', 'Pick a colour theme.'], facts: [['System', 'macOS']] },
   dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Dice for the Mac.', d: 'd', roll: 'Roll', again: 'Again', diceLabel: 'Choose a die', hist: 'History', steps: ['Open the DMG.', 'Drag to “Applications”.', 'Mouse to the right screen edge.'], facts: [['System', 'macOS']] },
   morse: { platform: 'Mac', name: 'Morse', line: 'Mail for the Mac.', inLabel: 'Text', codeAlt: 'The text in Morse code', stepsTitle: 'Status', steps: ['Design settled.', 'Build starting.', 'Free version planned.'], facts: [['System', 'macOS'], ['Download', 'none yet'], ['AI', 'optional']] },
-  dash: { platform: 'Home Assistant · phone', name: 'Phone dashboard', line: 'Dashboard for Home Assistant.', home: 'Home', demo: 'Sample devices', scLabel: 'Scenes', scenes: ['Morning', 'Cosy', 'Sleep'], rows: ['Light', 'Blind'], steps: ['Drop the card into Home Assistant.', 'Add it as a resource.', 'Enter your own devices.'], facts: [['System', 'Home Assistant'], ['Device', 'Android, portrait']] }
+  dash: { platform: 'Home Assistant · phone', name: 'Zuhause Dots', line: 'Phone dashboard for Home Assistant.', shotsLabel: 'Choose a view', shots: ['Home', 'Lights', 'Blinds', 'Kitchen', 'Energy', 'Scene'], shotAlt: 'view with sample data', demo: 'Sample data', steps: ['Copy “zuhause-dots-card.js” to “config/www”.', 'Add it as a resource (JavaScript module).', 'Paste the sample dashboard, enter your own devices.'], facts: [['System', 'Home Assistant'], ['Interface', 'German'], ['License', 'MIT']] }
 }
 };
 
 const MORSE = { a: '.-', b: '-...', c: '-.-.', d: '-..', e: '.', f: '..-.', g: '--.', h: '....', i: '..', j: '.---', k: '-.-', l: '.-..', m: '--', n: '-.', o: '---', p: '.--.', q: '--.-', r: '.-.', s: '...', t: '-', u: '..-', v: '...-', w: '.--', x: '-..-', y: '-.--', z: '--..', 'ä': '.-.-', 'ö': '---.', 'ü': '..--', 0: '-----', 1: '.----', 2: '..---', 3: '...--', 4: '....-', 5: '.....', 6: '-....', 7: '--...', 8: '---..', 9: '----.' };
-const ARROW = '1111011100111101011100011';
-const SETS = ['punkt', 'raster', 'chroma'];
+const CSETS = [
+  {"id": "chroma", "name": "Chroma", "bg": "#f2f2f2", "kb": 2179, "de": "Gerundetes Dreieck, dessen Rot-, Grün- und Blaukanal bei Bewegung auffächern. In Ruhe nur ein feiner Farbsaum.", "en": "Rounded triangle whose red, green and blue channels fan out when it moves. At rest just a fine colour fringe.", "fit": "hell und dunkel"},
+  {"id": "chroma-schwarz", "name": "Chroma Schwarz", "bg": "#f2f2f2", "kb": 1561, "de": "Wie Chroma, der Versatz läuft in Grautönen statt in Farbe.", "en": "Like Chroma, with the offset in greys instead of colour.", "fit": "hell und dunkel"},
+  {"id": "chroma-schwarz-pur", "name": "Chroma Schwarz pur", "bg": "#f2f2f2", "kb": 1011, "de": "Die Chroma-Formen in Schwarz mit weißem Rand, ganz ohne Versatz.", "en": "The Chroma shapes in black with a white edge, no offset at all.", "fit": "hell und dunkel"},
+  {"id": "dreieck-schwarz", "name": "Dreieck Schwarz", "bg": "#f2f2f2", "kb": 956, "de": "Schlichtes Dreieck, das sich ab und zu einmal um sich selbst dreht. Dunkel mit hellem Rand.", "en": "Plain triangle that spins once around itself now and then. Dark with a light edge.", "fit": "helles Windows"},
+  {"id": "dreieck-weiss", "name": "Dreieck Weiss", "bg": "#1c1c20", "kb": 960, "de": "Dasselbe Dreieck hell mit dunklem Rand.", "en": "The same triangle, light with a dark edge.", "fit": "dunkles Windows"},
+  {"id": "feinlinie-hell", "name": "Feinlinie Hell", "bg": "#f2f2f2", "kb": 1443, "de": "Feine Linien im Stil der Windows-11-Icons, blaue Akzente. Dunkle Linien.", "en": "Fine lines in the style of the Windows 11 icons, blue accents. Dark lines.", "fit": "helles Windows"},
+  {"id": "feinlinie-dunkel", "name": "Feinlinie Dunkel", "bg": "#1c1c20", "kb": 1462, "de": "Feine Linien im Stil der Windows-11-Icons, hellblaue Akzente. Helle Linien.", "en": "Fine lines in the style of the Windows 11 icons, light blue accents. Light lines.", "fit": "dunkles Windows"},
+  {"id": "kritzel", "name": "Kritzel", "bg": "#f2f2f2", "kb": 1757, "de": "Handgezeichnet in Terrakotta mit Zickzack-Schraffur. Die Linien bewegen sich ständig leicht wie im Trickfilm.", "en": "Hand-drawn in terracotta with zigzag hatching. The lines keep wobbling slightly, like in a cartoon.", "fit": "hell und dunkel"},
+  {"id": "punktraster-signal", "name": "Punktraster Signal", "bg": "#f2f2f2", "kb": 821, "de": "Zeiger aus einem Punkteraster mit rotem Lauflicht, geglättet.", "en": "Pointers made of a dot grid with a red running light, smoothed.", "fit": "hell und dunkel"},
+  {"id": "punktraster-1bit", "name": "Punktraster 1-Bit", "bg": "#1c1c20", "kb": 39, "de": "Das Punkteraster als echter 1-Bit-Cursor: invertiert den Hintergrund und ist bewusst pixelig.", "en": "The dot grid as a true 1-bit cursor: inverts the background and is deliberately pixelated.", "fit": "hell und dunkel"},
+  {"id": "neon", "name": "Neon", "bg": "#1c1c20", "kb": 6177, "de": "Pinke und türkise Leuchtröhren mit Glühen, die ab und zu flackern.", "en": "Pink and turquoise neon tubes with a glow that flicker now and then.", "fit": "dunkles Windows"},
+  {"id": "cyberpunk", "name": "Cyberpunk", "bg": "#1c1c20", "kb": 1571, "de": "Kantig, schwarz mit gelber Kante, HUD-Elemente und Glitch-Störungen.", "en": "Angular, black with a yellow edge, HUD elements and glitches.", "fit": "dunkles Windows"},
+  {"id": "cyberpunk-2", "name": "Cyberpunk 2", "bg": "#1c1c20", "kb": 3440, "de": "Weinrot mit Punktraster, glühende Türkis-Kante und rote Akzente.", "en": "Wine red with a dot grid, glowing turquoise edge and red accents.", "fit": "dunkles Windows"},
+  {"id": "terminal", "name": "Terminal", "bg": "#1c1c20", "kb": 5931, "de": "Grüner Phosphor aus Blockzeichen mit Scanlines, Eingabeprompt und ASCII-Spinner.", "en": "Green phosphor made of block characters with scanlines, input prompt and ASCII spinner.", "fit": "dunkles Windows"}
+];
+const CALL_KB = 31474;
+const FIT_EN = { 'hell und dunkel': 'light and dark', 'helles Windows': 'light Windows', 'dunkles Windows': 'dark Windows' };
+const SHOTS = ['start', 'licht', 'rollos', 'kueche', 'energie', 'szene'];
 const DICE = [4, 6, 8, 10, 12, 20];
-const PRESETS = [[3, 10], [4, 5], [0, 0]];
 
 const firstLang = () => {
   const m = /[?&]lang=(de|en)\b/.exec(location.search);
   if (m) return m[1];
   return (navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en';
 };
-const S = { lang: firstLang(), open: null, set: 'punkt', role: 'normal', die: 20, val: 17, hist: [], rolled: false, text: 'morse', lamp: 4, blind: 5, scene: 1 };
+const S = { lang: firstLang(), open: null, cset: 'chroma', shot: 'start', die: 20, val: 17, hist: [], rolled: false, text: 'morse' };
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-const TOUCH = window.matchMedia('(hover: none)').matches;
 let T = COPY[S.lang];
 
 /* ---------- Aufbau ---------- */
 
 const stages = {
   cursor: (t) => `<div class="cur">
-<div class="stage" id="cur-stage">
-<span class="hint">${TOUCH ? t.hintTouch : t.hint}</span>
-<div class="zones"><p data-role="text">${t.zText}</p><span class="z-link" data-role="link">${t.zLink}</span><span class="z-busy" data-role="busy">${t.zBusy}</span></div>
-<div id="cur-f" aria-hidden="true" data-set="${S.set}" data-role="${S.role}">
-<div class="f-dot"></div><div class="f-orb"></div>
-<div class="f-grid">${ARROW.split('').map((v, i) => `<span${v === '1' ? ' class="on"' : ''} style="animation-delay:${i * 40}ms"></span>`).join('')}</div>
-<div class="f-chr"><span></span><span></span><span></span></div>
-</div>
-</div>
-<div class="pills" role="group" aria-label="${t.setsLabel}" id="cur-sets">${SETS.map((k, i) => `<button class="pill" type="button" data-set="${k}" aria-pressed="${S.set === k}">${t.sets[i]}</button>`).join('')}</div>
+<div class="cs-view" id="cs-view"></div>
+<p class="cs-text" id="cs-text"></p>
+<div class="pills" role="group" aria-label="${t.setsLabel}" id="cs-sets">${CSETS.map((c) => `<button class="pill" type="button" data-cset="${c.id}">${c.name}</button>`).join('')}</div>
 </div>`,
 
   saver: (t) => `<div class="scr"><canvas id="pong" role="img" aria-label="${esc(t.alt)}"></canvas></div>`,
@@ -89,13 +97,10 @@ const stages = {
 <div class="field"><label for="m-in">${t.inLabel}</label><input id="m-in" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(S.text)}"></div>
 </div>`,
 
-  dash: (t) => `<div class="dash" id="dash-box">
-<div class="dtop"><span class="home">${t.home}</span><span class="demo">${t.demo}</span></div>
-<div class="scenes" role="group" aria-label="${t.scLabel}">${t.scenes.map((n, i) => `<button class="pill" type="button" data-scene="${i}">${n}</button>`).join('')}</div>
-${[['lamp', '#f5e39a'], ['blind', '#cdbff5']].map(([key, col], r) => `<div class="drow" style="--rc:${col}">
-<div class="lab"><span>${t.rows[r]}</span><b data-val="${key}"></b></div>
-<div class="dotrow" role="group" aria-label="${t.rows[r]}">${Array.from({ length: 10 }, (_, i) => `<button type="button" data-row="${key}" data-i="${i + 1}" aria-label="${t.rows[r]} ${(i + 1) * 10} %"><span style="transition-delay:${i * 25}ms"></span></button>`).join('')}</div>
-</div>`).join('')}
+  dash: (t) => `<div class="shots">
+<div class="phone"><img id="shot" alt="" width="590" height="1277" loading="lazy"></div>
+<span class="demo">${t.demo}</span>
+<div class="pills" role="group" aria-label="${t.shotsLabel}" id="shot-pick">${SHOTS.map((k, i) => `<button class="pill" type="button" data-shot="${k}">${t.shots[i]}</button>`).join('')}</div>
 </div>`
 };
 
@@ -103,14 +108,14 @@ const no = (i) => String(i + 1).padStart(2, '0');
 const seen = new Set();
 
 const workHtml = (id, i) => {
-  const t = T[id], w = WERKE[id], open = S.open === id, ok = w.stand === 'ok' && w.laden;
+  const t = T[id], w = WERKE[id], open = S.open === id, ok = (w.stand === 'ok' || w.stand === 'beta') && w.laden;
   return `<section id="${id}" class="work${seen.has(id) ? ' in' : ''}" style="--c:${C[id]};--sc:${SC[w.stand]}">
 <div class="w-info">
 <div class="w-top"><span class="no"><b>${no(i)}</b> / ${no(ORDER.length - 1)}</span><span class="rule"></span><span class="stat">${T.status[w.stand]}</span></div>
 <h2><i>${t.name}</i></h2>
 <p class="w-line">${t.line}</p>
 <p class="w-plat">${t.platform}</p>
-<div class="acts">${ok ? `<a class="cta mag" href="${esc(w.laden)}" data-werk="${id}">${T.cta}</a>` : ''}<button class="gh more mag" type="button" data-more="${id}" aria-expanded="${open}" aria-controls="det-${id}">${open ? T.less : T.more}</button></div>
+<div class="acts"><span class="dl" id="dl-${id}">${ok ? `<a class="cta mag" href="${esc(w.laden)}" download data-werk="${id}">${T.cta}</a>` : ''}</span><button class="gh more mag" type="button" data-more="${id}" aria-expanded="${open}" aria-controls="det-${id}">${open ? T.less : T.more}</button></div>
 <div class="det" id="det-${id}"${open ? '' : ' hidden'}>
 <div class="steps"><h3>${t.stepsTitle || T.install}</h3><ol>${t.steps.map((x, k) => `<li><i>${k + 1}</i><span>${x}</span></li>`).join('')}</ol></div>
 <dl>${t.facts.map((f) => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>
@@ -151,33 +156,22 @@ function build() {
   io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); seen.add(e.target.id); io.unobserve(e.target); } }), { threshold: 0.18 });
   works.forEach((w) => { if (!seen.has(w.id)) io.observe(w.el); });
 
-  bindCursor(); paintDice(false); paintMorse(); paintDash();
+  paintCursor(); paintDice(false); paintMorse(); paintShot();
   $('m-in').addEventListener('input', (e) => { S.text = e.target.value.slice(0, 20); paintMorse(); });
-  park(false); onScroll();
+  onScroll();
   if (still.matches) { drawField(0); drawPong(); }
 }
 
-/* ---------- Cursor ---------- */
+/* ---------- Cursor-Sets: echte Vorschau und Download je Set ---------- */
 
-function park(smooth) {
-  const f = $('cur-f'), st = $('cur-stage'); if (!f || !st) return;
-  const b = st.getBoundingClientRect(); if (!b.width) return;
-  f.style.transition = smooth ? 'left .6s cubic-bezier(.3,1.3,.4,1), top .6s cubic-bezier(.3,1.3,.4,1)' : 'none';
-  f.style.left = (b.width * 0.5) + 'px'; f.style.top = (b.height * 0.4) + 'px';
-}
-function setRole(r) { S.role = r; const f = $('cur-f'); if (f) f.dataset.role = r; }
-function bindCursor() {
-  const st = $('cur-stage'), f = $('cur-f');
-  st.addEventListener('pointermove', (e) => {
-    const b = st.getBoundingClientRect();
-    f.style.transition = 'none'; f.style.left = (e.clientX - b.left) + 'px'; f.style.top = (e.clientY - b.top) + 'px';
-    const z = e.target.closest('[data-role]');
-    const r = z && st.contains(z) && z !== f ? z.dataset.role : 'normal';
-    if (r !== S.role) setRole(r);
-  });
-  const out = () => { park(true); setRole('normal'); };
-  st.addEventListener('pointerleave', out);
-  st.addEventListener('pointercancel', out);
+const mb = (kb) => (kb / 1024).toFixed(kb < 1024 ? 2 : 1).replace('.', S.lang === 'de' ? ',' : '.') + ' MB';
+function paintCursor() {
+  const t = T.cursor, c = CSETS.find((x) => x.id === S.cset) || CSETS[0];
+  $('cs-view').style.background = c.bg;
+  $('cs-view').innerHTML = `<img class="cs-gif" src="cursor/vorschau/${c.id}.gif" alt="${esc(c.name + ': ' + t.gifAlt)}" width="512" height="128"><img class="cs-png" src="cursor/vorschau/${c.id}.png" alt="${esc(c.name + ': ' + t.pngAlt)}" width="1008" height="528" loading="lazy">`;
+  $('cs-text').innerHTML = `<b>${c.name}</b> ${S.lang === 'de' ? c.de : c.en} <span>${t.fits}: ${S.lang === 'de' ? c.fit : FIT_EN[c.fit]}.</span>`;
+  $('cs-sets').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cset === c.id)));
+  $('dl-cursor').innerHTML = `<a class="cta mag" href="cursor/downloads/cursor-${c.id}.zip" download data-werk="cursor-${c.id}">${T.cta} · ${c.name} <small>${mb(c.kb)}</small></a><a class="gh more alt mag" href="cursor/downloads/cursor-alle.zip" download data-werk="cursor-alle">${t.all} <small>${mb(CALL_KB)}</small></a>`;
 }
 
 /* ---------- Würfel ---------- */
@@ -209,15 +203,12 @@ function paintMorse() {
   }).join('');
 }
 
-/* ---------- Dashboard ---------- */
+/* ---------- Dashboard: echte Ansichten mit Beispieldaten ---------- */
 
-function paintDash() {
-  const box = $('dash-box');
-  box.querySelectorAll('[data-scene]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.scene === S.scene)));
-  ['lamp', 'blind'].forEach((key) => {
-    box.querySelector(`[data-val="${key}"]`).textContent = (S[key] * 10) + ' %';
-    box.querySelectorAll(`[data-row="${key}"]`).forEach((b) => b.classList.toggle('on', +b.dataset.i <= S[key]));
-  });
+function paintShot() {
+  const i = Math.max(0, SHOTS.indexOf(S.shot)), img = $('shot');
+  img.src = `dashboard/screenshots/${SHOTS[i]}.png`; img.alt = `${T.dash.shots[i]}: ${T.dash.shotAlt}`;
+  $('shot-pick').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.shot === SHOTS[i])));
 }
 
 /* ---------- Besucherzählung mit GoatCounter ----------
@@ -243,11 +234,10 @@ document.addEventListener('click', (e) => {
     });
     return;
   }
-  if (d.set) { S.set = d.set; $('cur-f').dataset.set = d.set; $('cur-sets').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.set === d.set))); return; }
+  if (d.cset) { S.cset = d.cset; paintCursor(); return; }
+  if (d.shot) { S.shot = d.shot; paintShot(); return; }
   if (d.die) { roll(+d.die); return; }
   if (b.id === 'd-roll') { roll(S.die); return; }
-  if (d.scene) { S.scene = +d.scene; S.lamp = PRESETS[S.scene][0]; S.blind = PRESETS[S.scene][1]; paintDash(); return; }
-  if (d.row) { const i = +d.i; S[d.row] = S[d.row] === i ? i - 1 : i; S.scene = null; paintDash(); }
 });
 
 document.addEventListener('click', (e) => { const a = e.target.closest('a[data-werk]'); if (a) zaehle('download-' + a.dataset.werk, 'Download ' + a.dataset.werk); });
@@ -412,7 +402,6 @@ if (FINE && !still.matches) {
     const snap = t.closest('.lang button');
     if (snap) { const r = snap.getBoundingClientRect(); tx = r.left + r.width / 2; ty = r.top + r.height / 2; cur.style.setProperty('--s', r.height + 'px'); }
     cur.classList.toggle('snap', !!snap);
-    cur.classList.toggle('hide', !!t.closest('#cur-stage'));
     cur.classList.toggle('text', !!t.closest('input'));
     cur.classList.toggle('link', !snap && !t.closest('.idx') && !!t.closest('a,button,label'));
     const st = t.closest('.w-stage');
@@ -446,7 +435,7 @@ function tick(t) {
 }
 const restart = () => { cancelAnimationFrame(raf); last = 0; raf = requestAnimationFrame(tick); };
 if (still.addEventListener) still.addEventListener('change', restart);
-window.addEventListener('resize', () => { mqHalf = 0; park(false); onScroll(); if (still.matches) { drawField(0); drawPong(); } });
+window.addEventListener('resize', () => { mqHalf = 0; onScroll(); if (still.matches) { drawField(0); drawPong(); } });
 
 document.querySelectorAll('.hero .ch').forEach((el, i) => el.style.setProperty('--i', i));
 document.querySelectorAll('.hero .mark span').forEach((el, i) => el.style.setProperty('--i', i));
@@ -454,7 +443,7 @@ build();
 restart();
 const ready = () => {
   if (document.documentElement.classList.contains('ready')) return;
-  document.documentElement.classList.add('ready'); park(false);
+  document.documentElement.classList.add('ready');
   if (!still.matches) setTimeout(() => { const b = hero.getBoundingClientRect(), k = $('mark').getBoundingClientRect(); rings.push({ x: k.left + k.width / 2 - b.left, y: k.top + k.height / 2 - b.top, t: performance.now() }); }, 500);
 };
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(ready);
