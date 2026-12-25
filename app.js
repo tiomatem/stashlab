@@ -298,7 +298,8 @@ function ladeZahlen() {
   if (!window.fetch) return;
   ORDER.forEach((id) => {
     if (!$('n-' + id)) return;
-    fetch('https://stashlab.goatcounter.com/counter/' + encodeURIComponent('download-' + id) + '.json')
+    /* GoatCounter lässt Browser die Antwort stundenlang aufheben. Der Zusatz holt alle zehn Minuten eine frische Zahl. */
+    fetch('https://stashlab.goatcounter.com/counter/' + encodeURIComponent('download-' + id) + '.json?t=' + Math.floor(Date.now() / 600000))
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => { const n = j ? parseInt(String(j.count).replace(/\D/g, ''), 10) : 0; if (n > 0) { ZAHL[id] = n; paintZahlen(); } })
       .catch(() => {});
