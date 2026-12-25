@@ -1,4 +1,4 @@
-/* stashlab – Startseite. Keine Abhängigkeiten, kein Speicher im Browser, keine fremden Adressen.
+/* stashlab – Startseite. Keine Abhängigkeiten, keine Cookies. Einzige fremde Adresse: die Besucherzählung bei GoatCounter.
    Alle Bewegung ist von Hand gebaut und ruht, wenn das System „Bewegung reduzieren“ meldet. */
 (() => {
 'use strict';
@@ -20,7 +20,7 @@ de: {
   langLabel: 'Sprache', navLabel: 'Werke', footLabel: 'Fußzeile', noteLabel: 'Hinweise', logoAlt: 'stashlab Logo', cue: 'Zu den Werken',
   status: { ok: 'Verfügbar', soon: 'Bald', wip: 'In Arbeit' }, cta: 'Laden', more: 'Details', less: 'Weniger', install: 'Installation',
   notes: ['Mit KI gebaut.', 'Kostenlos.', 'Ohne Support.', 'Auf eigene Gefahr.'],
-  contact: 'Kontakt', cookies: 'Cookies', ask: 'Statistik mit Google Analytics? Dafür werden Cookies gesetzt.', yes: 'Ja', nope: 'Nein', askLabel: 'Cookies', source: 'Quellcode', imprint: 'Impressum', privacy: 'Datenschutz',
+  contact: 'Kontakt', source: 'Quellcode', imprint: 'Impressum', privacy: 'Datenschutz',
   cursor: { platform: 'Windows · Mac folgt', name: 'Cursor-Sets', line: 'Mauszeiger aus Punkten.', hint: 'Maus hierher.', hintTouch: 'Finger hierher.', zText: 'Text', zLink: 'Link', zBusy: 'Warten', setsLabel: 'Set wählen', sets: ['Punkt', 'Punktraster', 'Chroma'], steps: ['ZIP entpacken.', 'Installationsdatei ausführen.', 'Schema in den Mauseinstellungen wählen.'], facts: [['System', 'Windows 10 und 11']] },
   saver: { platform: 'Mac', name: 'Bildschirmschoner', line: 'Spielt von selbst. Mit Uhr.', alt: 'Zwei Schläger spielen einen Ball hin und her, in der Mitte steht die Uhrzeit', steps: ['Datei öffnen.', 'In den Systemeinstellungen auswählen.', 'Farbthema wählen.'], facts: [['System', 'macOS']] },
   dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Würfel für den Mac.', d: 'W', roll: 'Würfeln', again: 'Nochmal', diceLabel: 'Würfel wählen', hist: 'Verlauf', steps: ['DMG öffnen.', 'In „Programme“ ziehen.', 'Maus an den rechten Bildschirmrand.'], facts: [['System', 'macOS']] },
@@ -31,7 +31,7 @@ en: {
   langLabel: 'Language', navLabel: 'Works', footLabel: 'Footer', noteLabel: 'Notes', logoAlt: 'stashlab logo', cue: 'To the works',
   status: { ok: 'Available', soon: 'Soon', wip: 'In progress' }, cta: 'Download', more: 'Details', less: 'Less', install: 'Install',
   notes: ['Built with AI.', 'Free.', 'No support.', 'At your own risk.'],
-  contact: 'Contact', cookies: 'Cookies', ask: 'Statistics with Google Analytics? This sets cookies.', yes: 'Yes', nope: 'No', askLabel: 'Cookies', source: 'Source code', imprint: 'Imprint', privacy: 'Privacy',
+  contact: 'Contact', source: 'Source code', imprint: 'Imprint', privacy: 'Privacy',
   cursor: { platform: 'Windows · Mac to follow', name: 'Cursor sets', line: 'Pointers made of dots.', hint: 'Mouse here.', hintTouch: 'Finger here.', zText: 'Text', zLink: 'Link', zBusy: 'Wait', setsLabel: 'Choose a set', sets: ['Dot', 'Dot matrix', 'Chroma'], steps: ['Unpack the ZIP.', 'Run the install file.', 'Pick the scheme in mouse settings.'], facts: [['System', 'Windows 10 and 11']] },
   saver: { platform: 'Mac', name: 'Screensaver', line: 'Plays itself. With a clock.', alt: 'Two paddles play a ball back and forth, the time sits in the middle', steps: ['Open the file.', 'Select it in System Settings.', 'Pick a colour theme.'], facts: [['System', 'macOS']] },
   dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Dice for the Mac.', d: 'd', roll: 'Roll', again: 'Again', diceLabel: 'Choose a die', hist: 'History', steps: ['Open the DMG.', 'Drag to “Applications”.', 'Mouse to the right screen edge.'], facts: [['System', 'macOS']] },
@@ -143,8 +143,6 @@ function build() {
   $('f-source').textContent = T.source;
   $('f-imprint').textContent = T.imprint;
   $('f-privacy').textContent = T.privacy;
-  $('f-cookies').textContent = T.cookies; $('f-cookies').hidden = !GA_ID;
-  paintConsent();
 
   works = ORDER.map((id) => ({ id, el: $(id), stage: $(id).querySelector('.w-stage'), rail: $('rail').querySelector(`[data-rail="${id}"]`) }));
   noteWords = Array.from($('notes').querySelectorAll('.w'));
@@ -222,43 +220,19 @@ function paintDash() {
   });
 }
 
-/* ---------- Statistik: nur mit Einwilligung ----------
-   Ohne Mess-ID gibt es weder Abfrage noch Statistik. Mit Mess-ID fragt die Seite einmal;
-   erst nach „Ja" wird Google Analytics geladen. Die Antwort liegt nur im Browser. */
+/* ---------- Besucherzählung mit GoatCounter ----------
+   Ohne Cookies. Das Zählskript (count.js) liegt im Projekt und zählt die Seitenaufrufe selbst;
+   hier kommen nur die Klicks auf „Laden" dazu. Eingebunden wird es in index.html. */
 
-const GA_ID = '';   // Mess-ID von Google Analytics (G-…). Leer: keine Statistik, keine Abfrage.
-const WAHL = 'stashlab-statistik';
-const wahl = { get() { try { return localStorage.getItem(WAHL); } catch (e) { return null; } }, set(v) { try { localStorage.setItem(WAHL, v); } catch (e) { /* ohne Speicher gilt die Antwort nur für diesen Besuch */ } } };
-let gaAn = false, antwort = GA_ID ? wahl.get() : 'no', fragt = false;
-
-function gaStart() {
-  if (gaAn || !GA_ID) return; gaAn = true;
-  window['ga-disable-' + GA_ID] = false;
-  window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
-  window.gtag('js', new Date()); window.gtag('config', GA_ID);
-  const el = document.createElement('script'); el.async = true; el.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID); document.head.appendChild(el);
+function zaehle(pfad, titel) {
+  if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: pfad, title: titel, event: true });
 }
-function gaStop() {
-  if (!GA_ID) return; window['ga-disable-' + GA_ID] = true; gaAn = false;
-  document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((c) => c.indexOf('_ga') === 0).forEach((c) => { document.cookie = c + '=; Max-Age=0; path=/'; document.cookie = c + '=; Max-Age=0; path=/; domain=.' + location.hostname.replace(/^www\./, ''); });
-}
-function zaehle(name, werte) { if (gaAn && window.gtag) window.gtag('event', name, werte || {}); }
-function paintConsent() {
-  let box = $('consent');
-  if (!GA_ID || (antwort && !fragt)) { if (box) box.remove(); return; }
-  if (!box) { box = document.createElement('div'); box.id = 'consent'; box.className = 'consent'; box.setAttribute('role', 'dialog'); document.body.appendChild(box); }
-  box.setAttribute('aria-label', T.askLabel);
-  box.innerHTML = `<p>${T.ask} <a href="datenschutz.html">${T.privacy}</a></p><div><button class="pill" type="button" data-consent="no">${T.nope}</button><button class="pill" type="button" data-consent="yes">${T.yes}</button></div>`;
-}
-if (antwort === 'yes') gaStart();
 
 /* ---------- Klicks ---------- */
 
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
-  if (d.consent) { antwort = d.consent; fragt = false; wahl.set(antwort); if (antwort === 'yes') gaStart(); else gaStop(); paintConsent(); return; }
-  if (b.id === 'f-cookies') { fragt = true; paintConsent(); return; }
   if (d.lang) { if (d.lang !== S.lang) { S.lang = d.lang; build(); } return; }
   if (d.more) {
     const was = S.open; S.open = was === d.more ? null : d.more;
@@ -276,8 +250,7 @@ document.addEventListener('click', (e) => {
   if (d.row) { const i = +d.i; S[d.row] = S[d.row] === i ? i - 1 : i; S.scene = null; paintDash(); }
 });
 
-document.addEventListener('click', (e) => { const a = e.target.closest('a[data-werk]'); if (a) zaehle('werk_download', { werk: a.dataset.werk }); });
-if (location.hash === '#cookies' && GA_ID) { fragt = true; }
+document.addEventListener('click', (e) => { const a = e.target.closest('a[data-werk]'); if (a) zaehle('download-' + a.dataset.werk, 'Download ' + a.dataset.werk); });
 
 /* ---------- Punktfeld im Kopf: gebaut wie das Wallpaper Punktum ----------
    Gleiches Raster, gleiche Formeln: Die Punkte wogen, weichen der Maus aus, leuchten in ihrer Nähe

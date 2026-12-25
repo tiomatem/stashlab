@@ -243,12 +243,6 @@ main{display:block;padding:0 var(--pad)}
 .rail a span{position:absolute;right:30px;white-space:nowrap;font-size:12px;background:var(--card);border-radius:999px;padding:4px 12px;opacity:0;translate:8px 0;transition:opacity .3s,translate .4s var(--out);pointer-events:none}
 .rail a:hover span,.rail a:focus-visible span{opacity:1;translate:0 0}
 
-/* Abfrage zur Statistik */
-.consent{position:fixed;z-index:30;right:var(--pad);bottom:var(--pad);max-width:min(380px,calc(100vw - 2*var(--pad)));background:rgba(20,20,20,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:14px;animation:rise .6s var(--out);--p:var(--ink);--pi:#0b0b0b}
-.consent p{margin:0;font-size:14.5px;color:var(--mid)}
-.consent div{display:flex;gap:6px}
-.consent .pill{flex:1}
-
 /* Eigener Mauszeiger */
 #cur{position:fixed;z-index:99;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;opacity:0;transition:width .35s var(--spring),height .35s var(--spring),margin .35s var(--spring),border-radius .3s,opacity .3s}
 #cur.on{opacity:1}

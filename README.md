@@ -2,7 +2,7 @@
 
 Die Seite hinter [stashlab.de](https://stashlab.de).
 
-Reines HTML, CSS und JavaScript. Kein Build-Schritt, keine Abhängigkeiten, kein Tracking. Alle Animationen sind von Hand gebaut und ruhen bei „Bewegung reduzieren“.
+Reines HTML, CSS und JavaScript. Kein Build-Schritt, keine Cookies. Aufrufe zählt GoatCounter; dessen Skript `count.js` (ISC-Lizenz) liegt im Projekt. Alle Animationen sind von Hand gebaut und ruhen bei „Bewegung reduzieren“.
 
 - `index.html`, `style.css`, `app.js`: die Startseite
 - `impressum.html`, `datenschutz.html`: Pflichtseiten
