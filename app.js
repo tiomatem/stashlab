@@ -20,10 +20,10 @@ const COPY = {
 de: {
   langLabel: 'Sprache', navLabel: 'Werke', footLabel: 'Fußzeile', noteLabel: 'Hinweise', logoAlt: 'stashlab Logo', cue: 'Zu den Werken',
   status: { ok: 'Verfügbar', beta: 'Beta', soon: 'Bald', wip: 'In Arbeit' }, cta: 'Laden', more: 'Details', less: 'Weniger', install: 'Installation',
-  notes: ['Mit KI gebaut.', 'Kostenlos.', 'Ohne Support.', 'Auf eigene Gefahr.', 'Vorschauen zeigen Beispiele.'],
-  contact: 'Kontakt', source: 'Quellcode', imprint: 'Impressum', privacy: 'Datenschutz',
+  notes: ['Mit KI gebaut.', 'Kostenlos.', 'Ohne Support.', 'Auf eigene Gefahr.'],
+  contact: 'Kontakt', bug: 'Fehler melden', bugSubject: 'Fehler', bugBody: 'Was ist passiert?\n\n\nSystem und Version:\n', loads: ['Download', 'Downloads'], source: 'Quellcode', imprint: 'Impressum', privacy: 'Datenschutz',
   cursor: { platform: 'Windows 10 und 11', name: 'Cursor-Sets', line: '14 animierte Sets für Windows.', setsLabel: 'Set wählen', fits: 'Passt zu', all: 'Alle 14 Sets', gifAlt: 'Animation der Zeiger Normal, Link, Beschäftigt und Text', pngAlt: 'Alle 17 Zeiger des Sets auf hellem und dunklem Grund', steps: ['ZIP entpacken.', 'Rechtsklick auf „Installieren.inf“, dann „Installieren“.', 'In den Mauseinstellungen „Übernehmen“.'], facts: [['System', 'Windows 10 und 11'], ['Sets', '14'], ['Zeiger je Set', '17'], ['Lizenz', 'CC BY 4.0']] },
-  saver: { platform: 'Mac', name: 'Bildschirmschoner', line: 'Pong spielt von selbst. Mit Uhr und Kaffeepause.', alt: 'Kurzer Film: Zwei Schläger spielen einen Ball hin und her. Oben die Uhrzeit, in der Mitte der Spielstand, unten eine Kaffeetasse.', steps: ['Datei öffnen.', 'In den Systemeinstellungen auswählen.', 'Farbthema wählen.'], facts: [['System', 'macOS']] },
+  saver: { platform: 'Mac', name: 'Kaffee Pong', line: 'Screensaver für den Mac.', alt: 'Kurzer Film: Zwei Schläger spielen einen Ball hin und her. Oben die Uhrzeit, in der Mitte der Spielstand, unten eine Kaffeetasse.', steps: ['Datei öffnen.', 'In den Systemeinstellungen auswählen.', 'Farbthema wählen.'], facts: [['System', 'macOS']] },
   dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Würfelleiste für den Mac. Für D&amp;D und andere Rollenspiele.', viewsLabel: 'Ansicht wählen', views: ['Eingeklappt', 'Offen'], designsLabel: 'Design wählen', viewAlt: 'Würfelwerk am rechten Bildschirmrand', designAlt: 'Würfelwerk im Design', steps: ['DMG öffnen.', '„Würfelwerk“ in „Programme“ ziehen.', 'Beim ersten Start unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.7.5'], ['Apple-Prüfung', 'nicht notarisiert']] },
   punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper aus Punkten. Mit Uhr und Wetter.', alt: 'Mac-Bildschirm mit Punktfeld. Darauf eine Kachel mit Datum, Uhrzeit, Sekundenleiste, Akku, Wetter und Systemlast.', looksLabel: 'Vorlage', steps: ['ZIP entpacken, „Punktum“ in „Programme“ ziehen.', 'Doppelklick. Beim ersten Mal öffnet der Mac die App nicht.', 'Unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.6.2, Vorabversion'], ['Apple-Prüfung', 'nicht notarisiert'], ['Wetter', 'Open-Meteo.com']] },
   morse: { platform: 'Mac', name: 'Morse', line: 'Mail für den Mac.', mailAlt: 'Beispielansicht von Morse: Postfächer, Mailliste und eine geöffnete Mail', listLabel: 'Mails', stepsTitle: 'Stand', steps: ['Design steht.', 'Bau läuft an.', 'Freie Fassung geplant.'], facts: [['System', 'macOS'], ['Download', 'noch keiner'], ['KI', 'optional']] },
@@ -32,10 +32,10 @@ de: {
 en: {
   langLabel: 'Language', navLabel: 'Works', footLabel: 'Footer', noteLabel: 'Notes', logoAlt: 'stashlab logo', cue: 'To the works',
   status: { ok: 'Available', beta: 'Beta', soon: 'Soon', wip: 'In progress' }, cta: 'Download', more: 'Details', less: 'Less', install: 'Install',
-  notes: ['Built with AI.', 'Free.', 'No support.', 'At your own risk.', 'Previews show examples.'],
-  contact: 'Contact', source: 'Source code', imprint: 'Imprint', privacy: 'Privacy',
+  notes: ['Built with AI.', 'Free.', 'No support.', 'At your own risk.'],
+  contact: 'Contact', bug: 'Report a bug', bugSubject: 'Bug', bugBody: 'What happened?\n\n\nSystem and version:\n', loads: ['download', 'downloads'], source: 'Source code', imprint: 'Imprint', privacy: 'Privacy',
   cursor: { platform: 'Windows 10 and 11', name: 'Cursor sets', line: '14 animated sets for Windows.', setsLabel: 'Choose a set', fits: 'Fits', all: 'All 14 sets', gifAlt: 'Animation of the pointers Normal, Link, Busy and Text', pngAlt: 'All 17 pointers of the set on light and dark ground', steps: ['Unpack the ZIP.', 'Right-click “Installieren.inf”, then “Install”.', 'Click “Apply” in the mouse settings.'], facts: [['System', 'Windows 10 and 11'], ['Sets', '14'], ['Pointers per set', '17'], ['License', 'CC BY 4.0']] },
-  saver: { platform: 'Mac', name: 'Screensaver', line: 'Pong plays itself. With a clock and a coffee break.', alt: 'Short clip: two paddles play a ball back and forth. The time on top, the score in the middle, a coffee cup below.', steps: ['Open the file.', 'Select it in System Settings.', 'Pick a colour theme.'], facts: [['System', 'macOS']] },
+  saver: { platform: 'Mac', name: 'Kaffee Pong', line: 'Screensaver for the Mac.', alt: 'Short clip: two paddles play a ball back and forth. The time on top, the score in the middle, a coffee cup below.', steps: ['Open the file.', 'Select it in System Settings.', 'Pick a colour theme.'], facts: [['System', 'macOS']] },
   dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Dice bar for the Mac. For D&amp;D and other tabletop RPGs.', viewsLabel: 'Choose a view', views: ['Collapsed', 'Open'], designsLabel: 'Choose a design', viewAlt: 'Würfelwerk at the right edge of the screen', designAlt: 'Würfelwerk in the design', steps: ['Open the DMG.', 'Drag “Würfelwerk” to “Applications”.', 'On first launch choose “Open Anyway” under “Privacy & Security”.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.7.5'], ['Apple check', 'not notarised']] },
   punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper made of dots. With clock and weather.', alt: 'Mac screen with a dot field. On it a tile with date, time, seconds bar, battery, weather and system load.', looksLabel: 'Preset', steps: ['Unpack the ZIP, drag “Punktum” to “Applications”.', 'Double-click. The first time, the Mac will not open the app.', 'Choose “Open Anyway” under “Privacy & Security”.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.6.2, preview'], ['Apple check', 'not notarised'], ['Weather', 'Open-Meteo.com'], ['Language', 'German']] },
   morse: { platform: 'Mac', name: 'Morse', line: 'Mail for the Mac.', mailAlt: 'Sample view of Morse: mailboxes, mail list and an open mail', listLabel: 'Mails', stepsTitle: 'Status', steps: ['Design settled.', 'Build starting.', 'Free version planned.'], facts: [['System', 'macOS'], ['Download', 'none yet'], ['AI', 'optional']] },
@@ -124,7 +124,8 @@ const no = (i) => String(i + 1).padStart(2, '0');
 const seen = new Set();
 
 const workHtml = (id, i) => {
-  const t = T[id], w = WERKE[id], open = S.open === id, ok = (w.stand === 'ok' || w.stand === 'beta') && w.laden;
+  const t = T[id], w = WERKE[id], open = S.open === id, ok = (w.stand === 'ok' || w.stand === 'beta') && w.laden, hat = ok || id === 'cursor';
+  const post = `mailto:a.simov@outlook.de?subject=${encodeURIComponent(T.bugSubject + ': ' + t.name)}&body=${encodeURIComponent(T.bugBody)}`;
   return `<section id="${id}" class="work${seen.has(id) ? ' in' : ''}" style="--c:${C[id]};--sc:${SC[w.stand]}">
 <div class="w-info">
 <div class="w-top"><span class="no"><b>${no(i)}</b> / ${no(ORDER.length - 1)}</span><span class="rule"></span><span class="stat">${T.status[w.stand]}</span></div>
@@ -132,9 +133,11 @@ const workHtml = (id, i) => {
 <p class="w-line">${t.line}</p>
 <p class="w-plat">${t.platform}</p>
 <div class="acts"><span class="dl" id="dl-${id}">${ok ? `<a class="cta mag" href="${esc(w.laden)}" download data-werk="${id}">${T.cta}${w.kb ? ` <small>${mb(w.kb)}</small>` : ''}</a>` : ''}</span><button class="gh more mag" type="button" data-more="${id}" aria-expanded="${open}" aria-controls="det-${id}">${open ? T.less : T.more}</button></div>
+${hat ? `<p class="w-n" id="n-${id}" hidden></p>` : ''}
 <div class="det" id="det-${id}"${open ? '' : ' hidden'}>
 <div class="steps"><h3>${t.stepsTitle || T.install}</h3><ol>${t.steps.map((x, k) => `<li><i>${k + 1}</i><span>${x}</span></li>`).join('')}</ol></div>
 <dl>${t.facts.map((f) => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>
+${hat ? `<a class="bug" href="${esc(post)}">${T.bug}</a>` : ''}
 </div>
 </div>
 <div class="w-stage">${stages[id](t)}</div>
@@ -172,7 +175,7 @@ function build() {
   io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); seen.add(e.target.id); io.unobserve(e.target); } }), { threshold: 0.18 });
   works.forEach((w) => { if (!seen.has(w.id)) io.observe(w.el); });
 
-  paintCursor(); paintWW(); paintMail(); paintShot(); bindPunktum();
+  paintCursor(); paintWW(); paintMail(); paintShot(); bindPunktum(); paintZahlen();
   onScroll();
   if (still.matches) { drawField(0); drawPunktum(0); }
 }
@@ -278,7 +281,31 @@ document.addEventListener('click', (e) => {
   if (d.mail) { S.mail = +d.mail; mcGelesen.add(S.mail); paintMail(true); return; }
 });
 
-document.addEventListener('click', (e) => { const a = e.target.closest('a[data-werk]'); if (a) zaehle('download-' + a.dataset.werk, 'Download ' + a.dataset.werk); });
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-werk]'); if (!a) return;
+  const werk = a.dataset.werk, gruppe = werk.split('-')[0];
+  zaehle('download-' + werk, 'Download ' + werk);
+  if (gruppe !== werk) zaehle('download-' + gruppe, 'Download ' + gruppe); // Summe je Werk, z. B. alle Cursor-Sets
+});
+
+/* Zahl der Downloads je Werk, aus der öffentlichen Zählung von GoatCounter. Fehlt die Antwort, steht nichts da. */
+const ZAHL = {};
+function paintZahlen() {
+  ORDER.forEach((id) => {
+    const el = $('n-' + id), n = ZAHL[id]; if (!el) return;
+    el.hidden = !(n > 0); if (n > 0) el.textContent = n.toLocaleString(S.lang === 'de' ? 'de-DE' : 'en-GB') + ' ' + T.loads[n === 1 ? 0 : 1];
+  });
+}
+function ladeZahlen() {
+  if (!window.fetch) return;
+  ORDER.forEach((id) => {
+    if (!$('n-' + id)) return;
+    fetch('https://stashlab.goatcounter.com/counter/' + encodeURIComponent('download-' + id) + '.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => { const n = j ? parseInt(String(j.count).replace(/\D/g, ''), 10) : 0; if (n > 0) { ZAHL[id] = n; paintZahlen(); } })
+      .catch(() => {});
+  });
+}
 
 /* ---------- Punktfeld im Kopf: gebaut wie das Wallpaper Punktum ----------
    Gleiches Raster, gleiche Formeln: Die Punkte wogen, weichen der Maus aus, leuchten in ihrer Nähe
@@ -540,6 +567,7 @@ window.addEventListener('resize', () => { mqHalf = 0; onScroll(); if (still.matc
 document.querySelectorAll('.hero .ch').forEach((el, i) => el.style.setProperty('--i', i));
 document.querySelectorAll('.hero .mark span').forEach((el, i) => el.style.setProperty('--i', i));
 build();
+ladeZahlen();
 restart();
 const ready = () => {
   if (document.documentElement.classList.contains('ready')) return;
