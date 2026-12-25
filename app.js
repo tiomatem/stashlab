@@ -182,7 +182,7 @@ function build() {
 
 /* ---------- Cursor-Sets: echte Vorschau und Download je Set ---------- */
 
-const mb = (kb) => (kb / 1024).toFixed(kb < 1024 ? 2 : 1).replace('.', S.lang === 'de' ? ',' : '.') + ' MB';
+const mb = (kb) => (kb < 100 ? kb + ' KB' : (kb / 1024).toFixed(kb < 1024 ? 2 : 1).replace('.', S.lang === 'de' ? ',' : '.') + ' MB');
 function paintCursor() {
   const t = T.cursor, c = CSETS.find((x) => x.id === S.cset) || CSETS[0];
   /* Übersicht: obere Hälfte heller, untere dunkler Grund. Die Animation steht als eigene kleine Kachel daneben. */
