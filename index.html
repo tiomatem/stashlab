@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stashlab</title>
+<meta name="description" content="Cursor-Sets, Bildschirmschoner, Würfelwerk, Morse und ein Handy-Dashboard. Mit KI gebaut. Kostenlos.">
+<meta name="theme-color" content="#050505">
+<meta property="og:title" content="stashlab">
+<meta property="og:description" content="Cursor-Sets, Bildschirmschoner, Würfelwerk, Morse und ein Handy-Dashboard.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stashlab.de/">
+<link rel="canonical" href="https://stashlab.de/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter-tight-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="top" class="page">
+<div class="wrap">
+
+<header class="bar">
+<div class="lang" role="group" aria-label="Sprache" id="lang">
+<button type="button" data-lang="de" aria-pressed="true">DE</button>
+<button type="button" data-lang="en" aria-pressed="false">EN</button>
+</div>
+</header>
+
+<div class="hero" id="hero">
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="hero-in">
+<div class="lockup">
+<div class="mark" role="img" aria-label="stashlab Logo" id="mark"><span></span><span></span><span></span></div>
+<h1>stash<b>lab</b></h1>
+</div>
+<nav class="nav" aria-label="Werke" id="nav">
+<a class="gh" href="#cursor">Cursor-Sets</a>
+<a class="gh" href="#saver">Bildschirmschoner</a>
+<a class="gh" href="#dice">Würfelwerk</a>
+<a class="gh" href="#morse">Morse</a>
+<a class="gh" href="#dash">Handy-Dashboard</a>
+</nav>
+</div>
+</div>
+
+<main id="tiles"></main>
+
+<noscript><p class="plain">Cursor-Sets · Bildschirmschoner · Würfelwerk · Morse · Handy-Dashboard. Die Vorschauen brauchen JavaScript.</p></noscript>
+
+<section class="notes" aria-label="Hinweise" id="notes">
+<span>Mit KI gebaut.</span><span>Kostenlos.</span><span>Ohne Support.</span><span>Auf eigene Gefahr.</span>
+</section>
+
+<footer class="foot">
+<span id="notrack">Kein Tracking. Keine Cookies.</span>
+<nav aria-label="Fußzeile" id="footnav">
+<a href="https://github.com/tiomatem/stashlab" id="f-source">Quellcode</a>
+<a href="impressum.html" id="f-imprint">Impressum</a>
+<a href="datenschutz.html" id="f-privacy">Datenschutz</a>
+</nav>
+</footer>
+
+</div>
+</div>
+<script src="app.js" defer></script>
+</body>
+</html>
