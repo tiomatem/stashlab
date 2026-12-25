@@ -1,4 +1,5 @@
-/* stashlab – Startseite. Keine Abhängigkeiten, kein Speicher im Browser, keine fremden Adressen. */
+/* stashlab – Startseite. Keine Abhängigkeiten, kein Speicher im Browser, keine fremden Adressen.
+   Alle Bewegung ist von Hand gebaut und ruht, wenn das System „Bewegung reduzieren“ meldet. */
 (() => {
 'use strict';
 
@@ -16,7 +17,7 @@ const SC = { ok: '#a8e6b4', soon: '#f2d39b', wip: '#cdbff5' };
 
 const COPY = {
 de: {
-  langLabel: 'Sprache', navLabel: 'Werke', footLabel: 'Fußzeile', noteLabel: 'Hinweise', logoAlt: 'stashlab Logo',
+  langLabel: 'Sprache', navLabel: 'Werke', footLabel: 'Fußzeile', noteLabel: 'Hinweise', logoAlt: 'stashlab Logo', cue: 'Zu den Werken',
   status: { ok: 'Verfügbar', soon: 'Bald', wip: 'In Arbeit' }, cta: 'Laden', more: 'Details', less: 'Weniger', install: 'Installation',
   notes: ['Mit KI gebaut.', 'Kostenlos.', 'Ohne Support.', 'Auf eigene Gefahr.'],
   noTrack: 'Kein Tracking. Keine Cookies.', contact: 'Kontakt', source: 'Quellcode', imprint: 'Impressum', privacy: 'Datenschutz',
@@ -27,7 +28,7 @@ de: {
   dash: { platform: 'Home Assistant · Handy', name: 'Handy-Dashboard', line: 'Dashboard für Home Assistant.', home: 'Zuhause', demo: 'Beispielgeräte', scLabel: 'Szenen', scenes: ['Morgen', 'Gemütlich', 'Schlafen'], rows: ['Licht', 'Rollo'], steps: ['Karte in Home Assistant ablegen.', 'Als Ressource einbinden.', 'Eigene Geräte eintragen.'], facts: [['System', 'Home Assistant'], ['Gerät', 'Android, Hochformat']] }
 },
 en: {
-  langLabel: 'Language', navLabel: 'Works', footLabel: 'Footer', noteLabel: 'Notes', logoAlt: 'stashlab logo',
+  langLabel: 'Language', navLabel: 'Works', footLabel: 'Footer', noteLabel: 'Notes', logoAlt: 'stashlab logo', cue: 'To the works',
   status: { ok: 'Available', soon: 'Soon', wip: 'In progress' }, cta: 'Download', more: 'Details', less: 'Less', install: 'Install',
   notes: ['Built with AI.', 'Free.', 'No support.', 'At your own risk.'],
   noTrack: 'No tracking. No cookies.', contact: 'Contact', source: 'Source code', imprint: 'Imprint', privacy: 'Privacy',
@@ -76,7 +77,7 @@ const stages = {
   saver: (t) => `<div class="scr"><canvas id="pong" role="img" aria-label="${esc(t.alt)}"></canvas></div>`,
 
   dice: (t) => `<div class="box dice">
-<div class="row"><div class="big" id="d-val" aria-live="polite"></div><button class="cta" type="button" id="d-roll"></button></div>
+<div class="row"><div class="big" id="d-val" aria-live="polite"></div><button class="cta mag" type="button" id="d-roll"></button></div>
 <div class="dots" id="d-dots" aria-hidden="true"></div>
 <div class="pills" role="group" aria-label="${t.diceLabel}" id="d-pick">${DICE.map((n) => `<button class="pill" type="button" data-die="${n}">${t.d}${n}</button>`).join('')}</div>
 <div class="hist" id="d-hist"></div>
@@ -89,7 +90,7 @@ const stages = {
 </div>`,
 
   dash: (t) => `<div class="dash" id="dash-box">
-<div class="top"><span class="home">${t.home}</span><span class="demo">${t.demo}</span></div>
+<div class="dtop"><span class="home">${t.home}</span><span class="demo">${t.demo}</span></div>
 <div class="scenes" role="group" aria-label="${t.scLabel}">${t.scenes.map((n, i) => `<button class="pill" type="button" data-scene="${i}">${n}</button>`).join('')}</div>
 ${[['lamp', '#f5e39a'], ['blind', '#cdbff5']].map(([key, col], r) => `<div class="drow" style="--rc:${col}">
 <div class="lab"><span>${t.rows[r]}</span><b data-val="${key}"></b></div>
@@ -98,19 +99,28 @@ ${[['lamp', '#f5e39a'], ['blind', '#cdbff5']].map(([key, col], r) => `<div class
 </div>`
 };
 
-const tileHtml = (id) => {
+const no = (i) => String(i + 1).padStart(2, '0');
+const seen = new Set();
+
+const workHtml = (id, i) => {
   const t = T[id], w = WERKE[id], open = S.open === id, ok = w.stand === 'ok' && w.laden;
-  return `<section id="${id}" class="tile${id === 'cursor' ? ' wide' : ''}" style="--c:${C[id]};--sc:${SC[w.stand]}">
-<div class="meta"><span class="plat">${t.platform}</span><span class="stat">${T.status[w.stand]}</span></div>
-${stages[id](t)}
-<div class="head"><h2>${t.name}</h2><p>${t.line}</p></div>
-<div class="acts">${ok ? `<a class="cta" href="${esc(w.laden)}">${T.cta}</a>` : ''}<button class="gh more" type="button" data-more="${id}" aria-expanded="${open}" aria-controls="det-${id}">${open ? T.less : T.more}</button></div>
+  return `<section id="${id}" class="work${seen.has(id) ? ' in' : ''}" style="--c:${C[id]};--sc:${SC[w.stand]}">
+<div class="w-info">
+<div class="w-top"><span class="no"><b>${no(i)}</b> / ${no(ORDER.length - 1)}</span><span class="rule"></span><span class="stat">${T.status[w.stand]}</span></div>
+<h2><i>${t.name}</i></h2>
+<p class="w-line">${t.line}</p>
+<p class="w-plat">${t.platform}</p>
+<div class="acts">${ok ? `<a class="cta mag" href="${esc(w.laden)}">${T.cta}</a>` : ''}<button class="gh more mag" type="button" data-more="${id}" aria-expanded="${open}" aria-controls="det-${id}">${open ? T.less : T.more}</button></div>
 <div class="det" id="det-${id}"${open ? '' : ' hidden'}>
-<div class="steps"><h3>${t.stepsTitle || T.install}</h3><ol>${t.steps.map((x, i) => `<li><i>${i + 1}</i><span>${x}</span></li>`).join('')}</ol></div>
+<div class="steps"><h3>${t.stepsTitle || T.install}</h3><ol>${t.steps.map((x, k) => `<li><i>${k + 1}</i><span>${x}</span></li>`).join('')}</ol></div>
 <dl>${t.facts.map((f) => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>
 </div>
+</div>
+<div class="w-stage">${stages[id](t)}</div>
 </section>`;
 };
+
+let works = [], noteWords = [], io = null;
 
 function build() {
   T = COPY[S.lang];
@@ -118,20 +128,33 @@ function build() {
   $('lang').setAttribute('aria-label', T.langLabel);
   $('lang').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === S.lang)));
   $('mark').setAttribute('aria-label', T.logoAlt);
+  $('cue').setAttribute('aria-label', T.cue);
   $('nav').setAttribute('aria-label', T.navLabel);
-  $('nav').innerHTML = ORDER.map((id) => `<a class="gh" href="#${id}">${T[id].name}</a>`).join('');
-  $('tiles').innerHTML = ORDER.map(tileHtml).join('');
+  $('nav').innerHTML = ORDER.map((id, i) => `<a href="#${id}"><i>${no(i)}</i><span>${T[id].name}</span></a>`).join('');
+  const band = ORDER.map((id) => `<span>${T[id].name}</span>`).join('');
+  $('mq').innerHTML = band + band + band + band;
+  $('tiles').innerHTML = ORDER.map(workHtml).join('');
+  $('rail').setAttribute('aria-label', T.navLabel);
+  $('rail').innerHTML = ORDER.map((id) => `<a href="#${id}" data-rail="${id}" aria-label="${esc(T[id].name)}"><span>${T[id].name}</span></a>`).join('');
   $('notes').setAttribute('aria-label', T.noteLabel);
-  $('notes').innerHTML = T.notes.map((n) => `<span>${n}</span>`).join('');
+  $('notes').querySelector('p').innerHTML = T.notes.join(' ').split(' ').map((x) => `<span class="w">${x}</span>`).join(' ');
   $('notrack').textContent = T.noTrack;
   $('footnav').setAttribute('aria-label', T.footLabel);
   $('f-contact').textContent = T.contact;
   $('f-source').textContent = T.source;
   $('f-imprint').textContent = T.imprint;
   $('f-privacy').textContent = T.privacy;
+
+  works = ORDER.map((id) => ({ id, el: $(id), stage: $(id).querySelector('.w-stage'), rail: $('rail').querySelector(`[data-rail="${id}"]`) }));
+  noteWords = Array.from($('notes').querySelectorAll('.w'));
+  mqHalf = 0;
+  if (io) io.disconnect();
+  io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); seen.add(e.target.id); io.unobserve(e.target); } }), { threshold: 0.18 });
+  works.forEach((w) => { if (!seen.has(w.id)) io.observe(w.el); });
+
   bindCursor(); paintDice(false); paintMorse(); paintDash();
   $('m-in').addEventListener('input', (e) => { S.text = e.target.value.slice(0, 20); paintMorse(); });
-  park(false);
+  park(false); onScroll();
   if (still.matches) { drawField(0); drawPong(); }
 }
 
@@ -220,25 +243,31 @@ document.addEventListener('click', (e) => {
   if (d.row) { const i = +d.i; S[d.row] = S[d.row] === i ? i - 1 : i; S.scene = null; paintDash(); }
 });
 
-/* ---------- Punktfeld im Kopf ---------- */
+/* ---------- Punktfeld im Kopf: Wellen, Maus, Klick ---------- */
 
-let mouse = null;
-const hero = $('hero');
+const hero = $('top'), field = $('field');
+let mouse = null, rings = [], heroOn = true;
 hero.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const b = hero.getBoundingClientRect(); mouse = { x: e.clientX - b.left, y: e.clientY - b.top }; });
 hero.addEventListener('pointerleave', () => { mouse = null; });
+hero.addEventListener('pointerdown', (e) => { const b = hero.getBoundingClientRect(); rings.push({ x: e.clientX - b.left, y: e.clientY - b.top, t: performance.now() }); if (rings.length > 4) rings.shift(); });
 
 function drawField(t) {
-  const cv = $('field'), b = cv.getBoundingClientRect(); if (!b.width) return;
-  const d = window.devicePixelRatio || 1, W = Math.round(b.width * d), H = Math.round(b.height * d);
-  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-  const cx = cv.getContext('2d'); cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, b.width, b.height);
+  const b = field.getBoundingClientRect(); if (!b.width) return;
+  const d = Math.min(2, window.devicePixelRatio || 1), W = Math.round(b.width * d), H = Math.round(b.height * d);
+  if (field.width !== W || field.height !== H) { field.width = W; field.height = H; }
+  const cx = field.getContext('2d'); cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, b.width, b.height);
   cx.fillStyle = '#f1f1f1';
-  const sp = 14, m = mouse;
+  const sp = b.width < 700 ? 15 : 18, m = mouse, now = performance.now();
+  rings = rings.filter((r) => now - r.t < 2200);
   for (let y = sp / 2; y < b.height; y += sp) for (let x = sp / 2; x < b.width; x += sp) {
-    let a = 0.1 + 0.1 * (Math.sin(t / 1100 + x / 34 + y / 22) + Math.sin(t / 1700 - x / 50 + y / 40)) / 2, r = 1.2;
-    a *= 0.25 + 0.75 * Math.min(1, x / (b.width * 0.55));
-    if (m) { const dd = Math.hypot(x - m.x, y - m.y), w = Math.exp(-dd * dd / 9000); if (w > 0.05) { a = Math.max(a, w * 0.95); r = 1.2 + w * 1.7; } }
-    cx.globalAlpha = Math.max(0, a); cx.beginPath(); cx.arc(x, y, r, 0, 6.283); cx.fill();
+    let a = 0.17 + 0.12 * (Math.sin(t / 1100 + x / 34 + y / 22) + Math.sin(t / 1700 - x / 50 + y / 40)) / 2, r = 1.15;
+    a *= 0.3 + 0.7 * Math.min(1, (x / b.width) * 1.4) * Math.min(1, 1.5 - y / b.height);
+    if (m) { const dd = Math.hypot(x - m.x, y - m.y), w = Math.exp(-dd * dd / 14000); if (w > 0.04) { a = Math.max(a, w * 0.95); r += w * 2.1; } }
+    for (let k = 0; k < rings.length; k++) {
+      const g = rings[k], age = (now - g.t) / 1000, dd = Math.hypot(x - g.x, y - g.y) - age * 520, w = Math.exp(-dd * dd / 1800) * Math.max(0, 1 - age / 2.2);
+      if (w > 0.04) { a = Math.max(a, w); r += w * 1.8; }
+    }
+    cx.globalAlpha = Math.max(0, Math.min(1, a)); cx.beginPath(); cx.arc(x, y, r, 0, 6.283); cx.fill();
   }
   cx.globalAlpha = 1;
 }
@@ -280,21 +309,87 @@ function drawPong() {
   cell(Math.round(p.x), Math.round(p.y), '#f1f1f1', 2);
 }
 
+/* ---------- Bewegung beim Scrollen ---------- */
+
+const lockup = document.querySelector('.lockup'), topbar = $('topbar'), rail = $('rail'), endword = $('endword'), mq = $('mq');
+let sy = 0, vel = 0, lastSy = 0, mqX = 0, mqHalf = 0, mqDir = 1;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+function onScroll() {
+  sy = window.scrollY;
+  const vh = window.innerHeight, hh = hero.offsetHeight;
+  heroOn = sy < hh;
+  topbar.classList.toggle('show', sy > hh * 0.6);
+  let act = null;
+  works.forEach((w) => { const r = w.el.getBoundingClientRect(); if (r.top < vh * 0.5 && r.bottom > vh * 0.5) act = w.id; });
+  works.forEach((w) => w.rail.classList.toggle('on', w.id === act));
+  rail.classList.toggle('show', sy > hh * 0.8 && $('notes').getBoundingClientRect().top > vh * 0.6);
+  const nr = $('notes').getBoundingClientRect(), p = clamp((vh * 0.82 - nr.top) / (nr.height * 0.9), 0, 1), lit = still.matches ? noteWords.length : Math.round(p * noteWords.length);
+  noteWords.forEach((w, i) => w.classList.toggle('on', i < lit));
+  if (still.matches) return;
+  if (heroOn) { lockup.style.translate = `0 ${(sy * 0.22).toFixed(1)}px`; field.style.opacity = String(clamp(1 - sy / (hh * 0.8), 0, 1)); }
+  works.forEach((w) => { const r = w.el.getBoundingClientRect(); if (r.bottom > -200 && r.top < vh + 200) w.stage.style.setProperty('--py', (clamp((r.top + r.height / 2 - vh / 2) / vh, -1, 1) * 36).toFixed(1) + 'px'); });
+  const er = endword.getBoundingClientRect(); if (er.top < vh + 300) endword.style.setProperty('--ey', (clamp((er.top - vh * 0.55) / vh, 0, 1) * 120).toFixed(1) + 'px');
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+
+/* ---------- Eigener Mauszeiger, Sog, Lichtfleck (nur mit Maus) ---------- */
+
+const FINE = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+let cur = null, cx0 = -100, cy0 = -100, tx = -100, ty = -100, pulled = null;
+if (FINE && !still.matches) {
+  cur = document.createElement('div'); cur.id = 'cur'; cur.setAttribute('aria-hidden', 'true'); document.body.appendChild(cur);
+  document.documentElement.classList.add('has-cur');
+  window.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    tx = e.clientX; ty = e.clientY;
+    if (!cur.classList.contains('on')) { cx0 = tx; cy0 = ty; cur.classList.add('on'); }
+    const t = e.target.nodeType === 1 ? e.target : null; if (!t) return;
+    cur.classList.toggle('hide', !!t.closest('#cur-stage'));
+    cur.classList.toggle('text', !!t.closest('input'));
+    cur.classList.toggle('link', !!t.closest('a,button,label'));
+    const st = t.closest('.w-stage');
+    if (st) { const r = st.getBoundingClientRect(); st.style.setProperty('--mx', (e.clientX - r.left) + 'px'); st.style.setProperty('--my', (e.clientY - r.top) + 'px'); }
+    const mg = t.closest('.mag');
+    if (pulled && pulled !== mg) { pulled.style.translate = ''; pulled = null; }
+    if (mg) { const r = mg.getBoundingClientRect(); mg.style.translate = `${((e.clientX - r.left - r.width / 2) * 0.28).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * 0.4).toFixed(1)}px`; pulled = mg; }
+  }, { passive: true });
+  window.addEventListener('pointerdown', () => cur.classList.add('down'));
+  window.addEventListener('pointerup', () => cur.classList.remove('down'));
+  document.documentElement.addEventListener('pointerleave', () => cur.classList.remove('on'));
+}
+
 /* ---------- Takt ---------- */
 
 let raf = 0, last = 0, acc = 0;
 function tick(t) {
   if (!document.hidden) {
-    if (!still.matches) { acc += Math.min(100, t - (last || t)); while (acc >= 33) { stepPong(); acc -= 33; } }
-    last = t; drawField(still.matches ? 0 : t); drawPong();
+    const dt = Math.min(100, t - (last || t)); last = t;
+    if (!still.matches) {
+      acc += dt; while (acc >= 33) { stepPong(); acc -= 33; }
+      vel += ((sy - lastSy) - vel) * 0.2; if (Math.abs(sy - lastSy) > 0.5) mqDir = sy > lastSy ? 1 : -1; lastSy = sy;
+      if (!mqHalf) mqHalf = mq.scrollWidth / 2;
+      if (mqHalf) { mqX -= mqDir * (0.6 + Math.min(40, Math.abs(vel)) * 0.55) * (dt / 16.7); if (mqX <= -mqHalf) mqX += mqHalf; if (mqX > 0) mqX -= mqHalf; mq.style.transform = `translate3d(${mqX.toFixed(1)}px,0,0)`; }
+      if (cur) { cx0 += (tx - cx0) * 0.24; cy0 += (ty - cy0) * 0.24; cur.style.transform = `translate3d(${cx0.toFixed(1)}px,${cy0.toFixed(1)}px,0)`; }
+    }
+    if (heroOn) drawField(still.matches ? 0 : t);
+    drawPong();
   }
   if (!still.matches) raf = requestAnimationFrame(tick);
 }
 const restart = () => { cancelAnimationFrame(raf); last = 0; raf = requestAnimationFrame(tick); };
 if (still.addEventListener) still.addEventListener('change', restart);
-window.addEventListener('resize', () => { park(false); if (still.matches) { drawField(0); drawPong(); } });
+window.addEventListener('resize', () => { mqHalf = 0; park(false); onScroll(); if (still.matches) { drawField(0); drawPong(); } });
 
+document.querySelectorAll('.hero .ch').forEach((el, i) => el.style.setProperty('--i', i));
+document.querySelectorAll('.hero .mark span').forEach((el, i) => el.style.setProperty('--i', i));
 build();
 restart();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => park(false));
+const ready = () => {
+  if (document.documentElement.classList.contains('ready')) return;
+  document.documentElement.classList.add('ready'); park(false);
+  if (!still.matches) setTimeout(() => { const b = hero.getBoundingClientRect(), k = $('mark').getBoundingClientRect(); rings.push({ x: k.left + k.width / 2 - b.left, y: k.top + k.height / 2 - b.top, t: performance.now() }); }, 500);
+};
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(ready);
+setTimeout(ready, 900);
 })();

@@ -14,44 +14,50 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/inter-tight-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.className = 'js';</script>
 </head>
-<body>
-<div id="top" class="page">
-<div class="wrap">
+<body class="home">
 
-<header class="bar">
+<header class="top" id="topbar">
+<a class="home-link" href="#top" id="brand"><span class="mark" aria-hidden="true"><span></span><span></span><span></span></span><span>stash<b>lab</b></span></a>
 <div class="lang" role="group" aria-label="Sprache" id="lang">
 <button type="button" data-lang="de" aria-pressed="true">DE</button>
 <button type="button" data-lang="en" aria-pressed="false">EN</button>
 </div>
 </header>
 
-<div class="hero" id="hero">
+<section class="hero" id="top">
 <canvas id="field" aria-hidden="true"></canvas>
-<div class="hero-in">
-<div class="lockup">
-<div class="mark" role="img" aria-label="stashlab Logo" id="mark"><span></span><span></span><span></span></div>
-<h1>stash<b>lab</b></h1>
-</div>
-<nav class="nav" aria-label="Werke" id="nav">
-<a class="gh" href="#cursor">Cursor-Sets</a>
-<a class="gh" href="#saver">Bildschirmschoner</a>
-<a class="gh" href="#dice">Würfelwerk</a>
-<a class="gh" href="#morse">Morse</a>
-<a class="gh" href="#dash">Handy-Dashboard</a>
+<div class="hero-mid">
+<nav class="idx" aria-label="Werke" id="nav">
+<a href="#cursor"><i>01</i><span>Cursor-Sets</span></a>
+<a href="#saver"><i>02</i><span>Bildschirmschoner</span></a>
+<a href="#dice"><i>03</i><span>Würfelwerk</span></a>
+<a href="#morse"><i>04</i><span>Morse</span></a>
+<a href="#dash"><i>05</i><span>Handy-Dashboard</span></a>
 </nav>
 </div>
+<div class="hero-low">
+<div class="lockup">
+<div class="mark" role="img" aria-label="stashlab Logo" id="mark"><span></span><span></span><span></span></div>
+<h1 aria-label="stashlab"><span class="ch" aria-hidden="true">s</span><span class="ch" aria-hidden="true">t</span><span class="ch" aria-hidden="true">a</span><span class="ch" aria-hidden="true">s</span><span class="ch" aria-hidden="true">h</span><span class="ch b" aria-hidden="true">l</span><span class="ch b" aria-hidden="true">a</span><span class="ch b" aria-hidden="true">b</span></h1>
 </div>
+<a class="cue" href="#cursor" id="cue" aria-label="Zu den Werken"><i></i><i></i><i></i></a>
+</div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="mq-in" id="mq"></div></div>
 
 <main id="tiles"></main>
 
 <noscript><p class="plain">Cursor-Sets · Bildschirmschoner · Würfelwerk · Morse · Handy-Dashboard. Die Vorschauen brauchen JavaScript.</p></noscript>
 
 <section class="notes" aria-label="Hinweise" id="notes">
-<span>Mit KI gebaut.</span><span>Kostenlos.</span><span>Ohne Support.</span><span>Auf eigene Gefahr.</span>
+<p>Mit KI gebaut. Kostenlos. Ohne Support. Auf eigene Gefahr.</p>
 </section>
 
-<footer class="foot">
+<footer class="end">
+<div class="end-row">
 <span id="notrack">Kein Tracking. Keine Cookies.</span>
 <nav aria-label="Fußzeile" id="footnav">
 <a href="mailto:a.simov@outlook.de" id="f-contact">Kontakt</a>
@@ -59,10 +65,12 @@
 <a href="impressum.html" id="f-imprint">Impressum</a>
 <a href="datenschutz.html" id="f-privacy">Datenschutz</a>
 </nav>
+</div>
+<div class="end-word" aria-hidden="true" id="endword"><span class="mark"><span></span><span></span><span></span></span><span class="ew">stash<b>lab</b></span></div>
 </footer>
 
-</div>
-</div>
+<nav class="rail" aria-label="Werke" id="rail"></nav>
+
 <script src="app.js" defer></script>
 </body>
 </html>
