@@ -139,10 +139,11 @@ main{display:block;padding:0 var(--pad)}
 
 /* Cursor-Sets */
 .cur{display:flex;flex-direction:column;gap:14px;--p:var(--mint);--pi:#0d1a10}
-.cs-view{border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:background-color .4s}
-.cs-view img{display:block;width:100%;height:auto}
-.cs-gif{max-width:512px;margin:14px auto 6px}
-.cs-text{margin:0;font-size:14.5px;color:var(--mid);min-height:3.1em}
+.cs-view{border-radius:22px;overflow:hidden;aspect-ratio:1008/528;background:linear-gradient(#f2f2f2 50%,#1c1c20 0)}
+.cs-view img,.cs-anim img{display:block;width:100%;height:auto}
+.cs-info{display:flex;align-items:center;gap:16px}
+.cs-anim{flex:none;width:min(236px,42%);border-radius:14px;overflow:hidden;transition:background-color .4s}
+.cs-text{flex:1;margin:0;font-size:14.5px;color:var(--mid);min-height:3.1em}
 .cs-text b{color:var(--ink);font-weight:600;margin-right:4px}
 .cs-text span{color:var(--dim);white-space:nowrap}
 .cur .pill{min-height:40px;padding:0 14px;font-size:13px}
@@ -156,8 +157,10 @@ a.more{display:inline-flex;align-items:center;text-decoration:none}
 
 /* Würfelwerk: echte Bilder */
 .shots.ww{--p:var(--rosa);--pi:#2a0f17}
-.ww-view{width:min(100%,440px);aspect-ratio:890/1230;border-radius:22px;overflow:hidden;background:var(--bg)}
-.ww-view img{display:block;width:100%;height:100%;object-fit:contain}
+.ww-view{width:100%;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:var(--bg);display:grid;place-items:center;padding:14px}
+.ww-view img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;min-height:0}
+.ww-view.one img{border-radius:14px}
+.shots.ww .demo{margin:-4px 0 0}
 
 /* Punktum: angedeuteter Mac-Bildschirm. --u ist ein Punkt der App, umgerechnet auf die Breite der Vorschau. */
 .shots.pkw{--p:var(--gelb);--pi:#2a2408;align-items:stretch}
@@ -297,6 +300,9 @@ a.more{display:inline-flex;align-items:center;text-decoration:none}
   .end-word{font-size:20.4vw}
 }
 @media (max-width:520px){
+  .cs-info{flex-direction:column;align-items:stretch;gap:12px}
+  .cs-anim{width:min(100%,300px)}
+  .ww-view{aspect-ratio:4/5;padding:10px}
   .pk{aspect-ratio:1/1}
   .w-stage{border-radius:26px;margin:0 -4px}
 }
