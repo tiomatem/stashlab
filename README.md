@@ -18,3 +18,4 @@ Nach Änderungen an `style.css` oder `app.js` die Zahl hinter `?v=` in den HTML-
 - `dashboard/`: Zuhause Dots, Handy-Dashboard für Home Assistant (ZIP), Bildschirmfotos mit Beispieldaten, Anleitung, Lizenz MIT
 - `wuerfelwerk/`: Würfelwerk 0.7.5 als DMG (nicht bei Apple notarisiert). Die Bilder unter `bilder/` sind gerendert, keine Aufnahmen der laufenden App. Der Quelltext liegt im Projekt `tiomatem/wuerfelwerk`.
 - `punktum/`: Punktum 0.6.2 als ZIP, Vorabversion (nicht bei Apple notarisiert). Der Quelltext liegt im Projekt `tiomatem/punktum`.
+- `saver/`: kurzer Film (18 s) und Standbild vom Bildschirmschoner, aus dessen eigenem Renderer.

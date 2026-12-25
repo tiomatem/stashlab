@@ -20,26 +20,26 @@ const COPY = {
 de: {
   langLabel: 'Sprache', navLabel: 'Werke', footLabel: 'Fußzeile', noteLabel: 'Hinweise', logoAlt: 'stashlab Logo', cue: 'Zu den Werken',
   status: { ok: 'Verfügbar', beta: 'Beta', soon: 'Bald', wip: 'In Arbeit' }, cta: 'Laden', more: 'Details', less: 'Weniger', install: 'Installation',
-  notes: ['Mit KI gebaut.', 'Kostenlos.', 'Ohne Support.', 'Auf eigene Gefahr.'],
+  notes: ['Mit KI gebaut.', 'Kostenlos.', 'Ohne Support.', 'Auf eigene Gefahr.', 'Vorschauen zeigen Beispiele.'],
   contact: 'Kontakt', source: 'Quellcode', imprint: 'Impressum', privacy: 'Datenschutz',
   cursor: { platform: 'Windows 10 und 11', name: 'Cursor-Sets', line: '14 animierte Sets für Windows.', setsLabel: 'Set wählen', fits: 'Passt zu', all: 'Alle 14 Sets', gifAlt: 'Animation der Zeiger Normal, Link, Beschäftigt und Text', pngAlt: 'Alle 17 Zeiger des Sets auf hellem und dunklem Grund', steps: ['ZIP entpacken.', 'Rechtsklick auf „Installieren.inf“, dann „Installieren“.', 'In den Mauseinstellungen „Übernehmen“.'], facts: [['System', 'Windows 10 und 11'], ['Sets', '14'], ['Zeiger je Set', '17'], ['Lizenz', 'CC BY 4.0']] },
-  saver: { platform: 'Mac', name: 'Bildschirmschoner', line: 'Spielt von selbst. Mit Uhr.', alt: 'Zwei Schläger spielen einen Ball hin und her, in der Mitte steht die Uhrzeit', steps: ['Datei öffnen.', 'In den Systemeinstellungen auswählen.', 'Farbthema wählen.'], facts: [['System', 'macOS']] },
-  dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Würfelleiste für den Mac.', viewsLabel: 'Ansicht wählen', views: ['Eingeklappt', 'Offen'], designsLabel: 'Design wählen', viewAlt: 'Würfelwerk am rechten Bildschirmrand', designAlt: 'Würfelwerk im Design', demo: '13 Designs. Bilder gerendert.', steps: ['DMG öffnen.', '„Würfelwerk“ in „Programme“ ziehen.', 'Beim ersten Start unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.7.5'], ['Apple-Prüfung', 'nicht notarisiert']] },
-  punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper aus Punkten. Mit Uhr und Wetter.', alt: 'Mac-Bildschirm mit Punktfeld. Darauf eine Kachel mit Datum, Uhrzeit, Sekundenleiste, Akku, Wetter und Systemlast.', looksLabel: 'Vorlage', demo: 'Uhr und Datum echt. Werte als Beispiel.', steps: ['ZIP entpacken, „Punktum“ in „Programme“ ziehen.', 'Doppelklick. Beim ersten Mal öffnet der Mac die App nicht.', 'Unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.6.2, Vorabversion'], ['Apple-Prüfung', 'nicht notarisiert'], ['Wetter', 'Open-Meteo.com']] },
-  morse: { platform: 'Mac', name: 'Morse', line: 'Mail für den Mac.', inLabel: 'Text', codeAlt: 'Der Text als Morsezeichen', stepsTitle: 'Stand', steps: ['Design steht.', 'Bau läuft an.', 'Freie Fassung geplant.'], facts: [['System', 'macOS'], ['Download', 'noch keiner'], ['KI', 'optional']] },
-  dash: { platform: 'Home Assistant · Handy', name: 'Zuhause Dots', line: 'Handy-Dashboard für Home Assistant.', shotsLabel: 'Ansicht wählen', shots: ['Start', 'Licht', 'Rollos', 'Küche', 'Energie', 'Szene'], shotAlt: 'Ansicht mit Beispieldaten', demo: 'Beispieldaten', steps: ['„zuhause-dots-card.js“ nach „config/www“ kopieren.', 'Als Ressource eintragen (JavaScript-Modul).', 'Beispiel-Dashboard einfügen, eigene Geräte eintragen.'], facts: [['System', 'Home Assistant'], ['Oberfläche', 'Deutsch'], ['Lizenz', 'MIT']] }
+  saver: { platform: 'Mac', name: 'Bildschirmschoner', line: 'Pong spielt von selbst. Mit Uhr und Kaffeepause.', alt: 'Kurzer Film: Zwei Schläger spielen einen Ball hin und her. Oben die Uhrzeit, in der Mitte der Spielstand, unten eine Kaffeetasse.', steps: ['Datei öffnen.', 'In den Systemeinstellungen auswählen.', 'Farbthema wählen.'], facts: [['System', 'macOS']] },
+  dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Würfelleiste für den Mac. Für D&amp;D und andere Rollenspiele.', viewsLabel: 'Ansicht wählen', views: ['Eingeklappt', 'Offen'], designsLabel: 'Design wählen', viewAlt: 'Würfelwerk am rechten Bildschirmrand', designAlt: 'Würfelwerk im Design', steps: ['DMG öffnen.', '„Würfelwerk“ in „Programme“ ziehen.', 'Beim ersten Start unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.7.5'], ['Apple-Prüfung', 'nicht notarisiert']] },
+  punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper aus Punkten. Mit Uhr und Wetter.', alt: 'Mac-Bildschirm mit Punktfeld. Darauf eine Kachel mit Datum, Uhrzeit, Sekundenleiste, Akku, Wetter und Systemlast.', looksLabel: 'Vorlage', steps: ['ZIP entpacken, „Punktum“ in „Programme“ ziehen.', 'Doppelklick. Beim ersten Mal öffnet der Mac die App nicht.', 'Unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.6.2, Vorabversion'], ['Apple-Prüfung', 'nicht notarisiert'], ['Wetter', 'Open-Meteo.com']] },
+  morse: { platform: 'Mac', name: 'Morse', line: 'Mail für den Mac.', mailAlt: 'Beispielansicht von Morse: Postfächer, Mailliste und eine geöffnete Mail', listLabel: 'Mails', inLabel: 'Text', codeAlt: 'Der Text als Morsezeichen', stepsTitle: 'Stand', steps: ['Design steht.', 'Bau läuft an.', 'Freie Fassung geplant.'], facts: [['System', 'macOS'], ['Download', 'noch keiner'], ['KI', 'optional']] },
+  dash: { platform: 'Home Assistant · Handy', name: 'Zuhause Dots', line: 'Handy-Dashboard für Home Assistant.', shotsLabel: 'Ansicht wählen', shots: ['Start', 'Licht', 'Rollos', 'Küche', 'Energie', 'Szene'], shotAlt: 'Ansicht mit Beispieldaten', steps: ['„zuhause-dots-card.js“ nach „config/www“ kopieren.', 'Als Ressource eintragen (JavaScript-Modul).', 'Beispiel-Dashboard einfügen, eigene Geräte eintragen.'], facts: [['System', 'Home Assistant'], ['Oberfläche', 'Deutsch'], ['Lizenz', 'MIT']] }
 },
 en: {
   langLabel: 'Language', navLabel: 'Works', footLabel: 'Footer', noteLabel: 'Notes', logoAlt: 'stashlab logo', cue: 'To the works',
   status: { ok: 'Available', beta: 'Beta', soon: 'Soon', wip: 'In progress' }, cta: 'Download', more: 'Details', less: 'Less', install: 'Install',
-  notes: ['Built with AI.', 'Free.', 'No support.', 'At your own risk.'],
+  notes: ['Built with AI.', 'Free.', 'No support.', 'At your own risk.', 'Previews show examples.'],
   contact: 'Contact', source: 'Source code', imprint: 'Imprint', privacy: 'Privacy',
   cursor: { platform: 'Windows 10 and 11', name: 'Cursor sets', line: '14 animated sets for Windows.', setsLabel: 'Choose a set', fits: 'Fits', all: 'All 14 sets', gifAlt: 'Animation of the pointers Normal, Link, Busy and Text', pngAlt: 'All 17 pointers of the set on light and dark ground', steps: ['Unpack the ZIP.', 'Right-click “Installieren.inf”, then “Install”.', 'Click “Apply” in the mouse settings.'], facts: [['System', 'Windows 10 and 11'], ['Sets', '14'], ['Pointers per set', '17'], ['License', 'CC BY 4.0']] },
-  saver: { platform: 'Mac', name: 'Screensaver', line: 'Plays itself. With a clock.', alt: 'Two paddles play a ball back and forth, the time sits in the middle', steps: ['Open the file.', 'Select it in System Settings.', 'Pick a colour theme.'], facts: [['System', 'macOS']] },
-  dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Dice bar for the Mac.', viewsLabel: 'Choose a view', views: ['Collapsed', 'Open'], designsLabel: 'Choose a design', viewAlt: 'Würfelwerk at the right edge of the screen', designAlt: 'Würfelwerk in the design', demo: '13 designs. Images are rendered.', steps: ['Open the DMG.', 'Drag “Würfelwerk” to “Applications”.', 'On first launch choose “Open Anyway” under “Privacy & Security”.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.7.5'], ['Apple check', 'not notarised']] },
-  punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper made of dots. With clock and weather.', alt: 'Mac screen with a dot field. On it a tile with date, time, seconds bar, battery, weather and system load.', looksLabel: 'Preset', demo: 'Clock and date are real. Values are examples.', steps: ['Unpack the ZIP, drag “Punktum” to “Applications”.', 'Double-click. The first time, the Mac will not open the app.', 'Choose “Open Anyway” under “Privacy & Security”.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.6.2, preview'], ['Apple check', 'not notarised'], ['Weather', 'Open-Meteo.com'], ['Language', 'German']] },
-  morse: { platform: 'Mac', name: 'Morse', line: 'Mail for the Mac.', inLabel: 'Text', codeAlt: 'The text in Morse code', stepsTitle: 'Status', steps: ['Design settled.', 'Build starting.', 'Free version planned.'], facts: [['System', 'macOS'], ['Download', 'none yet'], ['AI', 'optional']] },
-  dash: { platform: 'Home Assistant · phone', name: 'Zuhause Dots', line: 'Phone dashboard for Home Assistant.', shotsLabel: 'Choose a view', shots: ['Home', 'Lights', 'Blinds', 'Kitchen', 'Energy', 'Scene'], shotAlt: 'view with sample data', demo: 'Sample data', steps: ['Copy “zuhause-dots-card.js” to “config/www”.', 'Add it as a resource (JavaScript module).', 'Paste the sample dashboard, enter your own devices.'], facts: [['System', 'Home Assistant'], ['Interface', 'German'], ['License', 'MIT']] }
+  saver: { platform: 'Mac', name: 'Screensaver', line: 'Pong plays itself. With a clock and a coffee break.', alt: 'Short clip: two paddles play a ball back and forth. The time on top, the score in the middle, a coffee cup below.', steps: ['Open the file.', 'Select it in System Settings.', 'Pick a colour theme.'], facts: [['System', 'macOS']] },
+  dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Dice bar for the Mac. For D&amp;D and other tabletop RPGs.', viewsLabel: 'Choose a view', views: ['Collapsed', 'Open'], designsLabel: 'Choose a design', viewAlt: 'Würfelwerk at the right edge of the screen', designAlt: 'Würfelwerk in the design', steps: ['Open the DMG.', 'Drag “Würfelwerk” to “Applications”.', 'On first launch choose “Open Anyway” under “Privacy & Security”.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.7.5'], ['Apple check', 'not notarised']] },
+  punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper made of dots. With clock and weather.', alt: 'Mac screen with a dot field. On it a tile with date, time, seconds bar, battery, weather and system load.', looksLabel: 'Preset', steps: ['Unpack the ZIP, drag “Punktum” to “Applications”.', 'Double-click. The first time, the Mac will not open the app.', 'Choose “Open Anyway” under “Privacy & Security”.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.6.2, preview'], ['Apple check', 'not notarised'], ['Weather', 'Open-Meteo.com'], ['Language', 'German']] },
+  morse: { platform: 'Mac', name: 'Morse', line: 'Mail for the Mac.', mailAlt: 'Sample view of Morse: mailboxes, mail list and an open mail', listLabel: 'Mails', inLabel: 'Text', codeAlt: 'The text in Morse code', stepsTitle: 'Status', steps: ['Design settled.', 'Build starting.', 'Free version planned.'], facts: [['System', 'macOS'], ['Download', 'none yet'], ['AI', 'optional']] },
+  dash: { platform: 'Home Assistant · phone', name: 'Zuhause Dots', line: 'Phone dashboard for Home Assistant.', shotsLabel: 'Choose a view', shots: ['Home', 'Lights', 'Blinds', 'Kitchen', 'Energy', 'Scene'], shotAlt: 'view with sample data', steps: ['Copy “zuhause-dots-card.js” to “config/www”.', 'Add it as a resource (JavaScript module).', 'Paste the sample dashboard, enter your own devices.'], facts: [['System', 'Home Assistant'], ['Interface', 'German'], ['License', 'MIT']] }
 }
 };
 
@@ -72,7 +72,7 @@ const firstLang = () => {
   if (m) return m[1];
   return (navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en';
 };
-const S = { lang: firstLang(), open: null, cset: 'chroma', shot: 'start', wview: 'mac-offen', pkv: 'sand', text: 'morse' };
+const S = { lang: firstLang(), open: null, cset: 'chroma', shot: 'start', wview: 'mac-offen', pkv: 'sand', mail: 0, text: 'morse' };
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 const still = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -87,13 +87,12 @@ const stages = {
 <div class="pills" role="group" aria-label="${t.setsLabel}" id="cs-sets">${CSETS.map((c) => `<button class="pill" type="button" data-cset="${c.id}">${c.name}</button>`).join('')}</div>
 </div>`,
 
-  saver: (t) => `<div class="scr"><canvas id="pong" role="img" aria-label="${esc(t.alt)}"></canvas></div>`,
+  saver: (t) => `<div class="scr"><video id="pong" src="saver/pong-vorschau.mp4" poster="saver/pong-poster.png" width="1280" height="800" muted loop playsinline preload="metadata" aria-label="${esc(t.alt)}"${still.matches ? ' controls' : ' autoplay'}></video></div>`,
 
   dice: (t) => `<div class="shots ww">
 <div class="ww-view"><img id="ww-img" alt="" loading="lazy"></div>
 <div class="pills" role="group" aria-label="${t.viewsLabel}" id="ww-pick">${WVIEWS.map((v, i) => `<button class="pill" type="button" data-wview="${v}">${t.views[i]}</button>`).join('')}</div>
 <div class="pills" role="group" aria-label="${t.designsLabel}" id="ww-designs">${WDESIGNS.map((d) => `<button class="pill" type="button" data-wview="${d[0]}">${d[1]}</button>`).join('')}</div>
-<p class="demo">${t.demo}</p>
 </div>`,
 
   punkt: (t) => `<div class="shots pkw"><div class="pk" id="pk" role="img" aria-label="${esc(t.alt)}"><canvas id="pk-field"></canvas>
@@ -103,18 +102,26 @@ const stages = {
 <div class="pk-val b" id="pk-wetter"><span>Draußen</span><b><svg id="pk-icon" viewBox="0 0 11 11"></svg><span id="pk-grad"></span><small>°C</small></b><em id="pk-wort"></em></div>
 <div class="pk-val l"><span>Systemlast</span><b><span id="pk-last"></span><small>%</small></b><em id="pk-lastw"></em></div></div></div>
 <div class="pk-dock" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><s></s><i></i><i></i></div></div>
-<div class="pills" role="group" aria-label="${t.looksLabel}" id="pk-pick">${Object.keys(PKV).map((k) => `<button class="pill" type="button" data-pkv="${k}">${PKV[k].name}</button>`).join('')}</div>
-<p class="demo">${t.demo}</p></div>`,
+<div class="pills" role="group" aria-label="${t.looksLabel}" id="pk-pick">${Object.keys(PKV).map((k) => `<button class="pill" type="button" data-pkv="${k}">${PKV[k].name}</button>`).join('')}</div></div>`,
 
-  morse: (t) => `<div class="box morse">
+  morse: (t) => `<div class="shots mo"><div class="mc" role="group" aria-label="${esc(t.mailAlt)}">
+<div class="mc-head" aria-hidden="true"><span class="mc-brand"><i></i>Mail</span><span class="mc-cmd"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.2"/><path d="m10.2 10.2 3.3 3.3"/></svg>Suchen, springen, befehlen, KI fragen<kbd>⌘K</kbd></span><span class="mc-new">Schreiben</span></div>
+<div class="mc-body"><div class="mc-side" aria-hidden="true"><small>Eingänge</small>
+<div class="mc-box on"><i class="all"></i>Alle Eingänge<b id="mc-zahl"></b></div>
+${[['J', 'Jona', '#b9cdf5', '#2f4fa8', 1], ['M', 'Mika', '#cdbff5', '#5b3fb8', 1], ['I', 'Info', '#a8e6b4', '#1f7a3a', 0], ['B', 'Bestellungen', '#f2d39b', '#8a5a0b', 1], ['R', 'Rechnungen', '#f5e39a', '#7a6400', 3]].map((k) => `<div class="mc-box${k[4] ? '' : ' dim'}"><i style="--k:${k[2]};--kd:${k[3]}">${k[0]}</i>${k[1]}${k[4] ? `<b>${k[4]}</b>` : ''}</div>`).join('')}
+<small>Kunden · 6</small>
+${[['Bäckerei Sonnleitner', '#f2d39b'], ['Café Lindenhof', '#a8e6b4'], ['Hofladen Wiesengrund', '#a3a39e'], ['Hotel Kranichsee', '#b9cdf5'], ['Studio Fennek', '#a3a39e'], ['Weinbar Tilda', '#cdbff5']].map((k) => `<div class="mc-fold"><i style="--k:${k[1]}"></i>${k[0]}</div>`).join('')}
+<small>Lieferanten · 13</small><small>Weitere · 10</small></div>
+<div class="mc-list" id="mc-list" role="group" aria-label="${t.listLabel}"></div>
+<div class="mc-read" id="mc-read" aria-live="polite"></div></div></div>
+<div class="box morse">
 <div class="sig" aria-hidden="true"><i></i><b></b></div>
 <div class="code" id="m-code" role="img" aria-label="${esc(t.codeAlt)}"></div>
 <div class="field"><label for="m-in">${t.inLabel}</label><input id="m-in" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(S.text)}"></div>
-</div>`,
+</div></div>`,
 
   dash: (t) => `<div class="shots">
 <div class="phone"><img id="shot" alt="" width="590" height="1277" loading="lazy"></div>
-<span class="demo">${t.demo}</span>
 <div class="pills" role="group" aria-label="${t.shotsLabel}" id="shot-pick">${SHOTS.map((k, i) => `<button class="pill" type="button" data-shot="${k}">${t.shots[i]}</button>`).join('')}</div>
 </div>`
 };
@@ -171,10 +178,10 @@ function build() {
   io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); seen.add(e.target.id); io.unobserve(e.target); } }), { threshold: 0.18 });
   works.forEach((w) => { if (!seen.has(w.id)) io.observe(w.el); });
 
-  paintCursor(); paintWW(); paintMorse(); paintShot(); bindPunktum();
+  paintCursor(); paintWW(); paintMorse(); paintMail(); paintShot(); bindPunktum();
   $('m-in').addEventListener('input', (e) => { S.text = e.target.value.slice(0, 20); paintMorse(); });
   onScroll();
-  if (still.matches) { drawField(0); drawPong(); drawPunktum(0); }
+  if (still.matches) { drawField(0); drawPunktum(0); }
 }
 
 /* ---------- Cursor-Sets: echte Vorschau und Download je Set ---------- */
@@ -202,6 +209,43 @@ function paintWW() {
 }
 
 /* ---------- Morse ---------- */
+
+/* Morse: Beispielansicht im Stil des Entwurfs. Alle Namen, Adressen und Inhalte sind erfunden. */
+const MK = { g: ['#a8e6b4', '#1f7a3a'], b: ['#b9cdf5', '#2f4fa8'], l: ['#cdbff5', '#5b3fb8'], s: ['#f2d39b', '#8a5a0b'], y: ['#f5e39a', '#7a6400'] };
+const MAILS = [
+  { ini: 'MV', k: 'g', von: 'Marlene Voss', adr: 'm.voss@cafe-lindenhof.example', betreff: 'Angebot Siebträger: zwei Rückfragen', zeit: '09:42', rolle: 'Kunde', wer: 'Café Lindenhof', stand: 'Angebot offen · 2 Siebträger', tag: 'Angebot',
+    weg: ['Angebot gesendet', 'Rückfragen', 'Antwort offen'], anh: ['Aufstellplan.pdf', 'Strom.pdf'],
+    text: ['Hallo Jona,', 'vielen Dank für das Angebot, das passt für uns grundsätzlich sehr gut. Schaffen Sie die Lieferung bis Ende Januar? Und ist die Einweisung für unser Team im Preis enthalten?', 'Viele Grüße, Marlene Voss'] },
+  { ini: 'TR', k: 'b', von: 'Tobias Reuter', adr: 't.reuter@hotel-kranichsee.example', betreff: 'Wartungstermin im Januar', zeit: '09:10', rolle: 'Kunde', wer: 'Hotel Kranichsee', stand: 'Wartung · 2 Maschinen', tag: 'Termin',
+    weg: ['Anfrage', 'Antwort offen'], anh: [],
+    text: ['Hallo Jona,', 'unsere beiden Maschinen wären im Januar wieder fällig. Passt Ihnen die zweite Woche, am liebsten vormittags? Die Mühle an der Bar mahlt außerdem etwas ungleichmäßig.', 'Beste Grüße, Tobias Reuter'] },
+  { ini: 'IS', k: 's', von: 'Ines Sonnleitner', adr: 'ines@baeckerei-sonnleitner.example', betreff: 'Nachbestellung Hausmischung, 12 kg', zeit: '08:51', pille: 'Bis Freitag', rolle: 'Kunde', wer: 'Bäckerei Sonnleitner', stand: 'Lieferung wöchentlich', tag: 'Bestellung',
+    weg: ['Bestellung', 'Antwort offen'], anh: [],
+    text: ['Guten Morgen,', 'wir brauchen wieder 12 kg Hausmischung, gern wie immer in 1-kg-Beuteln. Wenn es bis Freitag klappt, wäre das super, am Wochenende ist bei uns Markt.', 'Danke und liebe Grüße, Ines'] },
+  { ini: 'RD', k: 'y', von: 'Rösterei Dreiklang', adr: 'buchhaltung@roesterei-dreiklang.example', betreff: 'Rechnung RE-4410, Abbuchung am 29.12.', zeit: '08:40', rolle: 'Lieferant', wer: 'Rösterei Dreiklang', stand: 'Abbuchung am 29.12.', tag: 'Rechnung',
+    weg: ['Rechnung', 'Abbuchung offen'], anh: ['RE-4410.pdf'],
+    text: ['Guten Tag,', 'anbei erhalten Sie die Rechnung RE-4410 zur Lieferung vom 18.12. Den Betrag buchen wir am 29.12. von Ihrem Konto ab.', 'Freundliche Grüße, Rösterei Dreiklang'] },
+  { ini: 'PF', k: 'l', von: 'Paketdienst Flinkweg', adr: 'service@flinkweg.example', betreff: 'Sendung 4471 ist unterwegs', zeit: '08:30', rolle: 'Versand', wer: 'Paketdienst Flinkweg', stand: 'Sendung 4471 · unterwegs', tag: 'Sendung',
+    weg: ['Abgeholt', 'Unterwegs', 'Zustellung morgen'], anh: [],
+    text: ['Guten Tag,', 'Ihre Sendung 4471 ist unterwegs und wird voraussichtlich morgen zugestellt. Empfänger ist der Hofladen Wiesengrund.', 'Ihr Paketdienst Flinkweg'] },
+  { ini: 'SA', k: 's', von: 'Steuerbüro Ahrens', adr: 'kanzlei@steuerbuero-ahrens.example', betreff: 'Belege November: zwei fehlen noch', zeit: 'Gestern', pille: 'Dringend', rolle: 'Büro', wer: 'Steuerbüro Ahrens', stand: 'Belege November', tag: 'Belege',
+    weg: ['Nachfrage', 'Antwort offen'], anh: [],
+    text: ['Hallo Jona,', 'für den November fehlen uns noch zwei Belege: die Tankquittung vom 14.11. und die Rechnung der Druckerei. Könnten Sie beide bis Montag nachreichen?', 'Viele Grüße, Steuerbüro Ahrens'] }
+];
+const mcGelesen = new Set([0, 4]);
+function paintMail(wechsel) {
+  const list = $('mc-list'), read = $('mc-read'); if (!list) return;
+  const m = MAILS[S.mail] || MAILS[0], far = (k) => `--k:${MK[k][0]};--kd:${MK[k][1]}`;
+  list.innerHTML = MAILS.map((x, i) => `<button class="mc-row${mcGelesen.has(i) ? '' : ' neu'}" type="button" data-mail="${i}" aria-pressed="${i === S.mail}"><span class="mc-av" style="${far(x.k)}">${x.ini}</span><span class="mc-tx"><b>${esc(x.von)}</b><span>${esc(x.betreff)}</span></span><span class="mc-me">${x.pille ? `<em>${x.pille}</em>` : ''}<time>${x.zeit}</time></span></button>`).join('');
+  $('mc-zahl').textContent = MAILS.length - mcGelesen.size || '';
+  read.innerHTML = `<div class="mc-kunde"><small>${m.rolle}</small><b>${esc(m.wer)}</b><span>${esc(m.stand)}</span></div>
+<div class="mc-mail${wechsel ? ' sw' : ''}"><span class="mc-tag">${m.tag}</span><h3>${esc(m.betreff)}</h3>
+<div class="mc-from"><span class="mc-av" style="${far(m.k)}">${m.ini}</span><b>${esc(m.von)}</b><span>${m.adr}</span><time>${m.zeit}</time></div>
+<div class="mc-way">${m.weg.map((w, i) => `<span${i === m.weg.length - 1 ? ' class="o"' : ''}><i></i>${esc(w)}</span>`).join('')}</div>
+<div class="mc-sheet">${m.text.map((x) => `<p>${esc(x)}</p>`).join('')}</div>
+${m.anh.length ? `<div class="mc-att">${m.anh.map((a) => `<span><i>PDF</i>${a}</span>`).join('')}</div>` : ''}
+<div class="mc-acts" aria-hidden="true"><span class="rep">Antworten</span><span>Mit Claude besprechen</span></div></div>`;
+}
 
 function paintMorse() {
   $('m-code').innerHTML = S.text.toLowerCase().split('').map((ch) => {
@@ -246,6 +290,7 @@ document.addEventListener('click', (e) => {
   if (d.shot) { S.shot = d.shot; paintShot(); return; }
   if (d.wview) { S.wview = d.wview; paintWW(); return; }
   if (d.pkv) { S.pkv = d.pkv; paintPunktum(); return; }
+  if (d.mail) { S.mail = +d.mail; mcGelesen.add(S.mail); paintMail(true); return; }
 });
 
 document.addEventListener('click', (e) => { const a = e.target.closest('a[data-werk]'); if (a) zaehle('download-' + a.dataset.werk, 'Download ' + a.dataset.werk); });
@@ -434,43 +479,6 @@ function drawPunktum(ms, dt) {
   paintClock(); pkField.draw(ms, dt);
 }
 
-/* ---------- Bildschirmschoner ---------- */
-
-const P = { x: 48, y: 27, vx: 0.9, vy: 0.45, l: 22, r: 22 };
-const DIGITS = ['111101101101111', '010110010010111', '111001111100111', '111001111001111', '101101111001001', '111100111001111', '111100111101111', '111001001001001', '111101111101111', '111101111001111'];
-
-function stepPong() {
-  const p = P; p.x += p.vx; p.y += p.vy;
-  if (p.y < 0) { p.y = 0; p.vy = Math.abs(p.vy); }
-  if (p.y > 52) { p.y = 52; p.vy = -Math.abs(p.vy); }
-  const follow = (py) => Math.max(0, Math.min(44, py + Math.max(-0.85, Math.min(0.85, (p.y - 4) - py))));
-  if (p.vx < 0) p.l = follow(p.l); else p.r = follow(p.r);
-  const hit = (py) => p.y + 2 > py && p.y < py + 10;
-  const spin = (py) => Math.max(-1.3, Math.min(1.3, p.vy + (p.y + 1 - (py + 5)) * 0.07));
-  if (p.vx < 0 && p.x <= 4 && p.x > 2 && hit(p.l)) { p.vx = Math.abs(p.vx); p.vy = spin(p.l); }
-  if (p.vx > 0 && p.x >= 90 && p.x < 92 && hit(p.r)) { p.vx = -Math.abs(p.vx); p.vy = spin(p.r); }
-  if (p.x < -6 || p.x > 102) { p.x = 48; p.y = 27; p.vx = (Math.random() < 0.5 ? -1 : 1) * 0.9; p.vy = (Math.random() - 0.5) * 1.2; }
-}
-function drawPong() {
-  const cv = $('pong'); if (!cv) return; const b = cv.getBoundingClientRect(); if (!b.width) return;
-  const d = window.devicePixelRatio || 1, W = Math.round(b.width * d), H = Math.round(b.width * d * 54 / 96);
-  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-  const cx = cv.getContext('2d'), c = W / 96, g = Math.max(1, c * 0.16), p = P;
-  cx.clearRect(0, 0, W, H);
-  const cell = (x, y, col, n) => { const k = n || 1; cx.fillStyle = col; cx.fillRect(x * c + g / 2, y * c + g / 2, k * c - g, k * c - g); };
-  const now = new Date(), txt = String(now.getHours()).padStart(2, '0') + String(now.getMinutes()).padStart(2, '0');
-  let ox = 31; const oy = 22;
-  for (let i = 0; i < 4; i++) {
-    const f = DIGITS[+txt[i]];
-    for (let k = 0; k < 15; k++) if (f[k] === '1') cell(ox + (k % 3) * 2, oy + Math.floor(k / 3) * 2, '#3d3d3d', 2);
-    ox += 8;
-    if (i === 1) { cell(ox, oy + 2, '#3d3d3d', 2); cell(ox, oy + 6, '#3d3d3d', 2); ox += 4; }
-  }
-  const l = Math.round(p.l), r = Math.round(p.r);
-  for (let i = 0; i < 10; i++) { cell(2, l + i, '#f1f1f1'); cell(3, l + i, '#f1f1f1'); cell(92, r + i, '#f1f1f1'); cell(93, r + i, '#f1f1f1'); }
-  cell(Math.round(p.x), Math.round(p.y), '#f1f1f1', 2);
-}
-
 /* ---------- Bewegung beim Scrollen ---------- */
 
 const lockup = document.querySelector('.lockup'), topbar = $('topbar'), rail = $('rail'), endword = $('endword'), mq = $('mq');
@@ -525,25 +533,24 @@ if (FINE && !still.matches) {
 
 /* ---------- Takt ---------- */
 
-let raf = 0, last = 0, acc = 0;
+let raf = 0, last = 0;
 function tick(t) {
   if (!document.hidden) {
     const dt = Math.min(100, t - (last || t)); last = t;
     if (!still.matches) {
-      acc += dt; while (acc >= 33) { stepPong(); acc -= 33; }
       vel += ((sy - lastSy) - vel) * 0.2; if (Math.abs(sy - lastSy) > 0.5) mqDir = sy > lastSy ? 1 : -1; lastSy = sy;
       if (!mqHalf) mqHalf = mq.scrollWidth / 2;
       if (mqHalf) { mqX -= mqDir * (0.6 + Math.min(40, Math.abs(vel)) * 0.55) * (dt / 16.7); if (mqX <= -mqHalf) mqX += mqHalf; if (mqX > 0) mqX -= mqHalf; mq.style.transform = `translate3d(${mqX.toFixed(1)}px,0,0)`; }
       if (cur) { cx0 += (tx - cx0) * 0.24; cy0 += (ty - cy0) * 0.24; cur.style.transform = `translate3d(${cx0.toFixed(1)}px,${cy0.toFixed(1)}px,0)`; }
     }
     if (heroOn) drawField(still.matches ? 0 : t, dt);
-    drawPong(); drawPunktum(still.matches ? 0 : t, dt);
+    drawPunktum(still.matches ? 0 : t, dt);
   }
   if (!still.matches) raf = requestAnimationFrame(tick);
 }
 const restart = () => { cancelAnimationFrame(raf); last = 0; raf = requestAnimationFrame(tick); };
 if (still.addEventListener) still.addEventListener('change', restart);
-window.addEventListener('resize', () => { mqHalf = 0; onScroll(); if (still.matches) { drawField(0); drawPong(); } });
+window.addEventListener('resize', () => { mqHalf = 0; onScroll(); if (still.matches) drawField(0); });
 
 document.querySelectorAll('.hero .ch').forEach((el, i) => el.style.setProperty('--i', i));
 document.querySelectorAll('.hero .mark span').forEach((el, i) => el.style.setProperty('--i', i));
