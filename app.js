@@ -25,7 +25,7 @@ de: {
   cursor: { platform: 'Windows 10 und 11', name: 'Cursor-Sets', line: '14 animierte Sets für Windows.', setsLabel: 'Set wählen', fits: 'Passt zu', all: 'Alle 14 Sets', gifAlt: 'Animation der Zeiger Normal, Link, Beschäftigt und Text', pngAlt: 'Alle 17 Zeiger des Sets auf hellem und dunklem Grund', steps: ['ZIP entpacken.', 'Rechtsklick auf „Installieren.inf“, dann „Installieren“.', 'In den Mauseinstellungen „Übernehmen“.'], facts: [['System', 'Windows 10 und 11'], ['Sets', '14'], ['Zeiger je Set', '17'], ['Lizenz', 'CC BY 4.0']] },
   saver: { platform: 'Mac', name: 'Bildschirmschoner', line: 'Spielt von selbst. Mit Uhr.', alt: 'Zwei Schläger spielen einen Ball hin und her, in der Mitte steht die Uhrzeit', steps: ['Datei öffnen.', 'In den Systemeinstellungen auswählen.', 'Farbthema wählen.'], facts: [['System', 'macOS']] },
   dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Würfelleiste für den Mac.', viewsLabel: 'Ansicht wählen', views: ['Dunkel', 'Warm'], viewAlt: 'Würfelwerk am rechten Bildschirmrand', steps: ['DMG öffnen.', '„Würfelwerk“ in „Programme“ ziehen.', 'Beim ersten Start unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.7.5'], ['Apple-Prüfung', 'nicht notarisiert']] },
-  punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper aus Punkten. Mit Uhr und Wetter.', alt: 'Punktfeld mit Uhrzeit und Datum', steps: ['ZIP entpacken, „Punktum“ in „Programme“ ziehen.', 'Doppelklick. Beim ersten Mal öffnet der Mac die App nicht.', 'Unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.6.2, Vorabversion'], ['Apple-Prüfung', 'nicht notarisiert'], ['Wetter', 'Open-Meteo.com']] },
+  punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper aus Punkten. Mit Uhr und Wetter.', alt: 'Mac-Bildschirm mit Punktfeld. Darauf eine Kachel mit Datum, Uhrzeit, Sekundenleiste, Akku, Wetter und Systemlast.', looksLabel: 'Vorlage', demo: 'Uhr und Datum echt. Werte als Beispiel.', steps: ['ZIP entpacken, „Punktum“ in „Programme“ ziehen.', 'Doppelklick. Beim ersten Mal öffnet der Mac die App nicht.', 'Unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.6.2, Vorabversion'], ['Apple-Prüfung', 'nicht notarisiert'], ['Wetter', 'Open-Meteo.com']] },
   morse: { platform: 'Mac', name: 'Morse', line: 'Mail für den Mac.', inLabel: 'Text', codeAlt: 'Der Text als Morsezeichen', stepsTitle: 'Stand', steps: ['Design steht.', 'Bau läuft an.', 'Freie Fassung geplant.'], facts: [['System', 'macOS'], ['Download', 'noch keiner'], ['KI', 'optional']] },
   dash: { platform: 'Home Assistant · Handy', name: 'Zuhause Dots', line: 'Handy-Dashboard für Home Assistant.', shotsLabel: 'Ansicht wählen', shots: ['Start', 'Licht', 'Rollos', 'Küche', 'Energie', 'Szene'], shotAlt: 'Ansicht mit Beispieldaten', demo: 'Beispieldaten', steps: ['„zuhause-dots-card.js“ nach „config/www“ kopieren.', 'Als Ressource eintragen (JavaScript-Modul).', 'Beispiel-Dashboard einfügen, eigene Geräte eintragen.'], facts: [['System', 'Home Assistant'], ['Oberfläche', 'Deutsch'], ['Lizenz', 'MIT']] }
 },
@@ -37,7 +37,7 @@ en: {
   cursor: { platform: 'Windows 10 and 11', name: 'Cursor sets', line: '14 animated sets for Windows.', setsLabel: 'Choose a set', fits: 'Fits', all: 'All 14 sets', gifAlt: 'Animation of the pointers Normal, Link, Busy and Text', pngAlt: 'All 17 pointers of the set on light and dark ground', steps: ['Unpack the ZIP.', 'Right-click “Installieren.inf”, then “Install”.', 'Click “Apply” in the mouse settings.'], facts: [['System', 'Windows 10 and 11'], ['Sets', '14'], ['Pointers per set', '17'], ['License', 'CC BY 4.0']] },
   saver: { platform: 'Mac', name: 'Screensaver', line: 'Plays itself. With a clock.', alt: 'Two paddles play a ball back and forth, the time sits in the middle', steps: ['Open the file.', 'Select it in System Settings.', 'Pick a colour theme.'], facts: [['System', 'macOS']] },
   dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Dice bar for the Mac.', viewsLabel: 'Choose a view', views: ['Dark', 'Warm'], viewAlt: 'Würfelwerk at the right edge of the screen', steps: ['Open the DMG.', 'Drag “Würfelwerk” to “Applications”.', 'On first launch choose “Open Anyway” under “Privacy & Security”.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.7.5'], ['Apple check', 'not notarised']] },
-  punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper made of dots. With clock and weather.', alt: 'Dot field with time and date', steps: ['Unpack the ZIP, drag “Punktum” to “Applications”.', 'Double-click. The first time, the Mac will not open the app.', 'Choose “Open Anyway” under “Privacy & Security”.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.6.2, preview'], ['Apple check', 'not notarised'], ['Weather', 'Open-Meteo.com']] },
+  punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper made of dots. With clock and weather.', alt: 'Mac screen with a dot field. On it a tile with date, time, seconds bar, battery, weather and system load.', looksLabel: 'Preset', demo: 'Clock and date are real. Values are examples.', steps: ['Unpack the ZIP, drag “Punktum” to “Applications”.', 'Double-click. The first time, the Mac will not open the app.', 'Choose “Open Anyway” under “Privacy & Security”.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.6.2, preview'], ['Apple check', 'not notarised'], ['Weather', 'Open-Meteo.com'], ['Language', 'German']] },
   morse: { platform: 'Mac', name: 'Morse', line: 'Mail for the Mac.', inLabel: 'Text', codeAlt: 'The text in Morse code', stepsTitle: 'Status', steps: ['Design settled.', 'Build starting.', 'Free version planned.'], facts: [['System', 'macOS'], ['Download', 'none yet'], ['AI', 'optional']] },
   dash: { platform: 'Home Assistant · phone', name: 'Zuhause Dots', line: 'Phone dashboard for Home Assistant.', shotsLabel: 'Choose a view', shots: ['Home', 'Lights', 'Blinds', 'Kitchen', 'Energy', 'Scene'], shotAlt: 'view with sample data', demo: 'Sample data', steps: ['Copy “zuhause-dots-card.js” to “config/www”.', 'Add it as a resource (JavaScript module).', 'Paste the sample dashboard, enter your own devices.'], facts: [['System', 'Home Assistant'], ['Interface', 'German'], ['License', 'MIT']] }
 }
@@ -70,7 +70,7 @@ const firstLang = () => {
   if (m) return m[1];
   return (navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en';
 };
-const S = { lang: firstLang(), open: null, cset: 'chroma', shot: 'start', wview: 'dunkel', text: 'morse' };
+const S = { lang: firstLang(), open: null, cset: 'chroma', shot: 'start', wview: 'dunkel', pkv: 'sand', text: 'morse' };
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 const still = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -92,7 +92,15 @@ const stages = {
 <div class="pills" role="group" aria-label="${t.viewsLabel}" id="ww-pick">${WVIEWS.map((v, i) => `<button class="pill" type="button" data-wview="${v[0]}">${t.views[i]}</button>`).join('')}</div>
 </div>`,
 
-  punkt: (t) => `<div class="pk" id="pk" role="img" aria-label="${esc(t.alt)}"><canvas id="pk-field"></canvas><div class="pk-ui" aria-hidden="true"><span id="pk-date"></span><b id="pk-time"></b></div></div>`,
+  punkt: (t) => `<div class="shots pkw"><div class="pk" id="pk" role="img" aria-label="${esc(t.alt)}"><canvas id="pk-field"></canvas>
+<div class="pk-bar" aria-hidden="true"><i class="a"></i><i></i><i></i><i></i><i></i><span></span><svg class="pk-sign" viewBox="0 0 18 18">${[3.6, 9, 14.4].map((y, r) => [3.6, 9, 14.4].map((x, c) => `<circle cx="${x}" cy="${y}" r="${r === 2 && c === 2 ? 2.4 : 1.7}" opacity="${r === 2 && c === 2 ? 1 : 0.42}"/>`).join('')).join('')}</svg><i class="bat"></i><i></i><i class="t"></i></div>
+<div class="pk-tile" aria-hidden="true"><div class="pk-date"><i class="pk-pulse"></i><span id="pk-date"></span></div><b class="pk-time" id="pk-time"></b><canvas id="pk-sec"></canvas>
+<div class="pk-vals"><div class="pk-val g"><span>Akku</span><b>84<small>%</small></b><div class="pk-row">${'<i class="on"></i>'.repeat(8)}<i></i><i></i></div></div>
+<div class="pk-val b" id="pk-wetter"><span>Draußen</span><b><svg id="pk-icon" viewBox="0 0 11 11"></svg><span id="pk-grad"></span><small>°C</small></b><em id="pk-wort"></em></div>
+<div class="pk-val l"><span>Systemlast</span><b><span id="pk-last"></span><small>%</small></b><em id="pk-lastw"></em></div></div></div>
+<div class="pk-dock" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><s></s><i></i><i></i></div></div>
+<div class="pills" role="group" aria-label="${t.looksLabel}" id="pk-pick">${Object.keys(PKV).map((k) => `<button class="pill" type="button" data-pkv="${k}">${PKV[k].name}</button>`).join('')}</div>
+<p class="demo">${t.demo}</p></div>`,
 
   morse: (t) => `<div class="box morse">
 <div class="sig" aria-hidden="true"><i></i><b></b></div>
@@ -229,6 +237,7 @@ document.addEventListener('click', (e) => {
   if (d.cset) { S.cset = d.cset; paintCursor(); return; }
   if (d.shot) { S.shot = d.shot; paintShot(); return; }
   if (d.wview) { S.wview = d.wview; paintWW(); return; }
+  if (d.pkv) { S.pkv = d.pkv; paintPunktum(); return; }
 });
 
 document.addEventListener('click', (e) => { const a = e.target.closest('a[data-werk]'); if (a) zaehle('download-' + a.dataset.werk, 'Download ' + a.dataset.werk); });
@@ -243,32 +252,37 @@ const STUFEN = 14;
 let heroOn = true;
 
 /* Ein Feld auf einer Leinwand. host: Fläche für Maus und Klick. zone(): Rechteck, unter dem die Punkte zurücktreten. */
-function makeField(cv, host, zone) {
+const zufall = (n) => { const v = Math.sin(n * 12.9898 + 4.1414) * 43758.5453; return v - Math.floor(v); };
+function makeField(cv, host, zone, look) {
   let mouse = null, rings = [], mausAnteil = 0, mausOrt = { x: -9999, y: -9999 }, F = null;
   host.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const b = cv.getBoundingClientRect(); mouse = { x: e.clientX - b.left, y: e.clientY - b.top }; });
   host.addEventListener('pointerleave', () => { mouse = null; });
   host.addEventListener('pointerdown', (e) => { const b = cv.getBoundingClientRect(); ring(e.clientX - b.left, e.clientY - b.top); });
   function ring(x, y) { rings.push({ x, y, t: performance.now() }); if (rings.length > 5) rings.shift(); }
-  function lay(w, h) {
-    const a = PF.abstand, cols = Math.floor(w / a) + 1, rows = Math.floor(h / a) + 1, n = cols * rows;
-    const sx = (w - (cols - 1) * a) / 2, sy0 = (h - (rows - 1) * a) / 2;
-    F = { n, w, h, hx: new Float32Array(n), hy: new Float32Array(n), x: new Float32Array(n), y: new Float32Array(n), vx: new Float32Array(n), vy: new Float32Array(n) };
+  function lay(w, h, P, key) {
+    const a = P.abstand, cols = Math.floor(w / a) + 1, rows = Math.floor(h / a) + 1, n = cols * rows;
+    const sx = (w - (cols - 1) * a) / 2 - (P.versetzt ? a / 4 : 0), sy0 = (h - (rows - 1) * a) / 2;
+    F = { n, w, h, key, cols, hx: new Float32Array(n), hy: new Float32Array(n), x: new Float32Array(n), y: new Float32Array(n), vx: new Float32Array(n), vy: new Float32Array(n) };
     let i = 0;
-    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { F.hx[i] = F.x[i] = sx + c * a; F.hy[i] = F.y[i] = sy0 + r * a; i++; }
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { F.hx[i] = F.x[i] = sx + c * a + (P.versetzt && r % 2 ? a / 2 : 0); F.hy[i] = F.y[i] = sy0 + r * a; i++; }
+    /* Regen: je Spalte Tempo, Dauer, Versatz und Vorlauf, wie im Wallpaper */
+    F.regen = Array.from({ length: cols }, (_, c) => [26 + 26 * zufall(c * 1.7 + 3), 9 * (0.75 + 0.5 * zufall(c * 2.3 + 11)), zufall(c * 3.1 + 5), 8 * zufall(c * 0.7 + 1)]);
   }
   function draw(ms, dtMs) {
     const b = cv.getBoundingClientRect(); if (!b.width) return;
     const d = Math.min(2, window.devicePixelRatio || 1), W = Math.round(b.width * d), H = Math.round(b.height * d);
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-    if (!F || F.w !== b.width || F.h !== b.height) lay(b.width, b.height);
+    const P = look ? look() : PF, key = P.abstand + '|' + !!P.versetzt, farbe = P.farbe || '#f1f1f1';
+    if (!F || F.w !== b.width || F.h !== b.height || F.key !== key) lay(b.width, b.height, P, key);
     const cx = cv.getContext('2d'); cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, b.width, b.height);
-    cx.fillStyle = '#f1f1f1';
+    cx.fillStyle = farbe;
 
     const ruhig = still.matches, t = ms / 1000, dt = Math.min(2.5, Math.max(0.05, (dtMs || 16.7) / 16.7)), now = performance.now();
     mausAnteil += ((mouse ? 1 : 0) - mausAnteil) * (1 - Math.pow(0.86, dt)); if (!mouse && mausAnteil < 0.01) mausAnteil = 0;
     if (mouse) mausOrt = mouse;
     const mx = mausOrt.x, my = mausOrt.y, anteil = ruhig ? 0 : mausAnteil;
-    const R = PF.reichweite, R2 = R * R, ausschlag = PF.kraft * R * 0.5, bremse = Math.pow(0.82, dt), feder = PF.feder;
+    const R = P.reichweite, R2 = R * R, ausschlag = P.kraft * R * 0.5, bremse = Math.pow(0.82, dt), feder = P.feder;
+    const art = ruhig ? 'klar' : (P.wetter || 'klar'), wirbel = P.modus === 'wirbel', cols = F.cols, regen = F.regen, himmel = [];
     rings = rings.filter((r) => Math.exp(-(now - r.t) / 1000 * 0.9) >= 0.04);
     const fr = ruhig ? [] : rings.map((r) => { const alter = (now - r.t) / 1000; return [r.x, r.y, alter * 520, Math.exp(-alter * 0.9)]; });
 
@@ -281,7 +295,7 @@ function makeField(cv, host, zone) {
       let tx = ax, ty = ay, glanz = 0, welle = 0, px = ax, py = ay;
       if (anteil > 0.01) {
         const dx = ax - mx, dy = ay - my, d2 = dx * dx + dy * dy;
-        if (d2 < R2) { const dd = Math.max(0.001, Math.sqrt(d2)), nah = 1 - dd / R, weg = ausschlag * nah * nah * anteil; tx += dx / dd * weg; ty += dy / dd * weg; glanz = 0.8 * nah * anteil; }
+        if (d2 < R2) { const dd = Math.max(0.001, Math.sqrt(d2)), nah = 1 - dd / R, weg = ausschlag * nah * nah * anteil, ux = dx / dd, uy = dy / dd; if (wirbel) { tx += -uy * weg + ux * weg * 0.25; ty += ux * weg + uy * weg * 0.25; } else { tx += ux * weg; ty += uy * weg; } glanz = 0.8 * nah * anteil; }
       }
       const bewegt = tx !== ax || ty !== ay || vx[i] !== 0 || vy[i] !== 0 || x[i] !== ax || y[i] !== ay;
       if (bewegt || fr.length) {
@@ -294,15 +308,28 @@ function makeField(cv, host, zone) {
         if (Math.abs(VX) + Math.abs(VY) < 0.003 && Math.abs(X - ax) + Math.abs(Y - ay) < 0.03 && glanz < 0.004 && welle < 0.004) { X = ax; Y = ay; VX = 0; VY = 0; }
         x[i] = X; y[i] = Y; vx[i] = VX; vy[i] = VY; px = X; py = Y;
       }
-      let deck = PF.deck + (ruhig ? 0 : PF.wogen * (Math.sin(t * 0.9 + ax / 60 + ay / 38) + Math.sin(t * 0.6 - ax / 88 + ay / 70)) * 0.5);
+      let deck = P.deck + (ruhig ? 0 : P.wogen * (Math.sin(t * 0.9 + ax / 60 + ay / 38) + Math.sin(t * 0.6 - ax / 88 + ay / 70)) * 0.5), hell = 0;
+      if (art === 'nacht') {
+        deck *= 0.7;
+        const takt = t / 4 + zufall(i * 0.37 + 1), runde = Math.floor(takt);
+        if (zufall(i * 1.13 + runde * 7.31) < 0.06) { const seit = (takt - runde) * 4 - 2 * zufall(i * 0.91 + runde * 3.17); if (seit > 0) hell = (0.45 + 0.45 * zufall(i * 2.71 + runde)) * Math.exp(-2.14 * seit); }
+      } else if (art === 'wind') {
+        const boe = Math.sin(ax * 0.006 - t * 1.6 + ay * 0.002); if (boe > 0) deck += 0.14 * boe * boe * boe;
+        const lauf = ay * 0.013 + t * 1.1 + 1.7 * Math.sin(ax * 0.006 - t * 0.5); px += 6 * Math.sin(lauf); py += 2 * Math.cos(lauf * 0.7);
+      } else if (art === 'regen') {
+        const g = regen[i % cols], reihe = (i / cols) | 0, lokal = ((t / g[1] + g[2]) % 1) * g[1], kopf = lokal * g[0] - g[3];
+        if (kopf >= reihe) hell = 0.62 * Math.exp(-7.67 * (kopf - reihe) / g[0]);
+      }
+      if (deck < 0) deck = 0;
       if (zx1 > zx0) {
         const ox = Math.max(zx0 - ax, ax - zx1, 0), oy = Math.max(zy0 - ay, ay - zy1, 0), weg = Math.sqrt(ox * ox + oy * oy);
         if (weg < 46) { const f = 0.28 + 0.72 * weg / 46; deck *= f; glanz *= f * f; }
       }
-      if (glanz > 0.03 || welle > 0.04) wach.push(px, py, glanz, welle, deck);
+      if (hell > 0.05 && welle <= 0.04) himmel.push(px, py, hell);
+      else if (glanz > 0.03 || welle > 0.04) wach.push(px, py, glanz, welle, deck);
       else eimer[Math.max(0, Math.min(STUFEN, Math.round(deck * STUFEN / 0.4)))].push(px, py);
     }
-    const r0 = PF.radius;
+    const r0 = P.radius;
     for (let k = 1; k <= STUFEN; k++) {
       const e = eimer[k]; if (!e.length) continue;
       cx.globalAlpha = k * 0.4 / STUFEN; cx.beginPath();
@@ -313,7 +340,12 @@ function makeField(cv, host, zone) {
       const g = wach[j + 2], w = wach[j + 3]; let a = wach[j + 4], r = r0;
       if (g > 0.03) { a = Math.min(1, a + g); r = r0 * (1 + 1.1 * g); }
       if (w > 0.04) { a = Math.max(a, 0.95 * w); r = Math.max(r, r0 * (1 + 1.25 * w)); }
+      cx.fillStyle = P.welle && w * 1.4 > 0.5 ? P.welle : farbe;
       cx.globalAlpha = Math.max(0, Math.min(1, a)); cx.beginPath(); cx.arc(wach[j], wach[j + 1], r, 0, 6.2832); cx.fill();
+    }
+    if (himmel.length) {
+      cx.fillStyle = P.wetterfarbe || farbe;
+      for (let j = 0; j < himmel.length; j += 3) { const hl = himmel[j + 2]; cx.globalAlpha = hl; cx.beginPath(); cx.arc(himmel[j], himmel[j + 1], r0 * (1 + 0.7 * hl), 0, 6.2832); cx.fill(); }
     }
     cx.globalAlpha = 1;
   }
@@ -322,13 +354,71 @@ function makeField(cv, host, zone) {
 const heroField = makeField(field, hero, () => $('nav').getBoundingClientRect());
 const drawField = (ms, dt) => heroField.draw(ms, dt);
 
-/* Punktum: dasselbe Feld im Kleinen, mit Uhr und Datum */
-let pkField = null, pkMin = -1;
-function bindPunktum() { pkField = makeField($('pk-field'), $('pk'), () => document.querySelector('.pk-ui').getBoundingClientRect()); pkMin = -1; paintClock(); }
+/* Punktum: Vorschau wie am Mac. Feld, Kachel und Vorlagen folgen der App (Version 0.6.2);
+   Abstand und Reichweite sind auf die kleine Fläche umgerechnet. Die Werte sind Beispiele, Uhr und Datum echt. */
+const WELT = {
+  pastell: { bg: '#050505', card: '#141414', ink: '#f1f1f1', mid: '#8b8b8b', off: '#333333', g: '#a8e6b4', b: '#b9cdf5', l: '#cdbff5', rosa: '#f2b8c6' },
+  wald: { bg: '#07110a', card: '#102015', ink: '#eef7d6', mid: '#8ea28e', off: '#24402b', g: '#d4f25e', b: '#b8e0b0', l: '#c8b9bd', rosa: '#e6f3c4' }
+};
+const ICON = {
+  klar: ['.....o.....', '.o.......o.', '...........', '....###....', '...#####...', 'o..#####..o', '...#####...', '....###....', '...........', '.o.......o.', '.....o.....'],
+  nacht: ['...........', '.....###...', '....##.....', '...##......', '...##...o..', '...##......', '...###...#.', '....######.', '.....####..', '...........', '.o.........'],
+  regen: ['....###....', '...#####...', '.#########.', '###########', '###########', '.#########.', '...........', '..o..o..o..', '...........', '.o..o..o...', '...........'],
+  wind: ['...........', '...........', '.......##..', '.........#.', 'oooooooo#..', '...........', 'ooooooooooo', '...........', 'ooooo#.....', '......#....', '....##.....']
+};
+const PKV = {
+  sand: { name: 'Sand', welt: 'pastell', ton: '#f2d39b', abstand: 12, radius: 1.2, versetzt: false, reichweite: 150, kraft: 0.6, rueck: 0.45, modus: 'ausweichen', wetter: 'klar', wort: 'klar', grad: '4' },
+  wald: { name: 'Wald', welt: 'wald', ton: '#d4f25e', abstand: 13, radius: 1.2, versetzt: true, reichweite: 170, kraft: 0.55, rueck: 0.35, modus: 'ausweichen', wetter: 'nacht', wort: 'klare Nacht', grad: '−1' },
+  regenabend: { name: 'Regenabend', welt: 'pastell', ton: '#b9cdf5', abstand: 12, radius: 1.2, versetzt: false, reichweite: 160, kraft: 0.55, rueck: 0.35, modus: 'ausweichen', wetter: 'regen', wort: 'Regen', grad: '6' },
+  lebhaft: { name: 'Lebhaft', welt: 'pastell', ton: '#f2b8c6', abstand: 14, radius: 1.4, versetzt: true, reichweite: 220, kraft: 0.75, rueck: 0.8, modus: 'wirbel', wetter: 'wind', wort: 'windig', grad: '9' }
+};
+const PK_MASS = 0.72; // die Vorschau ist kleiner als ein Bildschirm
+let pkField = null, pkLook = null, pkSek = -1, pkMin = -1, pkLast = -1;
+function bindPunktum() { pkField = makeField($('pk-field'), $('pk'), null, () => pkLook); pkSek = pkMin = pkLast = -1; paintPunktum(); }
+function paintPunktum() {
+  const el = $('pk'); if (!el) return;
+  const v = PKV[S.pkv] || PKV.sand, w = WELT[v.welt];
+  pkLook = { abstand: v.abstand * PK_MASS, radius: Math.max(0.9, v.radius * 0.8), versetzt: v.versetzt, deck: 0.2, wogen: 0.13, reichweite: v.reichweite * 0.6, kraft: v.kraft, feder: 0.02 + v.rueck * 0.14,
+    modus: v.modus, wetter: v.wetter, farbe: v.ton, wetterfarbe: v.wetter === 'nacht' ? w.ink : w.b, welle: v.ton === w.rosa ? w.b : w.rosa };
+  const st = el.style;
+  st.setProperty('--pk-bg', w.bg); st.setProperty('--pk-card', w.card); st.setProperty('--pk-ink', w.ink); st.setProperty('--pk-mid', w.mid); st.setProperty('--pk-off', w.off);
+  st.setProperty('--pk-g', w.g); st.setProperty('--pk-b', w.b); st.setProperty('--pk-l', w.l); st.setProperty('--pk-ton', v.ton);
+  $('pk-grad').textContent = v.grad; $('pk-wort').textContent = v.wort;
+  $('pk-pick').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pkv === S.pkv)));
+  pkSek = -1; paintClock();
+}
 function paintClock() {
-  const now = new Date(); if (now.getMinutes() === pkMin) return; pkMin = now.getMinutes();
-  $('pk-time').textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-  $('pk-date').textContent = now.toLocaleDateString(S.lang === 'de' ? 'de-DE' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  const now = new Date(), sek = now.getSeconds(); if (sek === pkSek) return; pkSek = sek;
+  if (now.getMinutes() !== pkMin) {
+    pkMin = now.getMinutes();
+    $('pk-time').textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    $('pk-date').textContent = now.toLocaleDateString('de-DE', { weekday: 'long' }) + ' · ' + now.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' });
+  }
+  const v = PKV[S.pkv] || PKV.sand, t = now.getTime() / 1000;
+  /* Systemlast: ruhige Beispielkurve */
+  const last = Math.round(Math.max(3, 24 + 13 * Math.sin(t / 9) + 7 * Math.sin(t / 2.6)));
+  if (last !== pkLast && sek % 2 === 0 || pkLast < 0) { pkLast = last; $('pk-last').textContent = last; $('pk-lastw').textContent = last < 20 ? 'ruhig' : last < 60 ? 'aktiv' : 'hoch'; }
+  /* Wetter-Icon aus Punkten: die mit „o“ funkeln im Sekundentakt */
+  const m = ICON[v.wetter] || ICON.klar; let svg = '';
+  for (let r = 0; r < 11; r++) for (let c = 0; c < 11; c++) { const z = m[r][c]; if (z === '.') continue; svg += `<circle cx="${c + 0.5}" cy="${r + 0.5}" r=".37"${z === 'o' && (r + c % 3 + sek) % 3 === 0 ? ' opacity=".35"' : ''}/>`; }
+  $('pk-icon').innerHTML = svg;
+  /* Sekundenleiste: vier Reihen feiner Punkte, links gefüllt, drei Spalten Schweif */
+  const cv = $('pk-sec'), b = cv.getBoundingClientRect(); if (!b.width) return;
+  const d = Math.min(2, window.devicePixelRatio || 1), u = b.height / 16, W = Math.round(b.width * d), H = Math.round(b.height * d);
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const cx = cv.getContext('2d'), cs = getComputedStyle($('pk')), ton = v.ton, aus = cs.getPropertyValue('--pk-off').trim() || '#333';
+  cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, b.width, b.height);
+  const cols = Math.floor(b.width / (4 * u)), voll = Math.round(sek / 59 * cols);
+  for (let pass = 0; pass < 3; pass++) {
+    cx.fillStyle = pass === 0 ? aus : ton; cx.globalAlpha = pass === 1 ? 0.5 : 1; cx.beginPath();
+    for (let c = 0; c < cols; c++) {
+      const art = c < voll ? 2 : c < voll + 3 ? 1 : 0; if (art !== pass) continue;
+      const r = (art === 1 ? 0.7 : 0.95) * u;
+      for (let z = 0; z < 4; z++) { const x = (2 + c * 4) * u, y = (2 + z * 4) * u; cx.moveTo(x + r, y); cx.arc(x, y, r, 0, 6.2832); }
+    }
+    cx.fill();
+  }
+  cx.globalAlpha = 1;
 }
 function drawPunktum(ms, dt) {
   const el = $('pk'); if (!el || !pkField) return;
