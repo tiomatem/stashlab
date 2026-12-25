@@ -16,3 +16,4 @@ Nach Änderungen an `style.css` oder `app.js` die Zahl hinter `?v=` in den HTML-
 
 - `cursor/`: 14 animierte Cursor-Sets für Windows (ZIP je Set und Komplettpaket), Vorschaubilder, Anleitung, Lizenz CC BY 4.0
 - `dashboard/`: Zuhause Dots, Handy-Dashboard für Home Assistant (ZIP), Bildschirmfotos mit Beispieldaten, Anleitung, Lizenz MIT
+- `wuerfelwerk/`: Würfelwerk 0.7.5 als DMG (nicht bei Apple notarisiert). Der Quelltext liegt im Projekt `tiomatem/wuerfelwerk`.

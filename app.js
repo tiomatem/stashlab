@@ -7,12 +7,13 @@
 const WERKE = {
   cursor: { stand: 'ok', laden: '' },      // eigene Knöpfe je Set, siehe cursorActs
   saver: { stand: 'soon', laden: '' },
-  dice: { stand: 'soon', laden: '' },
+  dice: { stand: 'ok', laden: 'wuerfelwerk/Wuerfelwerk-0.7.5.dmg', kb: 1208 },
+  punkt: { stand: 'soon', laden: '' },
   morse: { stand: 'wip', laden: '' },
   dash: { stand: 'beta', laden: 'dashboard/zuhause-dots.zip' }
 };
-const ORDER = ['cursor', 'saver', 'dice', 'morse', 'dash'];
-const C = { cursor: '#a8e6b4', saver: '#f2d39b', dice: '#f2b8c6', morse: '#b9cdf5', dash: '#cdbff5' };
+const ORDER = ['cursor', 'saver', 'dice', 'punkt', 'morse', 'dash'];
+const C = { cursor: '#a8e6b4', saver: '#f2d39b', dice: '#f2b8c6', punkt: '#f5e39a', morse: '#b9cdf5', dash: '#cdbff5' };
 const SC = { ok: '#a8e6b4', beta: '#a8e6b4', soon: '#f2d39b', wip: '#cdbff5' };
 
 const COPY = {
@@ -23,7 +24,8 @@ de: {
   contact: 'Kontakt', source: 'Quellcode', imprint: 'Impressum', privacy: 'Datenschutz',
   cursor: { platform: 'Windows 10 und 11', name: 'Cursor-Sets', line: '14 animierte Sets für Windows.', setsLabel: 'Set wählen', fits: 'Passt zu', all: 'Alle 14 Sets', gifAlt: 'Animation der Zeiger Normal, Link, Beschäftigt und Text', pngAlt: 'Alle 17 Zeiger des Sets auf hellem und dunklem Grund', steps: ['ZIP entpacken.', 'Rechtsklick auf „Installieren.inf“, dann „Installieren“.', 'In den Mauseinstellungen „Übernehmen“.'], facts: [['System', 'Windows 10 und 11'], ['Sets', '14'], ['Zeiger je Set', '17'], ['Lizenz', 'CC BY 4.0']] },
   saver: { platform: 'Mac', name: 'Bildschirmschoner', line: 'Spielt von selbst. Mit Uhr.', alt: 'Zwei Schläger spielen einen Ball hin und her, in der Mitte steht die Uhrzeit', steps: ['Datei öffnen.', 'In den Systemeinstellungen auswählen.', 'Farbthema wählen.'], facts: [['System', 'macOS']] },
-  dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Würfel für den Mac.', d: 'W', roll: 'Würfeln', again: 'Nochmal', diceLabel: 'Würfel wählen', hist: 'Verlauf', steps: ['DMG öffnen.', 'In „Programme“ ziehen.', 'Maus an den rechten Bildschirmrand.'], facts: [['System', 'macOS']] },
+  dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Würfelleiste für den Mac.', d: 'W', roll: 'Würfeln', again: 'Nochmal', diceLabel: 'Würfel wählen', hist: 'Verlauf', steps: ['DMG öffnen.', '„Würfelwerk“ in „Programme“ ziehen.', 'Beim ersten Start unter „Datenschutz & Sicherheit“ auf „Trotzdem öffnen“.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.7.5'], ['Apple-Prüfung', 'nicht notarisiert']] },
+  punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper aus Punkten. Mit Uhr und Wetter.', alt: 'Punktfeld mit Uhrzeit und Datum', stepsTitle: 'Stand', steps: ['Läuft am Mac.', 'Uhr, Wetter und Einstellungen sind drin.', 'Paket zum Laden folgt.'], facts: [['System', 'macOS'], ['Download', 'noch keiner']] },
   morse: { platform: 'Mac', name: 'Morse', line: 'Mail für den Mac.', inLabel: 'Text', codeAlt: 'Der Text als Morsezeichen', stepsTitle: 'Stand', steps: ['Design steht.', 'Bau läuft an.', 'Freie Fassung geplant.'], facts: [['System', 'macOS'], ['Download', 'noch keiner'], ['KI', 'optional']] },
   dash: { platform: 'Home Assistant · Handy', name: 'Zuhause Dots', line: 'Handy-Dashboard für Home Assistant.', shotsLabel: 'Ansicht wählen', shots: ['Start', 'Licht', 'Rollos', 'Küche', 'Energie', 'Szene'], shotAlt: 'Ansicht mit Beispieldaten', demo: 'Beispieldaten', steps: ['„zuhause-dots-card.js“ nach „config/www“ kopieren.', 'Als Ressource eintragen (JavaScript-Modul).', 'Beispiel-Dashboard einfügen, eigene Geräte eintragen.'], facts: [['System', 'Home Assistant'], ['Oberfläche', 'Deutsch'], ['Lizenz', 'MIT']] }
 },
@@ -34,7 +36,8 @@ en: {
   contact: 'Contact', source: 'Source code', imprint: 'Imprint', privacy: 'Privacy',
   cursor: { platform: 'Windows 10 and 11', name: 'Cursor sets', line: '14 animated sets for Windows.', setsLabel: 'Choose a set', fits: 'Fits', all: 'All 14 sets', gifAlt: 'Animation of the pointers Normal, Link, Busy and Text', pngAlt: 'All 17 pointers of the set on light and dark ground', steps: ['Unpack the ZIP.', 'Right-click “Installieren.inf”, then “Install”.', 'Click “Apply” in the mouse settings.'], facts: [['System', 'Windows 10 and 11'], ['Sets', '14'], ['Pointers per set', '17'], ['License', 'CC BY 4.0']] },
   saver: { platform: 'Mac', name: 'Screensaver', line: 'Plays itself. With a clock.', alt: 'Two paddles play a ball back and forth, the time sits in the middle', steps: ['Open the file.', 'Select it in System Settings.', 'Pick a colour theme.'], facts: [['System', 'macOS']] },
-  dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Dice for the Mac.', d: 'd', roll: 'Roll', again: 'Again', diceLabel: 'Choose a die', hist: 'History', steps: ['Open the DMG.', 'Drag to “Applications”.', 'Mouse to the right screen edge.'], facts: [['System', 'macOS']] },
+  dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Dice bar for the Mac.', d: 'd', roll: 'Roll', again: 'Again', diceLabel: 'Choose a die', hist: 'History', steps: ['Open the DMG.', 'Drag “Würfelwerk” to “Applications”.', 'On first launch choose “Open Anyway” under “Privacy & Security”.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.7.5'], ['Apple check', 'not notarised']] },
+  punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper made of dots. With clock and weather.', alt: 'Dot field with time and date', stepsTitle: 'Status', steps: ['Runs on the Mac.', 'Clock, weather and settings are in.', 'Download package to follow.'], facts: [['System', 'macOS'], ['Download', 'none yet']] },
   morse: { platform: 'Mac', name: 'Morse', line: 'Mail for the Mac.', inLabel: 'Text', codeAlt: 'The text in Morse code', stepsTitle: 'Status', steps: ['Design settled.', 'Build starting.', 'Free version planned.'], facts: [['System', 'macOS'], ['Download', 'none yet'], ['AI', 'optional']] },
   dash: { platform: 'Home Assistant · phone', name: 'Zuhause Dots', line: 'Phone dashboard for Home Assistant.', shotsLabel: 'Choose a view', shots: ['Home', 'Lights', 'Blinds', 'Kitchen', 'Energy', 'Scene'], shotAlt: 'view with sample data', demo: 'Sample data', steps: ['Copy “zuhause-dots-card.js” to “config/www”.', 'Add it as a resource (JavaScript module).', 'Paste the sample dashboard, enter your own devices.'], facts: [['System', 'Home Assistant'], ['Interface', 'German'], ['License', 'MIT']] }
 }
@@ -91,6 +94,8 @@ const stages = {
 <div class="hist" id="d-hist"></div>
 </div>`,
 
+  punkt: (t) => `<div class="pk" id="pk" role="img" aria-label="${esc(t.alt)}"><canvas id="pk-field"></canvas><div class="pk-ui" aria-hidden="true"><span id="pk-date"></span><b id="pk-time"></b></div></div>`,
+
   morse: (t) => `<div class="box morse">
 <div class="sig" aria-hidden="true"><i></i><b></b></div>
 <div class="code" id="m-code" role="img" aria-label="${esc(t.codeAlt)}"></div>
@@ -115,7 +120,7 @@ const workHtml = (id, i) => {
 <h2><i>${t.name}</i></h2>
 <p class="w-line">${t.line}</p>
 <p class="w-plat">${t.platform}</p>
-<div class="acts"><span class="dl" id="dl-${id}">${ok ? `<a class="cta mag" href="${esc(w.laden)}" download data-werk="${id}">${T.cta}</a>` : ''}</span><button class="gh more mag" type="button" data-more="${id}" aria-expanded="${open}" aria-controls="det-${id}">${open ? T.less : T.more}</button></div>
+<div class="acts"><span class="dl" id="dl-${id}">${ok ? `<a class="cta mag" href="${esc(w.laden)}" download data-werk="${id}">${T.cta}${w.kb ? ` <small>${mb(w.kb)}</small>` : ''}</a>` : ''}</span><button class="gh more mag" type="button" data-more="${id}" aria-expanded="${open}" aria-controls="det-${id}">${open ? T.less : T.more}</button></div>
 <div class="det" id="det-${id}"${open ? '' : ' hidden'}>
 <div class="steps"><h3>${t.stepsTitle || T.install}</h3><ol>${t.steps.map((x, k) => `<li><i>${k + 1}</i><span>${x}</span></li>`).join('')}</ol></div>
 <dl>${t.facts.map((f) => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>
@@ -156,10 +161,10 @@ function build() {
   io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); seen.add(e.target.id); io.unobserve(e.target); } }), { threshold: 0.18 });
   works.forEach((w) => { if (!seen.has(w.id)) io.observe(w.el); });
 
-  paintCursor(); paintDice(false); paintMorse(); paintShot();
+  paintCursor(); paintDice(false); paintMorse(); paintShot(); bindPunktum();
   $('m-in').addEventListener('input', (e) => { S.text = e.target.value.slice(0, 20); paintMorse(); });
   onScroll();
-  if (still.matches) { drawField(0); drawPong(); }
+  if (still.matches) { drawField(0); drawPong(); drawPunktum(0); }
 }
 
 /* ---------- Cursor-Sets: echte Vorschau und Download je Set ---------- */
@@ -248,82 +253,101 @@ document.addEventListener('click', (e) => { const a = e.target.closest('a[data-w
 
 const hero = $('top'), field = $('field');
 const PF = { abstand: 12, radius: 1.2, deck: 0.2, wogen: 0.13, reichweite: 150, kraft: 0.6, feder: 0.02 + 0.45 * 0.14 };
-let mouse = null, rings = [], heroOn = true, mausAnteil = 0, mausOrt = { x: -9999, y: -9999 };
-let FLD = null;   // { n, hx, hy, x, y, vx, vy, w, h }
-hero.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const b = hero.getBoundingClientRect(); mouse = { x: e.clientX - b.left, y: e.clientY - b.top }; });
-hero.addEventListener('pointerleave', () => { mouse = null; });
-hero.addEventListener('pointerdown', (e) => { const b = hero.getBoundingClientRect(); rings.push({ x: e.clientX - b.left, y: e.clientY - b.top, t: performance.now() }); if (rings.length > 5) rings.shift(); });
-
-function layField(w, h) {
-  const a = PF.abstand, cols = Math.floor(w / a) + 1, rows = Math.floor(h / a) + 1, n = cols * rows;
-  const sx = (w - (cols - 1) * a) / 2, sy0 = (h - (rows - 1) * a) / 2;
-  FLD = { n, w, h, hx: new Float32Array(n), hy: new Float32Array(n), x: new Float32Array(n), y: new Float32Array(n), vx: new Float32Array(n), vy: new Float32Array(n) };
-  let i = 0;
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { FLD.hx[i] = FLD.x[i] = sx + c * a; FLD.hy[i] = FLD.y[i] = sy0 + r * a; i++; }
-}
-
 const STUFEN = 14;
-function drawField(ms, dtMs) {
-  const b = field.getBoundingClientRect(); if (!b.width) return;
-  const d = Math.min(2, window.devicePixelRatio || 1), W = Math.round(b.width * d), H = Math.round(b.height * d);
-  if (field.width !== W || field.height !== H) { field.width = W; field.height = H; }
-  if (!FLD || FLD.w !== b.width || FLD.h !== b.height) layField(b.width, b.height);
-  const cx = field.getContext('2d'); cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, b.width, b.height);
-  cx.fillStyle = '#f1f1f1';
+let heroOn = true;
 
-  const ruhig = still.matches, t = ms / 1000, dt = Math.min(2.5, Math.max(0.05, (dtMs || 16.7) / 16.7)), now = performance.now();
-  mausAnteil += ((mouse ? 1 : 0) - mausAnteil) * (1 - Math.pow(0.86, dt)); if (!mouse && mausAnteil < 0.01) mausAnteil = 0;
-  if (mouse) mausOrt = mouse;
-  const mx = mausOrt.x, my = mausOrt.y, anteil = ruhig ? 0 : mausAnteil;
-  const R = PF.reichweite, R2 = R * R, ausschlag = PF.kraft * R * 0.5, bremse = Math.pow(0.82, dt), feder = PF.feder;
-  rings = rings.filter((r) => Math.exp(-(now - r.t) / 1000 * 0.9) >= 0.04);
-  const fr = ruhig ? [] : rings.map((r) => { const alter = (now - r.t) / 1000; return [r.x, r.y, alter * 520, Math.exp(-alter * 0.9)]; });
+/* Ein Feld auf einer Leinwand. host: Fläche für Maus und Klick. zone(): Rechteck, unter dem die Punkte zurücktreten. */
+function makeField(cv, host, zone) {
+  let mouse = null, rings = [], mausAnteil = 0, mausOrt = { x: -9999, y: -9999 }, F = null;
+  host.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const b = cv.getBoundingClientRect(); mouse = { x: e.clientX - b.left, y: e.clientY - b.top }; });
+  host.addEventListener('pointerleave', () => { mouse = null; });
+  host.addEventListener('pointerdown', (e) => { const b = cv.getBoundingClientRect(); ring(e.clientX - b.left, e.clientY - b.top); });
+  function ring(x, y) { rings.push({ x, y, t: performance.now() }); if (rings.length > 5) rings.shift(); }
+  function lay(w, h) {
+    const a = PF.abstand, cols = Math.floor(w / a) + 1, rows = Math.floor(h / a) + 1, n = cols * rows;
+    const sx = (w - (cols - 1) * a) / 2, sy0 = (h - (rows - 1) * a) / 2;
+    F = { n, w, h, hx: new Float32Array(n), hy: new Float32Array(n), x: new Float32Array(n), y: new Float32Array(n), vx: new Float32Array(n), vy: new Float32Array(n) };
+    let i = 0;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { F.hx[i] = F.x[i] = sx + c * a; F.hy[i] = F.y[i] = sy0 + r * a; i++; }
+  }
+  function draw(ms, dtMs) {
+    const b = cv.getBoundingClientRect(); if (!b.width) return;
+    const d = Math.min(2, window.devicePixelRatio || 1), W = Math.round(b.width * d), H = Math.round(b.height * d);
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    if (!F || F.w !== b.width || F.h !== b.height) lay(b.width, b.height);
+    const cx = cv.getContext('2d'); cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, b.width, b.height);
+    cx.fillStyle = '#f1f1f1';
 
-  // Ruhezone: die Werkliste
-  let zx0 = 0, zy0 = 0, zx1 = -1, zy1 = -1;
-  const z = $('nav').getBoundingClientRect(); if (z.width) { zx0 = z.left - b.left - 14; zy0 = z.top - b.top - 8; zx1 = z.right - b.left + 14; zy1 = z.bottom - b.top + 8; }
+    const ruhig = still.matches, t = ms / 1000, dt = Math.min(2.5, Math.max(0.05, (dtMs || 16.7) / 16.7)), now = performance.now();
+    mausAnteil += ((mouse ? 1 : 0) - mausAnteil) * (1 - Math.pow(0.86, dt)); if (!mouse && mausAnteil < 0.01) mausAnteil = 0;
+    if (mouse) mausOrt = mouse;
+    const mx = mausOrt.x, my = mausOrt.y, anteil = ruhig ? 0 : mausAnteil;
+    const R = PF.reichweite, R2 = R * R, ausschlag = PF.kraft * R * 0.5, bremse = Math.pow(0.82, dt), feder = PF.feder;
+    rings = rings.filter((r) => Math.exp(-(now - r.t) / 1000 * 0.9) >= 0.04);
+    const fr = ruhig ? [] : rings.map((r) => { const alter = (now - r.t) / 1000; return [r.x, r.y, alter * 520, Math.exp(-alter * 0.9)]; });
 
-  const { n, hx, hy, x, y, vx, vy } = FLD, eimer = Array.from({ length: STUFEN + 1 }, () => []), wach = [];
-  for (let i = 0; i < n; i++) {
-    const ax = hx[i], ay = hy[i];
-    let tx = ax, ty = ay, glanz = 0, welle = 0, px = ax, py = ay;
-    if (anteil > 0.01) {
-      const dx = ax - mx, dy = ay - my, d2 = dx * dx + dy * dy;
-      if (d2 < R2) { const dd = Math.max(0.001, Math.sqrt(d2)), nah = 1 - dd / R, weg = ausschlag * nah * nah * anteil; tx += dx / dd * weg; ty += dy / dd * weg; glanz = 0.8 * nah * anteil; }
-    }
-    const bewegt = tx !== ax || ty !== ay || vx[i] !== 0 || vy[i] !== 0 || x[i] !== ax || y[i] !== ay;
-    if (bewegt || fr.length) {
-      let X = x[i], Y = y[i], VX = vx[i], VY = vy[i];
-      for (let k = 0; k < fr.length; k++) {
-        const g = fr[k], dx = X - g[0], dy = Y - g[1], dd = Math.max(0.001, Math.sqrt(dx * dx + dy * dy)), ab = dd - g[2];
-        if (ab > -90 && ab < 90) { const q = ab / 36, st = Math.exp(-q * q) * g[3]; VX += dx / dd * st * 1.3 * dt; VY += dy / dd * st * 1.3 * dt; if (st > welle) welle = st; }
+    let zx0 = 0, zy0 = 0, zx1 = -1, zy1 = -1;
+    const z = zone ? zone() : null; if (z && z.width) { zx0 = z.left - b.left - 14; zy0 = z.top - b.top - 8; zx1 = z.right - b.left + 14; zy1 = z.bottom - b.top + 8; }
+
+    const { n, hx, hy, x, y, vx, vy } = F, eimer = Array.from({ length: STUFEN + 1 }, () => []), wach = [];
+    for (let i = 0; i < n; i++) {
+      const ax = hx[i], ay = hy[i];
+      let tx = ax, ty = ay, glanz = 0, welle = 0, px = ax, py = ay;
+      if (anteil > 0.01) {
+        const dx = ax - mx, dy = ay - my, d2 = dx * dx + dy * dy;
+        if (d2 < R2) { const dd = Math.max(0.001, Math.sqrt(d2)), nah = 1 - dd / R, weg = ausschlag * nah * nah * anteil; tx += dx / dd * weg; ty += dy / dd * weg; glanz = 0.8 * nah * anteil; }
       }
-      VX = (VX + (tx - X) * feder * dt) * bremse; VY = (VY + (ty - Y) * feder * dt) * bremse; X += VX * dt; Y += VY * dt;
-      if (Math.abs(VX) + Math.abs(VY) < 0.003 && Math.abs(X - ax) + Math.abs(Y - ay) < 0.03 && glanz < 0.004 && welle < 0.004) { X = ax; Y = ay; VX = 0; VY = 0; }
-      x[i] = X; y[i] = Y; vx[i] = VX; vy[i] = VY; px = X; py = Y;
+      const bewegt = tx !== ax || ty !== ay || vx[i] !== 0 || vy[i] !== 0 || x[i] !== ax || y[i] !== ay;
+      if (bewegt || fr.length) {
+        let X = x[i], Y = y[i], VX = vx[i], VY = vy[i];
+        for (let k = 0; k < fr.length; k++) {
+          const g = fr[k], dx = X - g[0], dy = Y - g[1], dd = Math.max(0.001, Math.sqrt(dx * dx + dy * dy)), ab = dd - g[2];
+          if (ab > -90 && ab < 90) { const q = ab / 36, st = Math.exp(-q * q) * g[3]; VX += dx / dd * st * 1.3 * dt; VY += dy / dd * st * 1.3 * dt; if (st > welle) welle = st; }
+        }
+        VX = (VX + (tx - X) * feder * dt) * bremse; VY = (VY + (ty - Y) * feder * dt) * bremse; X += VX * dt; Y += VY * dt;
+        if (Math.abs(VX) + Math.abs(VY) < 0.003 && Math.abs(X - ax) + Math.abs(Y - ay) < 0.03 && glanz < 0.004 && welle < 0.004) { X = ax; Y = ay; VX = 0; VY = 0; }
+        x[i] = X; y[i] = Y; vx[i] = VX; vy[i] = VY; px = X; py = Y;
+      }
+      let deck = PF.deck + (ruhig ? 0 : PF.wogen * (Math.sin(t * 0.9 + ax / 60 + ay / 38) + Math.sin(t * 0.6 - ax / 88 + ay / 70)) * 0.5);
+      if (zx1 > zx0) {
+        const ox = Math.max(zx0 - ax, ax - zx1, 0), oy = Math.max(zy0 - ay, ay - zy1, 0), weg = Math.sqrt(ox * ox + oy * oy);
+        if (weg < 46) { const f = 0.28 + 0.72 * weg / 46; deck *= f; glanz *= f * f; }
+      }
+      if (glanz > 0.03 || welle > 0.04) wach.push(px, py, glanz, welle, deck);
+      else eimer[Math.max(0, Math.min(STUFEN, Math.round(deck * STUFEN / 0.4)))].push(px, py);
     }
-    let deck = PF.deck + (ruhig ? 0 : PF.wogen * (Math.sin(t * 0.9 + ax / 60 + ay / 38) + Math.sin(t * 0.6 - ax / 88 + ay / 70)) * 0.5);
-    if (zx1 > zx0) {
-      const ox = Math.max(zx0 - ax, ax - zx1, 0), oy = Math.max(zy0 - ay, ay - zy1, 0), weg = Math.sqrt(ox * ox + oy * oy);
-      if (weg < 46) { const f = 0.28 + 0.72 * weg / 46; deck *= f; glanz *= f * f; }
+    const r0 = PF.radius;
+    for (let k = 1; k <= STUFEN; k++) {
+      const e = eimer[k]; if (!e.length) continue;
+      cx.globalAlpha = k * 0.4 / STUFEN; cx.beginPath();
+      for (let j = 0; j < e.length; j += 2) { cx.moveTo(e[j] + r0, e[j + 1]); cx.arc(e[j], e[j + 1], r0, 0, 6.2832); }
+      cx.fill();
     }
-    if (glanz > 0.03 || welle > 0.04) wach.push(px, py, glanz, welle, deck);
-    else eimer[Math.max(0, Math.min(STUFEN, Math.round(deck * STUFEN / 0.4)))].push(px, py);
+    for (let j = 0; j < wach.length; j += 5) {
+      const g = wach[j + 2], w = wach[j + 3]; let a = wach[j + 4], r = r0;
+      if (g > 0.03) { a = Math.min(1, a + g); r = r0 * (1 + 1.1 * g); }
+      if (w > 0.04) { a = Math.max(a, 0.95 * w); r = Math.max(r, r0 * (1 + 1.25 * w)); }
+      cx.globalAlpha = Math.max(0, Math.min(1, a)); cx.beginPath(); cx.arc(wach[j], wach[j + 1], r, 0, 6.2832); cx.fill();
+    }
+    cx.globalAlpha = 1;
   }
-  const r0 = PF.radius;
-  for (let k = 1; k <= STUFEN; k++) {
-    const e = eimer[k]; if (!e.length) continue;
-    cx.globalAlpha = k * 0.4 / STUFEN; cx.beginPath();
-    for (let j = 0; j < e.length; j += 2) { cx.moveTo(e[j] + r0, e[j + 1]); cx.arc(e[j], e[j + 1], r0, 0, 6.2832); }
-    cx.fill();
-  }
-  for (let j = 0; j < wach.length; j += 5) {
-    const g = wach[j + 2], w = wach[j + 3]; let a = wach[j + 4], r = r0;
-    if (g > 0.03) { a = Math.min(1, a + g); r = r0 * (1 + 1.1 * g); }
-    if (w > 0.04) { a = Math.max(a, 0.95 * w); r = Math.max(r, r0 * (1 + 1.25 * w)); }
-    cx.globalAlpha = Math.max(0, Math.min(1, a)); cx.beginPath(); cx.arc(wach[j], wach[j + 1], r, 0, 6.2832); cx.fill();
-  }
-  cx.globalAlpha = 1;
+  return { draw, ring };
+}
+const heroField = makeField(field, hero, () => $('nav').getBoundingClientRect());
+const drawField = (ms, dt) => heroField.draw(ms, dt);
+
+/* Punktum: dasselbe Feld im Kleinen, mit Uhr und Datum */
+let pkField = null, pkMin = -1;
+function bindPunktum() { pkField = makeField($('pk-field'), $('pk'), () => document.querySelector('.pk-ui').getBoundingClientRect()); pkMin = -1; paintClock(); }
+function paintClock() {
+  const now = new Date(); if (now.getMinutes() === pkMin) return; pkMin = now.getMinutes();
+  $('pk-time').textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  $('pk-date').textContent = now.toLocaleDateString(S.lang === 'de' ? 'de-DE' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+}
+function drawPunktum(ms, dt) {
+  const el = $('pk'); if (!el || !pkField) return;
+  const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
+  paintClock(); pkField.draw(ms, dt);
 }
 
 /* ---------- Bildschirmschoner ---------- */
@@ -429,7 +453,7 @@ function tick(t) {
       if (cur) { cx0 += (tx - cx0) * 0.24; cy0 += (ty - cy0) * 0.24; cur.style.transform = `translate3d(${cx0.toFixed(1)}px,${cy0.toFixed(1)}px,0)`; }
     }
     if (heroOn) drawField(still.matches ? 0 : t, dt);
-    drawPong();
+    drawPong(); drawPunktum(still.matches ? 0 : t, dt);
   }
   if (!still.matches) raf = requestAnimationFrame(tick);
 }
@@ -444,7 +468,7 @@ restart();
 const ready = () => {
   if (document.documentElement.classList.contains('ready')) return;
   document.documentElement.classList.add('ready');
-  if (!still.matches) setTimeout(() => { const b = hero.getBoundingClientRect(), k = $('mark').getBoundingClientRect(); rings.push({ x: k.left + k.width / 2 - b.left, y: k.top + k.height / 2 - b.top, t: performance.now() }); }, 500);
+  if (!still.matches) setTimeout(() => { const b = hero.getBoundingClientRect(), k = $('mark').getBoundingClientRect(); heroField.ring(k.left + k.width / 2 - b.left, k.top + k.height / 2 - b.top); }, 500);
 };
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(ready);
 setTimeout(ready, 900);
