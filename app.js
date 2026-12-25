@@ -18,9 +18,9 @@ const SC = { ok: '#a8e6b4', beta: '#a8e6b4', soon: '#f2d39b', wip: '#cdbff5' };
 
 const COPY = {
 de: {
-  langLabel: 'Sprache', navLabel: 'Werke', footLabel: 'Fußzeile', noteLabel: 'Hinweise', logoAlt: 'stashlab Logo', cue: 'Zu den Werken',
+  langLabel: 'Sprache', navLabel: 'Werke', footLabel: 'Fußzeile', noteLabel: 'Über diese Seite', logoAlt: 'stashlab Logo', cue: 'Zu den Werken',
   status: { ok: 'Verfügbar', beta: 'Beta', soon: 'Bald', wip: 'In Arbeit' }, cta: 'Laden', more: 'Details', less: 'Weniger', install: 'Installation',
-  notes: ['Mit KI gebaut.', 'Kostenlos.', 'Ohne Support.', 'Auf eigene Gefahr.'],
+  notes: 'Ich bin Grafiker und kein Programmierer. Im Alltag fehlt mir immer wieder ein kleines Werkzeug, das es so nicht gibt. Inzwischen baue ich mir solche Dinge mit KI selbst. Was dabei entsteht, teile ich hier, kostenlos. Alles ist für meinen eigenen Bedarf entstanden, ohne Support und ohne Gewähr. Die Nutzung erfolgt auf eigene Gefahr.',
   contact: 'Kontakt', bug: 'Fehler melden', bugSubject: 'Fehler', bugBody: 'Was ist passiert?\n\n\nSystem und Version:\n', loads: ['Download', 'Downloads'], source: 'Quellcode', imprint: 'Impressum', privacy: 'Datenschutz',
   cursor: { platform: 'Windows 10 und 11', name: 'Cursor-Sets', line: '14 animierte Sets für Windows.', setsLabel: 'Set wählen', fits: 'Passt zu', all: 'Alle 14 Sets', gifAlt: 'Animation der Zeiger Normal, Link, Beschäftigt und Text', pngAlt: 'Alle 17 Zeiger des Sets auf hellem und dunklem Grund', steps: ['ZIP entpacken.', 'Rechtsklick auf „Installieren.inf“, dann „Installieren“.', 'In den Mauseinstellungen „Übernehmen“.'], facts: [['System', 'Windows 10 und 11'], ['Sets', '14'], ['Zeiger je Set', '17'], ['Lizenz', 'CC BY 4.0']] },
   saver: { platform: 'Mac', name: 'Kaffee Pong', line: 'Screensaver für den Mac.', alt: 'Kurzer Film: Zwei Schläger spielen einen Ball hin und her. Oben die Uhrzeit, in der Mitte der Spielstand, unten eine Kaffeetasse.', steps: ['ZIP entpacken, „Kaffee Pong.saver“ doppelklicken.', 'Installieren bestätigen. Blockiert der Mac: unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.', 'In den Systemeinstellungen unter „Bildschirmschoner“ auswählen.'], facts: [['System', 'macOS 11 oder neuer'], ['Prozessor', 'Intel und Apple-Chip'], ['Version', '1.0'], ['Apple-Prüfung', 'nicht notarisiert']] },
@@ -30,9 +30,9 @@ de: {
   dash: { platform: 'Home Assistant · Handy', name: 'Zuhause Dots', line: 'Handy-Dashboard für Home Assistant.', shotsLabel: 'Ansicht wählen', shots: ['Start', 'Licht', 'Rollos', 'Küche', 'Energie', 'Szene'], shotAlt: 'Ansicht mit Beispieldaten', steps: ['„zuhause-dots-card.js“ nach „config/www“ kopieren.', 'Als Ressource eintragen (JavaScript-Modul).', 'Beispiel-Dashboard einfügen, eigene Geräte eintragen.'], facts: [['System', 'Home Assistant'], ['Oberfläche', 'Deutsch'], ['Lizenz', 'MIT']] }
 },
 en: {
-  langLabel: 'Language', navLabel: 'Works', footLabel: 'Footer', noteLabel: 'Notes', logoAlt: 'stashlab logo', cue: 'To the works',
+  langLabel: 'Language', navLabel: 'Works', footLabel: 'Footer', noteLabel: 'About this site', logoAlt: 'stashlab logo', cue: 'To the works',
   status: { ok: 'Available', beta: 'Beta', soon: 'Soon', wip: 'In progress' }, cta: 'Download', more: 'Details', less: 'Less', install: 'Install',
-  notes: ['Built with AI.', 'Free.', 'No support.', 'At your own risk.'],
+  notes: 'I am a graphic designer, not a programmer. Every now and then I need a small tool that does not exist in that form. These days I build such things myself with AI. Whatever comes out of it I share here, free of charge. Everything was made for my own needs, without support and without warranty. Use it at your own risk.',
   contact: 'Contact', bug: 'Report a bug', bugSubject: 'Bug', bugBody: 'What happened?\n\n\nSystem and version:\n', loads: ['download', 'downloads'], source: 'Source code', imprint: 'Imprint', privacy: 'Privacy',
   cursor: { platform: 'Windows 10 and 11', name: 'Cursor sets', line: '14 animated sets for Windows.', setsLabel: 'Choose a set', fits: 'Fits', all: 'All 14 sets', gifAlt: 'Animation of the pointers Normal, Link, Busy and Text', pngAlt: 'All 17 pointers of the set on light and dark ground', steps: ['Unpack the ZIP.', 'Right-click “Installieren.inf”, then “Install”.', 'Click “Apply” in the mouse settings.'], facts: [['System', 'Windows 10 and 11'], ['Sets', '14'], ['Pointers per set', '17'], ['License', 'CC BY 4.0']] },
   saver: { platform: 'Mac', name: 'Kaffee Pong', line: 'Screensaver for the Mac.', alt: 'Short clip: two paddles play a ball back and forth. The time on top, the score in the middle, a coffee cup below.', steps: ['Unpack the ZIP, double-click “Kaffee Pong.saver”.', 'Confirm the installation. If the Mac blocks it: choose “Open Anyway” under “Privacy & Security”.', 'Select it in System Settings under “Screen Saver”.'], facts: [['System', 'macOS 11 or later'], ['Processor', 'Intel and Apple silicon'], ['Version', '1.0'], ['Apple check', 'not notarised']] },
@@ -144,7 +144,7 @@ ${hat ? `<a class="bug" href="${esc(post)}">${T.bug}</a>` : ''}
 </section>`;
 };
 
-let works = [], noteWords = [], io = null;
+let works = [], io = null;
 
 function build() {
   T = COPY[S.lang];
@@ -161,7 +161,7 @@ function build() {
   $('rail').setAttribute('aria-label', T.navLabel);
   $('rail').innerHTML = ORDER.map((id) => `<a href="#${id}" data-rail="${id}" aria-label="${esc(T[id].name)}"><span>${T[id].name}</span></a>`).join('');
   $('notes').setAttribute('aria-label', T.noteLabel);
-  $('notes').querySelector('p').innerHTML = T.notes.join(' ').split(' ').map((x) => `<span class="w">${x}</span>`).join(' ');
+  $('notes').querySelector('p').textContent = T.notes;
   $('footnav').setAttribute('aria-label', T.footLabel);
   $('f-contact').textContent = T.contact;
   $('f-source').textContent = T.source;
@@ -169,7 +169,6 @@ function build() {
   $('f-privacy').textContent = T.privacy;
 
   works = ORDER.map((id) => ({ id, el: $(id), stage: $(id).querySelector('.w-stage'), rail: $('rail').querySelector(`[data-rail="${id}"]`) }));
-  noteWords = Array.from($('notes').querySelectorAll('.w'));
   mqHalf = 0;
   if (io) io.disconnect();
   io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); seen.add(e.target.id); io.unobserve(e.target); } }), { threshold: 0.18 });
@@ -506,8 +505,6 @@ function onScroll() {
   works.forEach((w) => { const r = w.el.getBoundingClientRect(); if (r.top < vh * 0.5 && r.bottom > vh * 0.5) act = w.id; });
   works.forEach((w) => w.rail.classList.toggle('on', w.id === act));
   rail.classList.toggle('show', sy > hh * 0.8 && $('notes').getBoundingClientRect().top > vh * 0.6);
-  const nr = $('notes').getBoundingClientRect(), p = clamp((vh * 0.82 - nr.top) / (nr.height * 0.9), 0, 1), lit = still.matches ? noteWords.length : Math.round(p * noteWords.length);
-  noteWords.forEach((w, i) => w.classList.toggle('on', i < lit));
   if (still.matches) return;
   if (heroOn) { lockup.style.translate = `0 ${(sy * 0.22).toFixed(1)}px`; field.style.opacity = String(clamp(1 - sy / (hh * 0.8), 0, 1)); }
   works.forEach((w) => { const r = w.el.getBoundingClientRect(); if (r.bottom > -200 && r.top < vh + 200) w.stage.style.setProperty('--py', (clamp((r.top + r.height / 2 - vh / 2) / vh, -1, 1) * 36).toFixed(1) + 'px'); });

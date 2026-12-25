@@ -299,10 +299,8 @@ a.more{display:inline-flex;align-items:center;text-decoration:none}
 .shots .pill{min-height:40px;padding:0 14px;font-size:13px}
 
 /* Hinweise: Wörter leuchten beim Scrollen auf */
-.notes{padding:clamp(90px,22vh,240px) var(--pad);max-width:1552px;margin:0 auto}
-.notes p{margin:0;font-family:var(--tight);font-weight:300;font-size:clamp(40px,8.2vw,136px);letter-spacing:-.045em;line-height:1.02;text-wrap:balance}
-.notes .w{color:#262626;transition:color .5s}
-.notes .w.on{color:var(--ink)}
+.notes{padding:clamp(56px,12vh,120px) var(--pad) clamp(40px,8vh,80px);max-width:1552px;margin:0 auto}
+.notes p{margin:0;max-width:62ch;font-size:15px;line-height:1.65;color:var(--dim);text-wrap:pretty}
 
 /* Fuß */
 .end{border-top:1px solid var(--line);padding:22px var(--pad) 0;overflow:hidden}
@@ -386,6 +384,5 @@ a.more{display:inline-flex;align-items:center;text-decoration:none}
   .js .hero .mark span{scale:1 1}
   .js .work:not(.in) .w-top .rule{transform:none}
   .js .idx a,.js .cue,.js .top .lang{opacity:1}
-  .notes .w{color:var(--ink)}
   .w-stage{translate:none}
 }
