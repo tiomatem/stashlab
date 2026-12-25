@@ -104,8 +104,6 @@ main{display:block;padding:0 var(--pad)}
 .w-plat{margin:0;font-size:13px;color:var(--dim)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .w-n{margin:-2px 0 0;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
-.det .bug{flex:1 0 100%;align-self:flex-start;font-size:13px;color:var(--dim);text-underline-offset:3px;min-height:24px}
-.det .bug:hover{color:var(--ink)}
 .acts .cta{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--c);color:#0b0b0b;text-decoration:none;font-weight:600;font-size:15px}
 .more{min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background-color:transparent;color:var(--ink);font-size:14px;font-weight:600}
 .gh{transition:background-color .25s,transform .2s var(--spring),translate .5s var(--out)}

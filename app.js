@@ -132,12 +132,11 @@ const workHtml = (id, i) => {
 <h2><i>${t.name}</i></h2>
 <p class="w-line">${t.line}</p>
 <p class="w-plat">${t.platform}</p>
-<div class="acts"><span class="dl" id="dl-${id}">${ok ? `<a class="cta mag" href="${esc(w.laden)}" download data-werk="${id}">${T.cta}${w.kb ? ` <small>${mb(w.kb)}</small>` : ''}</a>` : ''}</span><button class="gh more mag" type="button" data-more="${id}" aria-expanded="${open}" aria-controls="det-${id}">${open ? T.less : T.more}</button></div>
+<div class="acts"><span class="dl" id="dl-${id}">${ok ? `<a class="cta mag" href="${esc(w.laden)}" download data-werk="${id}">${T.cta}${w.kb ? ` <small>${mb(w.kb)}</small>` : ''}</a>` : ''}</span><button class="gh more mag" type="button" data-more="${id}" aria-expanded="${open}" aria-controls="det-${id}">${open ? T.less : T.more}</button>${hat ? `<a class="gh more mag" href="${esc(post)}" data-bug="${id}">${T.bug}</a>` : ''}</div>
 ${hat ? `<p class="w-n" id="n-${id}" hidden></p>` : ''}
 <div class="det" id="det-${id}"${open ? '' : ' hidden'}>
 <div class="steps"><h3>${t.stepsTitle || T.install}</h3><ol>${t.steps.map((x, k) => `<li><i>${k + 1}</i><span>${x}</span></li>`).join('')}</ol></div>
 <dl>${t.facts.map((f) => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>
-${hat ? `<a class="bug" href="${esc(post)}">${T.bug}</a>` : ''}
 </div>
 </div>
 <div class="w-stage">${stages[id](t)}</div>
