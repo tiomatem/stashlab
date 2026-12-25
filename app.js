@@ -123,6 +123,13 @@ ${[['Bäckerei Sonnleitner', '#f2d39b'], ['Café Lindenhof', '#a8e6b4'], ['Hofla
 const no = (i) => String(i + 1).padStart(2, '0');
 const seen = new Set();
 
+/* Icons der Knöpfe: Feld 16 × 16, dünne Linie, runde Enden. Die Klasse „a“ bewegt sich beim Überfahren. */
+const ICON_PFAD = {
+  laden: '<path class="a" d="M8 2.5v8M4.5 7 8 10.5 11.5 7"/><path d="M3 13.5h10"/>',
+  mehr: '<path d="M3 8h10"/><path class="a" d="M8 3v10"/>',
+  fehler: '<path d="M2.5 3h11v8h-5l-3 2.5V11h-3z"/><path class="a" d="M8 5.2v2.7M8 9.3v.1"/>'
+};
+const ic = (name) => `<svg class="ic ic-${name}" viewBox="0 0 16 16" aria-hidden="true">${ICON_PFAD[name]}</svg>`;
 const workHtml = (id, i) => {
   const t = T[id], w = WERKE[id], open = S.open === id, ok = (w.stand === 'ok' || w.stand === 'beta') && w.laden, hat = ok || id === 'cursor';
   const post = `mailto:a.simov@outlook.de?subject=${encodeURIComponent(T.bugSubject + ': ' + t.name)}&body=${encodeURIComponent(T.bugBody)}`;
@@ -132,7 +139,7 @@ const workHtml = (id, i) => {
 <h2><i>${t.name}</i></h2>
 <p class="w-line">${t.line}</p>
 <p class="w-plat">${t.platform}</p>
-<div class="acts"><span class="dl" id="dl-${id}">${ok ? `<a class="cta mag" href="${esc(w.laden)}" download data-werk="${id}">${T.cta}${w.kb ? ` <small>${mb(w.kb)}</small>` : ''}</a>` : ''}</span><button class="gh more mag" type="button" data-more="${id}" aria-expanded="${open}" aria-controls="det-${id}">${open ? T.less : T.more}</button>${hat ? `<a class="gh more mag" href="${esc(post)}" data-bug="${id}">${T.bug}</a>` : ''}</div>
+<div class="acts"><span class="dl" id="dl-${id}">${ok ? `<a class="cta mag" href="${esc(w.laden)}" download data-werk="${id}">${ic('laden')}${T.cta}${w.kb ? ` <small>${mb(w.kb)}</small>` : ''}</a>` : ''}</span><button class="gh more mag" type="button" data-more="${id}" aria-expanded="${open}" aria-controls="det-${id}">${ic('mehr')}<span>${open ? T.less : T.more}</span></button>${hat ? `<a class="gh more mag" href="${esc(post)}" data-bug="${id}">${ic('fehler')}${T.bug}</a>` : ''}</div>
 ${hat ? `<p class="w-n" id="n-${id}" hidden></p>` : ''}
 <div class="det" id="det-${id}"${open ? '' : ' hidden'}>
 <div class="steps"><h3>${t.stepsTitle || T.install}</h3><ol>${t.steps.map((x, k) => `<li><i>${k + 1}</i><span>${x}</span></li>`).join('')}</ol></div>
@@ -189,7 +196,7 @@ function paintCursor() {
   $('cs-anim').innerHTML = `<img class="cs-gif" src="cursor/vorschau/${c.id}.gif" alt="${esc(c.name + ': ' + t.gifAlt)}" width="512" height="128" loading="lazy">`;
   $('cs-text').innerHTML = `<b>${c.name}</b> ${S.lang === 'de' ? c.de : c.en} <span>${t.fits}: ${S.lang === 'de' ? c.fit : FIT_EN[c.fit]}.</span>`;
   $('cs-sets').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cset === c.id)));
-  $('dl-cursor').innerHTML = `<a class="cta mag" href="cursor/downloads/cursor-${c.id}.zip" download data-werk="cursor-${c.id}">${T.cta} · ${c.name} <small>${mb(c.kb)}</small></a><a class="gh more alt mag" href="cursor/downloads/cursor-alle.zip" download data-werk="cursor-alle">${t.all} <small>${mb(CALL_KB)}</small></a>`;
+  $('dl-cursor').innerHTML = `<a class="cta mag" href="cursor/downloads/cursor-${c.id}.zip" download data-werk="cursor-${c.id}">${ic('laden')}${T.cta} · ${c.name} <small>${mb(c.kb)}</small></a><a class="gh more alt mag" href="cursor/downloads/cursor-alle.zip" download data-werk="cursor-alle">${ic('laden')}${t.all} <small>${mb(CALL_KB)}</small></a>`;
 }
 
 /* ---------- Würfelwerk: echte Bilder der Leiste ---------- */
@@ -268,7 +275,7 @@ document.addEventListener('click', (e) => {
     [was, S.open].forEach((id) => {
       if (!id) return;
       const on = S.open === id, btn = document.querySelector(`[data-more="${id}"]`);
-      $('det-' + id).hidden = !on; btn.setAttribute('aria-expanded', String(on)); btn.textContent = on ? T.less : T.more;
+      $('det-' + id).hidden = !on; btn.setAttribute('aria-expanded', String(on)); btn.querySelector('span').textContent = on ? T.less : T.more;
     });
     return;
   }
