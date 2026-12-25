@@ -26,7 +26,7 @@ de: {
   saver: { platform: 'Mac', name: 'Bildschirmschoner', line: 'Pong spielt von selbst. Mit Uhr und Kaffeepause.', alt: 'Kurzer Film: Zwei Schläger spielen einen Ball hin und her. Oben die Uhrzeit, in der Mitte der Spielstand, unten eine Kaffeetasse.', steps: ['Datei öffnen.', 'In den Systemeinstellungen auswählen.', 'Farbthema wählen.'], facts: [['System', 'macOS']] },
   dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Würfelleiste für den Mac. Für D&amp;D und andere Rollenspiele.', viewsLabel: 'Ansicht wählen', views: ['Eingeklappt', 'Offen'], designsLabel: 'Design wählen', viewAlt: 'Würfelwerk am rechten Bildschirmrand', designAlt: 'Würfelwerk im Design', steps: ['DMG öffnen.', '„Würfelwerk“ in „Programme“ ziehen.', 'Beim ersten Start unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.7.5'], ['Apple-Prüfung', 'nicht notarisiert']] },
   punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper aus Punkten. Mit Uhr und Wetter.', alt: 'Mac-Bildschirm mit Punktfeld. Darauf eine Kachel mit Datum, Uhrzeit, Sekundenleiste, Akku, Wetter und Systemlast.', looksLabel: 'Vorlage', steps: ['ZIP entpacken, „Punktum“ in „Programme“ ziehen.', 'Doppelklick. Beim ersten Mal öffnet der Mac die App nicht.', 'Unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.6.2, Vorabversion'], ['Apple-Prüfung', 'nicht notarisiert'], ['Wetter', 'Open-Meteo.com']] },
-  morse: { platform: 'Mac', name: 'Morse', line: 'Mail für den Mac.', mailAlt: 'Beispielansicht von Morse: Postfächer, Mailliste und eine geöffnete Mail', listLabel: 'Mails', inLabel: 'Text', codeAlt: 'Der Text als Morsezeichen', stepsTitle: 'Stand', steps: ['Design steht.', 'Bau läuft an.', 'Freie Fassung geplant.'], facts: [['System', 'macOS'], ['Download', 'noch keiner'], ['KI', 'optional']] },
+  morse: { platform: 'Mac', name: 'Morse', line: 'Mail für den Mac.', mailAlt: 'Beispielansicht von Morse: Postfächer, Mailliste und eine geöffnete Mail', listLabel: 'Mails', stepsTitle: 'Stand', steps: ['Design steht.', 'Bau läuft an.', 'Freie Fassung geplant.'], facts: [['System', 'macOS'], ['Download', 'noch keiner'], ['KI', 'optional']] },
   dash: { platform: 'Home Assistant · Handy', name: 'Zuhause Dots', line: 'Handy-Dashboard für Home Assistant.', shotsLabel: 'Ansicht wählen', shots: ['Start', 'Licht', 'Rollos', 'Küche', 'Energie', 'Szene'], shotAlt: 'Ansicht mit Beispieldaten', steps: ['„zuhause-dots-card.js“ nach „config/www“ kopieren.', 'Als Ressource eintragen (JavaScript-Modul).', 'Beispiel-Dashboard einfügen, eigene Geräte eintragen.'], facts: [['System', 'Home Assistant'], ['Oberfläche', 'Deutsch'], ['Lizenz', 'MIT']] }
 },
 en: {
@@ -38,12 +38,11 @@ en: {
   saver: { platform: 'Mac', name: 'Screensaver', line: 'Pong plays itself. With a clock and a coffee break.', alt: 'Short clip: two paddles play a ball back and forth. The time on top, the score in the middle, a coffee cup below.', steps: ['Open the file.', 'Select it in System Settings.', 'Pick a colour theme.'], facts: [['System', 'macOS']] },
   dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Dice bar for the Mac. For D&amp;D and other tabletop RPGs.', viewsLabel: 'Choose a view', views: ['Collapsed', 'Open'], designsLabel: 'Choose a design', viewAlt: 'Würfelwerk at the right edge of the screen', designAlt: 'Würfelwerk in the design', steps: ['Open the DMG.', 'Drag “Würfelwerk” to “Applications”.', 'On first launch choose “Open Anyway” under “Privacy & Security”.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.7.5'], ['Apple check', 'not notarised']] },
   punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper made of dots. With clock and weather.', alt: 'Mac screen with a dot field. On it a tile with date, time, seconds bar, battery, weather and system load.', looksLabel: 'Preset', steps: ['Unpack the ZIP, drag “Punktum” to “Applications”.', 'Double-click. The first time, the Mac will not open the app.', 'Choose “Open Anyway” under “Privacy & Security”.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.6.2, preview'], ['Apple check', 'not notarised'], ['Weather', 'Open-Meteo.com'], ['Language', 'German']] },
-  morse: { platform: 'Mac', name: 'Morse', line: 'Mail for the Mac.', mailAlt: 'Sample view of Morse: mailboxes, mail list and an open mail', listLabel: 'Mails', inLabel: 'Text', codeAlt: 'The text in Morse code', stepsTitle: 'Status', steps: ['Design settled.', 'Build starting.', 'Free version planned.'], facts: [['System', 'macOS'], ['Download', 'none yet'], ['AI', 'optional']] },
+  morse: { platform: 'Mac', name: 'Morse', line: 'Mail for the Mac.', mailAlt: 'Sample view of Morse: mailboxes, mail list and an open mail', listLabel: 'Mails', stepsTitle: 'Status', steps: ['Design settled.', 'Build starting.', 'Free version planned.'], facts: [['System', 'macOS'], ['Download', 'none yet'], ['AI', 'optional']] },
   dash: { platform: 'Home Assistant · phone', name: 'Zuhause Dots', line: 'Phone dashboard for Home Assistant.', shotsLabel: 'Choose a view', shots: ['Home', 'Lights', 'Blinds', 'Kitchen', 'Energy', 'Scene'], shotAlt: 'view with sample data', steps: ['Copy “zuhause-dots-card.js” to “config/www”.', 'Add it as a resource (JavaScript module).', 'Paste the sample dashboard, enter your own devices.'], facts: [['System', 'Home Assistant'], ['Interface', 'German'], ['License', 'MIT']] }
 }
 };
 
-const MORSE = { a: '.-', b: '-...', c: '-.-.', d: '-..', e: '.', f: '..-.', g: '--.', h: '....', i: '..', j: '.---', k: '-.-', l: '.-..', m: '--', n: '-.', o: '---', p: '.--.', q: '--.-', r: '.-.', s: '...', t: '-', u: '..-', v: '...-', w: '.--', x: '-..-', y: '-.--', z: '--..', 'ä': '.-.-', 'ö': '---.', 'ü': '..--', 0: '-----', 1: '.----', 2: '..---', 3: '...--', 4: '....-', 5: '.....', 6: '-....', 7: '--...', 8: '---..', 9: '----.' };
 const CSETS = [
   {"id": "chroma", "name": "Chroma", "bg": "#f2f2f2", "kb": 2179, "de": "Gerundetes Dreieck, dessen Rot-, Grün- und Blaukanal bei Bewegung auffächern. In Ruhe nur ein feiner Farbsaum.", "en": "Rounded triangle whose red, green and blue channels fan out when it moves. At rest just a fine colour fringe.", "fit": "hell und dunkel"},
   {"id": "chroma-schwarz", "name": "Chroma Schwarz", "bg": "#f2f2f2", "kb": 1561, "de": "Wie Chroma, der Versatz läuft in Grautönen statt in Farbe.", "en": "Like Chroma, with the offset in greys instead of colour.", "fit": "hell und dunkel"},
@@ -72,7 +71,7 @@ const firstLang = () => {
   if (m) return m[1];
   return (navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en';
 };
-const S = { lang: firstLang(), open: null, cset: 'chroma', shot: 'start', wview: 'mac-offen', pkv: 'sand', mail: 0, text: 'morse' };
+const S = { lang: firstLang(), open: null, cset: 'chroma', shot: 'start', wview: 'mac-offen', pkv: 'sand', mail: 0 };
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 const still = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -113,12 +112,7 @@ ${[['J', 'Jona', '#b9cdf5', '#2f4fa8', 1], ['M', 'Mika', '#cdbff5', '#5b3fb8', 1
 ${[['Bäckerei Sonnleitner', '#f2d39b'], ['Café Lindenhof', '#a8e6b4'], ['Hofladen Wiesengrund', '#a3a39e'], ['Hotel Kranichsee', '#b9cdf5'], ['Studio Fennek', '#a3a39e'], ['Weinbar Tilda', '#cdbff5']].map((k) => `<div class="mc-fold"><i style="--k:${k[1]}"></i>${k[0]}</div>`).join('')}
 <small>Lieferanten · 13</small><small>Weitere · 10</small></div>
 <div class="mc-list" id="mc-list" role="group" aria-label="${t.listLabel}"></div>
-<div class="mc-read" id="mc-read" aria-live="polite"></div></div></div>
-<div class="box morse">
-<div class="sig" aria-hidden="true"><i></i><b></b></div>
-<div class="code" id="m-code" role="img" aria-label="${esc(t.codeAlt)}"></div>
-<div class="field"><label for="m-in">${t.inLabel}</label><input id="m-in" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(S.text)}"></div>
-</div></div>`,
+<div class="mc-read" id="mc-read" aria-live="polite"></div></div></div></div>`,
 
   dash: (t) => `<div class="shots">
 <div class="phone"><img id="shot" alt="" width="590" height="1277" loading="lazy"></div>
@@ -178,8 +172,7 @@ function build() {
   io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); seen.add(e.target.id); io.unobserve(e.target); } }), { threshold: 0.18 });
   works.forEach((w) => { if (!seen.has(w.id)) io.observe(w.el); });
 
-  paintCursor(); paintWW(); paintMorse(); paintMail(); paintShot(); bindPunktum();
-  $('m-in').addEventListener('input', (e) => { S.text = e.target.value.slice(0, 20); paintMorse(); });
+  paintCursor(); paintWW(); paintMail(); paintShot(); bindPunktum();
   onScroll();
   if (still.matches) { drawField(0); drawPunktum(0); }
 }
@@ -245,14 +238,6 @@ function paintMail(wechsel) {
 <div class="mc-sheet">${m.text.map((x) => `<p>${esc(x)}</p>`).join('')}</div>
 ${m.anh.length ? `<div class="mc-att">${m.anh.map((a) => `<span><i>PDF</i>${a}</span>`).join('')}</div>` : ''}
 <div class="mc-acts" aria-hidden="true"><span class="rep">Antworten</span><span>Mit Claude besprechen</span></div></div>`;
-}
-
-function paintMorse() {
-  $('m-code').innerHTML = S.text.toLowerCase().split('').map((ch) => {
-    const m = MORSE[ch];
-    if (!m) return ch === ' ' ? '<span class="gap"></span>' : '';
-    return '<span>' + m.split('').map((x) => (x === '.' ? '<i></i>' : '<i class="dah"></i>')).join('') + '</span>';
-  }).join('');
 }
 
 /* ---------- Dashboard: echte Ansichten mit Beispieldaten ---------- */
