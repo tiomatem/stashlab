@@ -1,14 +1,14 @@
 # Zuhause Dots (Beta)
 
-Ein dunkles Handy-Dashboard für Home Assistant mit Punkten und Animationen: Start, Licht, Rollläden, Küche, Energie. Szenen zeigen Schritt für Schritt, was sie schalten, mit „Rückgängig“.
+Ein dunkles Handy-Dashboard für Home Assistant mit Punkten und Animationen: Start, Licht, Rollläden, Küche, Energie. Am Tablet zusätzlich mit Grundriss. Szenen zeigen Schritt für Schritt, was sie schalten, mit „Rückgängig“.
 
-Die Oberfläche ist auf **Deutsch**. Gemacht für das Handy (Companion App oder Browser).
+Die Oberfläche ist auf **Deutsch**. Zwei Karten in einer Datei: `zuhause-dots-card` fürs Handy, `zuhause-dots-tablet-card` fürs Tablet.
 
 ## Installieren (ca. 15 Minuten)
 
 1. **Datei kopieren.** `zuhause-dots-card.js` nach `config/www/` legen (z. B. mit dem Add-on „File editor“ oder „Samba share“). Gibt es `www` noch nicht: Ordner anlegen und Home Assistant neu starten.
 2. **Ressource eintragen.** Profil → „Erweiterter Modus“ an. Dann Einstellungen → Dashboards → ⋮ → Ressourcen → Hinzufügen:
-   URL `/local/zuhause-dots-card.js?v=1`, Typ „JavaScript-Modul“.
+   URL `/local/zuhause-dots-card.js?v=2`, Typ „JavaScript-Modul“.
 3. **Dashboard anlegen.** Einstellungen → Dashboards → Hinzufügen → Neues Dashboard. Öffnen, ⋮ → Bearbeiten → ⋮ → Raw-Konfigurationseditor.
 4. **Beispiel einfügen.** Inhalt aus `beispiel-dashboard.yaml` einsetzen und jede ID durch Deine eigene ersetzen (zu finden unter Einstellungen → Geräte & Dienste → Entitäten).
 5. Seite neu laden. In der App: Einstellungen → Companion App → Fehlersuche → „Frontend-Cache zurücksetzen“.
@@ -48,3 +48,39 @@ Alles ist freiwillig. Was Du weglässt, wird ausgeblendet.
 - Keine externen Server: Schriften sind eingebaut.
 - Beta: auf wenigen Geräten getestet. Nutzung auf eigene Verantwortung.
 - Lizenz: MIT. Schriften: siehe `SCHRIFTEN-LIZENZEN.txt`.
+
+## Tablet-Ansicht
+
+Links Deine Wohnung als 3D-Plan, rechts die Seiten. Am besten im Querformat.
+
+Die Datei und die Ressource sind dieselben wie oben. Lege ein zweites Dashboard an und füge `beispiel-tablet.yaml` ein. Alle Schlüssel von oben gelten weiter, dazu kommen:
+
+| Schlüssel | Wofür |
+|---|---|
+| `home` | Dein Grundriss, siehe unten |
+| `speaker` | `media_player.…` |
+| `dishwasher` | `state`, `progress`, `end_time`, `door`, `salt`, `rinse_aid`, `program`, `energy`, `cost` (ausgelegt auf Home Connect) |
+| `washer` | `running` (`binary_sensor`), `power` |
+| `screen_toggle` | `input_boolean.…`: aus = Bildschirm zeigt nur die Uhr |
+| `hide_sidebar` | `true` blendet die Seitenleiste aus, ein Menüknopf holt sie zurück |
+| `kiosk_user` | wie `hide_sidebar`, aber nur für diese Benutzer-ID |
+| `default_panel` | URL-Pfad des Tablet-Dashboards. Wird für den `kiosk_user` als Startseite gesetzt, falls noch keine gewählt ist |
+
+### Grundriss zeichnen
+
+Miss Deine Räume grob aus. Maße in **Metern**, Nullpunkt oben links, `x` nach rechts, `y` nach unten. Wände entstehen von selbst an den Raumkanten.
+
+| In `home` | Angaben |
+|---|---|
+| `rooms` | `name`, `rect: [x, y, Breite, Tiefe]`, optional `label: [x, y]`. Gleicher Name wie in `climate` zeigt die Temperatur |
+| `openings` | Durchgänge und Zimmertüren: `room`, `side` (`north`, `east`, `south`, `west`), `from`, `length` |
+| `windows` | wie `openings`, optional `cover` (muss auch unter `covers` stehen) |
+| `front_door` | wie `openings`. Entriegelt wird nur durch 1 Sekunde Halten auf dem Plan |
+| `devices` | `type`, `at: [x, y]`. Typen: `light` (mit `entity` aus `lights`), `coffee`, `dishwasher`, `washer`, `speaker`, `computer`, `air` (mit `entity`) |
+| `rotate` | Drehung in Grad |
+
+`from` ist der Abstand in Metern von der linken bzw. oberen Ecke der Raumseite.
+
+**Achtung:** Der Knopf „Öffnen“ in der rechten Spalte entriegelt wie am Handy sofort beim Antippen.
+
+Teile Deinen Grundriss nicht zusammen mit Deiner Adresse: Die Konfiguration verrät, wie Deine Wohnung aussieht.

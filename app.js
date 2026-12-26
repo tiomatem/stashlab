@@ -10,7 +10,7 @@ const WERKE = {
   dice: { stand: 'ok', laden: 'wuerfelwerk/Wuerfelwerk-0.7.5.dmg', kb: 1208 },
   punkt: { stand: 'beta', laden: 'punktum/Punktum-0.6.2.zip', kb: 496 },
   morse: { stand: 'wip', laden: '' },
-  dash: { stand: 'beta', laden: 'dashboard/zuhause-dots.zip' }
+  dash: { stand: 'beta', laden: 'dashboard/zuhause-dots.zip', kb: 5383 }
 };
 const ORDER = ['cursor', 'saver', 'dice', 'punkt', 'morse', 'dash'];
 const C = { cursor: '#a8e6b4', saver: '#f2d39b', dice: '#f2b8c6', punkt: '#f5e39a', morse: '#b9cdf5', dash: '#cdbff5' };
@@ -27,7 +27,7 @@ de: {
   dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Würfelleiste für den Mac. Für D&amp;D und andere Rollenspiele.', viewsLabel: 'Ansicht wählen', views: ['Eingeklappt', 'Offen'], designsLabel: 'Design wählen', viewAlt: 'Würfelwerk am rechten Bildschirmrand', designAlt: 'Würfelwerk im Design', steps: ['DMG öffnen.', '„Würfelwerk“ in „Programme“ ziehen.', 'Beim ersten Start unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.7.5'], ['Apple-Prüfung', 'nicht notarisiert']] },
   punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper aus Punkten. Mit Uhr und Wetter.', alt: 'Mac-Bildschirm mit Punktfeld. Darauf eine Kachel mit Datum, Uhrzeit, Sekundenleiste, Akku, Wetter und Systemlast.', looksLabel: 'Vorlage', steps: ['ZIP entpacken, „Punktum“ in „Programme“ ziehen.', 'Doppelklick. Beim ersten Mal öffnet der Mac die App nicht.', 'Unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.6.2, Vorabversion'], ['Apple-Prüfung', 'nicht notarisiert'], ['Wetter', 'Open-Meteo.com']] },
   morse: { platform: 'Mac', name: 'Morse', line: 'Mail für den Mac.', mailAlt: 'Beispielansicht von Morse: Postfächer, Mailliste und eine geöffnete Mail', listLabel: 'Mails', stepsTitle: 'Stand', steps: ['Design steht.', 'Bau läuft an.', 'Freie Fassung geplant.'], facts: [['System', 'macOS'], ['Download', 'noch keiner'], ['KI', 'optional']] },
-  dash: { platform: 'Home Assistant · Handy', name: 'Zuhause Dots', line: 'Handy-Dashboard für Home Assistant.', shotsLabel: 'Ansicht wählen', shots: ['Start', 'Licht', 'Rollos', 'Küche', 'Energie', 'Szene'], shotAlt: 'Ansicht mit Beispieldaten', steps: ['„zuhause-dots-card.js“ nach „config/www“ kopieren.', 'Als Ressource eintragen (JavaScript-Modul).', 'Beispiel-Dashboard einfügen, eigene Geräte eintragen.'], facts: [['System', 'Home Assistant'], ['Oberfläche', 'Deutsch'], ['Lizenz', 'MIT']] }
+  dash: { platform: 'Home Assistant · Handy und Tablet', name: 'Zuhause Dots', line: 'Dashboard für Home Assistant. Am Handy und an der Wand.', picsLabel: 'Bild wählen', pics: ['Überblick', 'Am Tablet', 'Am Handy'], shotsLabel: 'Ansicht wählen', shots: ['Grundriss', 'Start', 'Licht', 'Rollos', 'Küche', 'Energie', 'Szene'], shotAlt: 'Ansicht mit Beispieldaten', steps: ['„zuhause-dots-card.js“ nach „config/www“ kopieren.', 'Als Ressource eintragen (JavaScript-Modul).', 'Beispiel für Handy oder Tablet einfügen, eigene Geräte eintragen.'], facts: [['System', 'Home Assistant'], ['Geräte', 'Handy und Tablet'], ['Tablet', 'mit Grundriss in 3D'], ['Version', '0.10.0, Beta'], ['Oberfläche', 'Deutsch'], ['Lizenz', 'MIT']] }
 },
 en: {
   langLabel: 'Language', navLabel: 'Works', footLabel: 'Footer', noteLabel: 'About this site', logoAlt: 'stashlab logo', cue: 'To the works',
@@ -39,7 +39,7 @@ en: {
   dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Dice bar for the Mac. For D&amp;D and other tabletop RPGs.', viewsLabel: 'Choose a view', views: ['Collapsed', 'Open'], designsLabel: 'Choose a design', viewAlt: 'Würfelwerk at the right edge of the screen', designAlt: 'Würfelwerk in the design', steps: ['Open the DMG.', 'Drag “Würfelwerk” to “Applications”.', 'On first launch choose “Open Anyway” under “Privacy & Security”.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.7.5'], ['Apple check', 'not notarised']] },
   punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper made of dots. With clock and weather.', alt: 'Mac screen with a dot field. On it a tile with date, time, seconds bar, battery, weather and system load.', looksLabel: 'Preset', steps: ['Unpack the ZIP, drag “Punktum” to “Applications”.', 'Double-click. The first time, the Mac will not open the app.', 'Choose “Open Anyway” under “Privacy & Security”.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.6.2, preview'], ['Apple check', 'not notarised'], ['Weather', 'Open-Meteo.com'], ['Language', 'German']] },
   morse: { platform: 'Mac', name: 'Morse', line: 'Mail for the Mac.', mailAlt: 'Sample view of Morse: mailboxes, mail list and an open mail', listLabel: 'Mails', stepsTitle: 'Status', steps: ['Design settled.', 'Build starting.', 'Free version planned.'], facts: [['System', 'macOS'], ['Download', 'none yet'], ['AI', 'optional']] },
-  dash: { platform: 'Home Assistant · phone', name: 'Zuhause Dots', line: 'Phone dashboard for Home Assistant.', shotsLabel: 'Choose a view', shots: ['Home', 'Lights', 'Blinds', 'Kitchen', 'Energy', 'Scene'], shotAlt: 'view with sample data', steps: ['Copy “zuhause-dots-card.js” to “config/www”.', 'Add it as a resource (JavaScript module).', 'Paste the sample dashboard, enter your own devices.'], facts: [['System', 'Home Assistant'], ['Interface', 'German'], ['License', 'MIT']] }
+  dash: { platform: 'Home Assistant · phone and tablet', name: 'Zuhause Dots', line: 'Dashboard for Home Assistant. On the phone and on the wall.', picsLabel: 'Choose an image', pics: ['Overview', 'On the tablet', 'On the phone'], shotsLabel: 'Choose a view', shots: ['Floor plan', 'Home', 'Lights', 'Blinds', 'Kitchen', 'Energy', 'Scene'], shotAlt: 'view with sample data', steps: ['Copy “zuhause-dots-card.js” to “config/www”.', 'Add it as a resource (JavaScript module).', 'Paste the sample for phone or tablet, enter your own devices.'], facts: [['System', 'Home Assistant'], ['Devices', 'phone and tablet'], ['Tablet', 'with a 3D floor plan'], ['Version', '0.10.0, beta'], ['Interface', 'German'], ['License', 'MIT']] }
 }
 };
 
@@ -61,7 +61,9 @@ const CSETS = [
 ];
 const CALL_KB = 31474;
 const FIT_EN = { 'hell und dunkel': 'light and dark', 'helles Windows': 'light Windows', 'dunkles Windows': 'dark Windows' };
-const SHOTS = ['start', 'licht', 'rollos', 'kueche', 'energie', 'szene'];
+/* Zuhause Dots: drei Produktbilder, dann die einzelnen Ansichten. Art: pr = Produktbild, tb = Tablet, ph = Handy */
+const PICS = [['ueberblick', 'pr'], ['tablet', 'pr'], ['handy', 'pr']];
+const SHOTS = [['grundriss', 'tb'], ['start', 'ph'], ['licht', 'ph'], ['rollos', 'ph'], ['kueche', 'ph'], ['energie', 'ph'], ['szene', 'ph']];
 const WVIEWS = ['mac-zu', 'mac-offen'];
 /* Die 13 Designs der App, Namen wie in der App */
 const WDESIGNS = [['notch', 'Notch'], ['gold', 'Gold'], ['glas', 'Glas'], ['glashell', 'Glas hell'], ['neon', 'Neon'], ['pop', 'Pop'], ['terminal', 'Terminal'], ['mitternacht', 'Mitternacht'], ['drachenglut', 'Drachenglut'], ['elfenwald', 'Elfenwald'], ['arkan', 'Arkan'], ['pergament', 'Pergament'], ['graphit', 'Graphit']];
@@ -71,7 +73,7 @@ const firstLang = () => {
   if (m) return m[1];
   return (navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en';
 };
-const S = { lang: firstLang(), open: null, cset: 'chroma', shot: 'start', wview: 'mac-offen', pkv: 'sand', mail: 0 };
+const S = { lang: firstLang(), open: null, cset: 'chroma', shot: 'ueberblick', wview: 'mac-offen', pkv: 'sand', mail: 0 };
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 const still = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -114,9 +116,10 @@ ${[['Bäckerei Sonnleitner', '#f2d39b'], ['Café Lindenhof', '#a8e6b4'], ['Hofla
 <div class="mc-list" id="mc-list" role="group" aria-label="${t.listLabel}"></div>
 <div class="mc-read" id="mc-read" aria-live="polite"></div></div></div></div>`,
 
-  dash: (t) => `<div class="shots">
-<div class="phone"><img id="shot" alt="" width="590" height="1277" loading="lazy"></div>
-<div class="pills" role="group" aria-label="${t.shotsLabel}" id="shot-pick">${SHOTS.map((k, i) => `<button class="pill" type="button" data-shot="${k}">${t.shots[i]}</button>`).join('')}</div>
+  dash: (t) => `<div class="shots ha">
+<div class="ha-view"><img id="shot" alt="" loading="lazy"></div>
+<div class="pills" role="group" aria-label="${t.picsLabel}" id="pic-pick">${PICS.map((k, i) => `<button class="pill" type="button" data-shot="${k[0]}">${t.pics[i]}</button>`).join('')}</div>
+<div class="pills" role="group" aria-label="${t.shotsLabel}" id="shot-pick">${SHOTS.map((k, i) => `<button class="pill" type="button" data-shot="${k[0]}">${t.shots[i]}</button>`).join('')}</div>
 </div>`
 };
 
@@ -251,9 +254,13 @@ ${m.anh.length ? `<div class="mc-att">${m.anh.map((a) => `<span><i>PDF</i>${a}</
 /* ---------- Dashboard: echte Ansichten mit Beispieldaten ---------- */
 
 function paintShot() {
-  const i = Math.max(0, SHOTS.indexOf(S.shot)), img = $('shot');
-  img.src = `dashboard/screenshots/${SHOTS[i]}.png`; img.alt = `${T.dash.shots[i]}: ${T.dash.shotAlt}`;
-  $('shot-pick').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.shot === SHOTS[i])));
+  const img = $('shot'); let p = PICS.findIndex((x) => x[0] === S.shot), k = SHOTS.findIndex((x) => x[0] === S.shot);
+  if (p < 0 && k < 0) { S.shot = PICS[0][0]; p = 0; }
+  const art = p >= 0 ? PICS[p][1] : SHOTS[k][1];
+  img.className = art;
+  img.src = p >= 0 ? `dashboard/bilder/${S.shot}.webp` : `dashboard/screenshots/${S.shot}.webp`;
+  img.alt = p >= 0 ? `Zuhause Dots: ${T.dash.pics[p]}` : `${T.dash.shots[k]}: ${T.dash.shotAlt}`;
+  document.querySelectorAll('#pic-pick button, #shot-pick button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.shot === S.shot)));
 }
 
 /* ---------- Besucherzählung mit GoatCounter ----------
