@@ -8,7 +8,7 @@ const WERKE = {
   cursor: { stand: 'ok', laden: '' },      // eigene Knöpfe je Set, siehe cursorActs
   saver: { stand: 'ok', laden: 'saver/Kaffee-Pong-1.0.zip', kb: 41 },
   dice: { stand: 'ok', laden: 'wuerfelwerk/Wuerfelwerk-0.7.5.dmg', kb: 1208 },
-  punkt: { stand: 'beta', laden: 'punktum/Punktum-0.6.2.zip', kb: 496 },
+  punkt: { stand: 'beta', laden: 'punktum/Punktum-0.7.2.zip', kb: 553 },
   morse: { stand: 'wip', laden: '' },
   dash: { stand: 'beta', laden: 'dashboard/zuhause-dots.zip', kb: 5383 }
 };
@@ -27,7 +27,7 @@ de: {
   cursor: { platform: 'Windows 10 und 11', name: 'Cursor-Sets', line: '14 animierte Sets für Windows.', setsLabel: 'Set wählen', fits: 'Passt zu', all: 'Alle 14 Sets', gifAlt: 'Animation der Zeiger Normal, Link, Beschäftigt und Text', pngAlt: 'Alle 17 Zeiger des Sets auf hellem und dunklem Grund', steps: ['ZIP entpacken.', 'Rechtsklick auf „Installieren.inf“, dann „Installieren“.', 'In den Mauseinstellungen „Übernehmen“.'], facts: [['System', 'Windows 10 und 11'], ['Sets', '14'], ['Zeiger je Set', '17'], ['Lizenz', 'CC BY 4.0']] },
   saver: { platform: 'Mac', name: 'Kaffee Pong', line: 'Screensaver für den Mac.', alt: 'Kurzer Film: Zwei Schläger spielen einen Ball hin und her. Oben die Uhrzeit, in der Mitte der Spielstand, unten eine Kaffeetasse.', steps: ['ZIP entpacken, „Kaffee Pong.saver“ doppelklicken.', 'Installieren bestätigen. Blockiert der Mac: unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.', 'In den Systemeinstellungen unter „Bildschirmschoner“ auswählen.'], facts: [['System', 'macOS 11 oder neuer'], ['Prozessor', 'Intel und Apple-Chip'], ['Version', '1.0'], ['Apple-Prüfung', 'nicht notarisiert']] },
   dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Würfelleiste für den Mac. Für D&amp;D und andere Rollenspiele.', viewsLabel: 'Ansicht wählen', views: ['Eingeklappt', 'Offen'], designsLabel: 'Design wählen', viewAlt: 'Würfelwerk am rechten Bildschirmrand', designAlt: 'Würfelwerk im Design', steps: ['DMG öffnen.', '„Würfelwerk“ in „Programme“ ziehen.', 'Beim ersten Start unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.7.5'], ['Apple-Prüfung', 'nicht notarisiert']] },
-  punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper aus Punkten. Mit Uhr und Wetter.', alt: 'Mac-Bildschirm mit Punktfeld. Darauf eine Kachel mit Datum, Uhrzeit, Sekundenleiste, Akku, Wetter und Systemlast.', looksLabel: 'Vorlage', steps: ['ZIP entpacken, „Punktum“ in „Programme“ ziehen.', 'Doppelklick. Beim ersten Mal öffnet der Mac die App nicht.', 'Unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.6.2, Vorabversion'], ['Apple-Prüfung', 'nicht notarisiert'], ['Wetter', 'Open-Meteo.com']] },
+  punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper aus Punkten. Mit Uhr, Wetter und fünfzehn Szenen.', alt: 'Kurzer Film: Ein Punktfeld weicht der Maus aus, es regnet und schneit, dann wechseln fünfzehn Szenen von der Punkt-Uhr bis zum Kugelpendel.', sceneAlt: 'Kurzer Film der Szene', looksLabel: 'Szene wählen', film: 'Film', steps: ['ZIP öffnen.', '„Punktum“ in „Programme“ ziehen.', 'Beim ersten Start unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.7.2, Vorabversion'], ['Apple-Prüfung', 'nicht notarisiert'], ['Sprache', 'Deutsch'], ['Szenen', 'Punktfeld und fünfzehn weitere'], ['Wetter', 'Open-Meteo.com, CC BY 4.0']] },
   morse: { platform: 'Mac', name: 'Morse', line: 'Mail-App, neu gedacht.', mailAlt: 'Beispielansicht von Morse: Postfächer, Mailliste und eine geöffnete Mail', listLabel: 'Mails', stepsTitle: 'Stand', steps: ['Design steht.', 'Bau läuft an.', 'Freie Fassung geplant.'], facts: [['System', 'macOS'], ['Download', 'noch keiner'], ['KI', 'optional']] },
   dash: { platform: 'Home Assistant · Handy und Tablet', name: 'Zuhause Dots', line: 'Dashboard für Home Assistant. Am Handy und an der Wand.', picsLabel: 'Bild wählen', pics: ['Überblick', 'Am Tablet', 'Am Handy'], shotsLabel: 'Ansicht wählen', shots: ['Grundriss', 'Start', 'Licht', 'Rollos', 'Küche', 'Energie', 'Szene'], shotAlt: 'Ansicht mit Beispieldaten', steps: ['„zuhause-dots-card.js“ nach „config/www“ kopieren.', 'Als Ressource eintragen (JavaScript-Modul).', 'Beispiel für Handy oder Tablet einfügen, eigene Geräte eintragen.'], facts: [['System', 'Home Assistant'], ['Geräte', 'Handy und Tablet'], ['Tablet', 'mit Grundriss in 3D'], ['Version', '0.10.0, Beta'], ['Oberfläche', 'Deutsch'], ['Lizenz', 'MIT']] }
 },
@@ -39,7 +39,7 @@ en: {
   cursor: { platform: 'Windows 10 and 11', name: 'Cursor sets', line: '14 animated sets for Windows.', setsLabel: 'Choose a set', fits: 'Fits', all: 'All 14 sets', gifAlt: 'Animation of the pointers Normal, Link, Busy and Text', pngAlt: 'All 17 pointers of the set on light and dark ground', steps: ['Unpack the ZIP.', 'Right-click “Installieren.inf”, then “Install”.', 'Click “Apply” in the mouse settings.'], facts: [['System', 'Windows 10 and 11'], ['Sets', '14'], ['Pointers per set', '17'], ['License', 'CC BY 4.0']] },
   saver: { platform: 'Mac', name: 'Kaffee Pong', line: 'Screensaver for the Mac.', alt: 'Short clip: two paddles play a ball back and forth. The time on top, the score in the middle, a coffee cup below.', steps: ['Unpack the ZIP, double-click “Kaffee Pong.saver”.', 'Confirm the installation. If the Mac blocks it: choose “Open Anyway” under “Privacy & Security”.', 'Select it in System Settings under “Screen Saver”.'], facts: [['System', 'macOS 11 or later'], ['Processor', 'Intel and Apple silicon'], ['Version', '1.0'], ['Apple check', 'not notarised']] },
   dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Dice bar for the Mac. For D&amp;D and other tabletop RPGs.', viewsLabel: 'Choose a view', views: ['Collapsed', 'Open'], designsLabel: 'Choose a design', viewAlt: 'Würfelwerk at the right edge of the screen', designAlt: 'Würfelwerk in the design', steps: ['Open the DMG.', 'Drag “Würfelwerk” to “Applications”.', 'On first launch choose “Open Anyway” under “Privacy & Security”.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.7.5'], ['Apple check', 'not notarised']] },
-  punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper made of dots. With clock and weather.', alt: 'Mac screen with a dot field. On it a tile with date, time, seconds bar, battery, weather and system load.', looksLabel: 'Preset', steps: ['Unpack the ZIP, drag “Punktum” to “Applications”.', 'Double-click. The first time, the Mac will not open the app.', 'Choose “Open Anyway” under “Privacy & Security”.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.6.2, preview'], ['Apple check', 'not notarised'], ['Weather', 'Open-Meteo.com'], ['Language', 'German']] },
+  punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper made of dots. With clock, weather and fifteen scenes.', alt: 'Short clip: a dot field moves away from the pointer, it rains and snows, then fifteen scenes follow, from a dot clock to Newton’s cradle.', sceneAlt: 'Short clip of the scene', looksLabel: 'Choose a scene', film: 'Film', steps: ['Open the ZIP.', 'Drag “Punktum” to “Applications”.', 'On first launch choose “Open Anyway” under “Privacy & Security”.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.7.2, preview'], ['Apple check', 'not notarised'], ['Language', 'German'], ['Scenes', 'Dot field and fifteen more'], ['Weather', 'Open-Meteo.com, CC BY 4.0']] },
   morse: { platform: 'Mac', name: 'Morse', line: 'A mail app, rethought.', mailAlt: 'Sample view of Morse: mailboxes, mail list and an open mail', listLabel: 'Mails', stepsTitle: 'Status', steps: ['Design settled.', 'Build starting.', 'Free version planned.'], facts: [['System', 'macOS'], ['Download', 'none yet'], ['AI', 'optional']] },
   dash: { platform: 'Home Assistant · phone and tablet', name: 'Zuhause Dots', line: 'Dashboard for Home Assistant. On the phone and on the wall.', picsLabel: 'Choose an image', pics: ['Overview', 'On the tablet', 'On the phone'], shotsLabel: 'Choose a view', shots: ['Floor plan', 'Home', 'Lights', 'Blinds', 'Kitchen', 'Energy', 'Scene'], shotAlt: 'view with sample data', steps: ['Copy “zuhause-dots-card.js” to “config/www”.', 'Add it as a resource (JavaScript module).', 'Paste the sample for phone or tablet, enter your own devices.'], facts: [['System', 'Home Assistant'], ['Devices', 'phone and tablet'], ['Tablet', 'with a 3D floor plan'], ['Version', '0.10.0, beta'], ['Interface', 'German'], ['License', 'MIT']] }
 }
@@ -75,7 +75,7 @@ const firstLang = () => {
   if (m) return m[1];
   return (navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en';
 };
-const S = { lang: firstLang(), open: null, cset: 'chroma', shot: 'ueberblick', wview: 'mac-offen', pkv: 'sand', mail: 0 };
+const S = { lang: firstLang(), open: null, cset: 'chroma', shot: 'ueberblick', wview: 'mac-offen', pkv: 'film', mail: 0 };
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 const still = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -98,14 +98,8 @@ const stages = {
 <div class="pills" role="group" aria-label="${t.designsLabel}" id="ww-designs">${WDESIGNS.map((d) => `<button class="pill" type="button" data-wview="${d[0]}">${d[1]}</button>`).join('')}</div>
 </div>`,
 
-  punkt: (t) => `<div class="shots pkw"><div class="pk" id="pk" role="img" aria-label="${esc(t.alt)}"><canvas id="pk-field"></canvas>
-<div class="pk-bar" aria-hidden="true"><i class="a"></i><i></i><i></i><i></i><i></i><span></span><svg class="pk-sign" viewBox="0 0 18 18">${[3.6, 9, 14.4].map((y, r) => [3.6, 9, 14.4].map((x, c) => `<circle cx="${x}" cy="${y}" r="${r === 2 && c === 2 ? 2.4 : 1.7}" opacity="${r === 2 && c === 2 ? 1 : 0.42}"/>`).join('')).join('')}</svg><i class="bat"></i><i></i><i class="t"></i></div>
-<div class="pk-tile" aria-hidden="true"><div class="pk-date"><i class="pk-pulse"></i><span id="pk-date"></span></div><b class="pk-time" id="pk-time"></b><canvas id="pk-sec"></canvas>
-<div class="pk-vals"><div class="pk-val g"><span>Akku</span><b>84<small>%</small></b><div class="pk-row">${'<i class="on"></i>'.repeat(8)}<i></i><i></i></div></div>
-<div class="pk-val b" id="pk-wetter"><span>Draußen</span><b><svg id="pk-icon" viewBox="0 0 11 11"></svg><span id="pk-grad"></span><small>°C</small></b><em id="pk-wort"></em></div>
-<div class="pk-val l"><span>Systemlast</span><b><span id="pk-last"></span><small>%</small></b><em id="pk-lastw"></em></div></div></div>
-<div class="pk-dock" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><s></s><i></i><i></i></div></div>
-<div class="pills" role="group" aria-label="${t.looksLabel}" id="pk-pick">${Object.keys(PKV).map((k) => `<button class="pill" type="button" data-pkv="${k}">${PKV[k].name}</button>`).join('')}</div></div>`,
+  punkt: (t) => `<div class="shots pkw"><div class="pk-film"><video id="pk-film" width="1280" height="800" muted loop playsinline preload="none"${still.matches ? ' controls' : ''}></video></div>
+<div class="pills" role="group" aria-label="${t.looksLabel}" id="pk-pick">${PSZ.map((x) => `<button class="pill" type="button" data-pkv="${x[0]}">${x[0] === 'film' ? t.film : x[S.lang === 'de' ? 1 : 2]}</button>`).join('')}</div></div>`,
 
   morse: (t) => `<div class="shots mo"><div class="mc" role="group" aria-label="${esc(t.mailAlt)}">
 <div class="mc-head" aria-hidden="true"><span class="mc-brand"><i></i>Mail</span><span class="mc-cmd"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.2"/><path d="m10.2 10.2 3.3 3.3"/></svg>Suchen, springen, befehlen, KI fragen<kbd>⌘K</kbd></span><span class="mc-new">Schreiben</span></div>
@@ -191,7 +185,7 @@ function build() {
 
   paintCursor(); paintWW(); paintMail(); paintShot(); bindPunktum(); paintZahlen();
   onScroll();
-  if (still.matches) { drawField(0); drawPunktum(0); }
+  if (still.matches) drawField(0);
 }
 
 /* ---------- Cursor-Sets: echte Vorschau und Download je Set ---------- */
@@ -295,7 +289,7 @@ document.addEventListener('click', (e) => {
   if (d.cset) { S.cset = d.cset; paintCursor(); return; }
   if (d.shot) { S.shot = d.shot; paintShot(); return; }
   if (d.wview) { S.wview = d.wview; paintWW(); return; }
-  if (d.pkv) { S.pkv = d.pkv; paintPunktum(); return; }
+  if (d.pkv) { S.pkv = d.pkv; paintPunktum(true); return; }
   if (d.mail) { S.mail = +d.mail; mcGelesen.add(S.mail); paintMail(true); return; }
 });
 
@@ -438,76 +432,34 @@ function makeField(cv, host, zone, look) {
 const heroField = makeField(field, hero, () => $('nav').getBoundingClientRect());
 const drawField = (ms, dt) => heroField.draw(ms, dt);
 
-/* Punktum: Vorschau wie am Mac. Feld, Kachel und Vorlagen folgen der App (Version 0.6.2);
-   Abstand und Reichweite sind auf die kleine Fläche umgerechnet. Die Werte sind Beispiele, Uhr und Datum echt. */
-const WELT = {
-  pastell: { bg: '#050505', card: '#141414', ink: '#f1f1f1', mid: '#8b8b8b', off: '#333333', g: '#a8e6b4', b: '#b9cdf5', l: '#cdbff5', rosa: '#f2b8c6' },
-  wald: { bg: '#07110a', card: '#102015', ink: '#eef7d6', mid: '#8ea28e', off: '#24402b', g: '#d4f25e', b: '#b8e0b0', l: '#c8b9bd', rosa: '#e6f3c4' }
-};
-const ICON = {
-  klar: ['.....o.....', '.o.......o.', '...........', '....###....', '...#####...', 'o..#####..o', '...#####...', '....###....', '...........', '.o.......o.', '.....o.....'],
-  nacht: ['...........', '.....###...', '....##.....', '...##......', '...##...o..', '...##......', '...###...#.', '....######.', '.....####..', '...........', '.o.........'],
-  regen: ['....###....', '...#####...', '.#########.', '###########', '###########', '.#########.', '...........', '..o..o..o..', '...........', '.o..o..o...', '...........'],
-  wind: ['...........', '...........', '.......##..', '.........#.', 'oooooooo#..', '...........', 'ooooooooooo', '...........', 'ooooo#.....', '......#....', '....##.....']
-};
-const PKV = {
-  sand: { name: 'Sand', welt: 'pastell', ton: '#f2d39b', abstand: 12, radius: 1.2, versetzt: false, reichweite: 150, kraft: 0.6, rueck: 0.45, modus: 'ausweichen', wetter: 'klar', wort: 'klar', grad: '4' },
-  wald: { name: 'Wald', welt: 'wald', ton: '#d4f25e', abstand: 13, radius: 1.2, versetzt: true, reichweite: 170, kraft: 0.55, rueck: 0.35, modus: 'ausweichen', wetter: 'nacht', wort: 'klare Nacht', grad: '−1' },
-  regenabend: { name: 'Regenabend', welt: 'pastell', ton: '#b9cdf5', abstand: 12, radius: 1.2, versetzt: false, reichweite: 160, kraft: 0.55, rueck: 0.35, modus: 'ausweichen', wetter: 'regen', wort: 'Regen', grad: '6' },
-  lebhaft: { name: 'Lebhaft', welt: 'pastell', ton: '#f2b8c6', abstand: 14, radius: 1.4, versetzt: true, reichweite: 220, kraft: 0.75, rueck: 0.8, modus: 'wirbel', wetter: 'wind', wort: 'windig', grad: '9' }
-};
-const PK_MASS = 0.72; // die Vorschau ist kleiner als ein Bildschirm
-let pkField = null, pkLook = null, pkSek = -1, pkMin = -1, pkLast = -1;
-function bindPunktum() { pkField = makeField($('pk-field'), $('pk'), null, () => pkLook); pkSek = pkMin = pkLast = -1; paintPunktum(); }
-function paintPunktum() {
-  const el = $('pk'); if (!el) return;
-  const v = PKV[S.pkv] || PKV.sand, w = WELT[v.welt];
-  pkLook = { abstand: v.abstand * PK_MASS, radius: Math.max(0.9, v.radius * 0.8), versetzt: v.versetzt, deck: 0.2, wogen: 0.13, reichweite: v.reichweite * 0.6, kraft: v.kraft, feder: 0.02 + v.rueck * 0.14,
-    modus: v.modus, wetter: v.wetter, farbe: v.ton, wetterfarbe: v.wetter === 'nacht' ? w.ink : w.b, welle: v.ton === w.rosa ? w.b : w.rosa };
-  const st = el.style;
-  st.setProperty('--pk-bg', w.bg); st.setProperty('--pk-card', w.card); st.setProperty('--pk-ink', w.ink); st.setProperty('--pk-mid', w.mid); st.setProperty('--pk-off', w.off);
-  st.setProperty('--pk-g', w.g); st.setProperty('--pk-b', w.b); st.setProperty('--pk-l', w.l); st.setProperty('--pk-ton', v.ton);
-  $('pk-grad').textContent = v.grad; $('pk-wort').textContent = v.wort;
-  $('pk-pick').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pkv === S.pkv)));
-  pkSek = -1; paintClock();
+/* Punktum: Film und Einzelfilme der Szenen (Version 0.7.2). Geladen wird ein Film erst, wenn er zu sehen ist oder gewählt wird. */
+const PSZ = [['film'], ['01-punktfeld', 'Punktfeld', 'Dot field'], ['02-punkt-uhr', 'Punkt-Uhr', 'Dot clock'], ['03-punktschrift', 'Punktschrift', 'Dot type'], ['04-jahr-in-punkten', 'Jahr in Punkten', 'Year in dots'],
+  ['05-stroemung', 'Strömung', 'Flow'], ['06-wasser', 'Wasser', 'Water'], ['07-magnet', 'Magnet', 'Magnet'], ['08-relief', 'Relief', 'Relief'], ['09-netz', 'Netz', 'Mesh'], ['10-schwarm', 'Schwarm', 'Swarm'],
+  ['11-zellen', 'Zellen', 'Cells'], ['12-frost', 'Frost', 'Frost'], ['13-atem', 'Atem', 'Breath'], ['14-strand', 'Strand', 'Shore'], ['15-saiten', 'Saiten', 'Strings'], ['16-kugelpendel', 'Kugelpendel', 'Newton’s cradle']];
+let pkIO = null, pkSicht = false;
+function bindPunktum() {
+  const v = $('pk-film'); if (!v) return;
+  if (pkIO) pkIO.disconnect();
+  pkSicht = false; paintPunktum();
+  if (!('IntersectionObserver' in window) || still.matches) return;
+  pkIO = new IntersectionObserver((es) => {
+    pkSicht = es[0].isIntersecting;
+    if (pkSicht) v.play().catch(() => {}); else v.pause();
+  }, { threshold: 0.35 });
+  pkIO.observe(v);
 }
-function paintClock() {
-  const now = new Date(), sek = now.getSeconds(); if (sek === pkSek) return; pkSek = sek;
-  if (now.getMinutes() !== pkMin) {
-    pkMin = now.getMinutes();
-    $('pk-time').textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-    $('pk-date').textContent = now.toLocaleDateString('de-DE', { weekday: 'long' }) + ' · ' + now.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' });
+function paintPunktum(spielen) {
+  const v = $('pk-film'); if (!v) return;
+  const x = PSZ.find((y) => y[0] === S.pkv) || PSZ[0], film = x[0] === 'film';
+  const src = film ? `punktum/vorschau/film${window.innerWidth < 700 ? '-klein' : ''}.mp4` : `punktum/vorschau/szenen/${x[0]}.mp4`;
+  if (v.dataset.src !== src) {
+    v.pause(); v.dataset.src = src;
+    v.poster = film ? 'punktum/vorschau/poster.webp' : `punktum/vorschau/szenen/${x[0]}.jpg`;
+    v.src = src;
   }
-  const v = PKV[S.pkv] || PKV.sand, t = now.getTime() / 1000;
-  /* Systemlast: ruhige Beispielkurve */
-  const last = Math.round(Math.max(3, 24 + 13 * Math.sin(t / 9) + 7 * Math.sin(t / 2.6)));
-  if (last !== pkLast && sek % 2 === 0 || pkLast < 0) { pkLast = last; $('pk-last').textContent = last; $('pk-lastw').textContent = last < 20 ? 'ruhig' : last < 60 ? 'aktiv' : 'hoch'; }
-  /* Wetter-Icon aus Punkten: die mit „o“ funkeln im Sekundentakt */
-  const m = ICON[v.wetter] || ICON.klar; let svg = '';
-  for (let r = 0; r < 11; r++) for (let c = 0; c < 11; c++) { const z = m[r][c]; if (z === '.') continue; svg += `<circle cx="${c + 0.5}" cy="${r + 0.5}" r=".37"${z === 'o' && (r + c % 3 + sek) % 3 === 0 ? ' opacity=".35"' : ''}/>`; }
-  $('pk-icon').innerHTML = svg;
-  /* Sekundenleiste: vier Reihen feiner Punkte, links gefüllt, drei Spalten Schweif */
-  const cv = $('pk-sec'), b = cv.getBoundingClientRect(); if (!b.width) return;
-  const d = Math.min(2, window.devicePixelRatio || 1), u = b.height / 16, W = Math.round(b.width * d), H = Math.round(b.height * d);
-  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-  const cx = cv.getContext('2d'), cs = getComputedStyle($('pk')), ton = v.ton, aus = cs.getPropertyValue('--pk-off').trim() || '#333';
-  cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, b.width, b.height);
-  const cols = Math.floor(b.width / (4 * u)), voll = Math.round(sek / 59 * cols);
-  for (let pass = 0; pass < 3; pass++) {
-    cx.fillStyle = pass === 0 ? aus : ton; cx.globalAlpha = pass === 1 ? 0.5 : 1; cx.beginPath();
-    for (let c = 0; c < cols; c++) {
-      const art = c < voll ? 2 : c < voll + 3 ? 1 : 0; if (art !== pass) continue;
-      const r = (art === 1 ? 0.7 : 0.95) * u;
-      for (let z = 0; z < 4; z++) { const x = (2 + c * 4) * u, y = (2 + z * 4) * u; cx.moveTo(x + r, y); cx.arc(x, y, r, 0, 6.2832); }
-    }
-    cx.fill();
-  }
-  cx.globalAlpha = 1;
-}
-function drawPunktum(ms, dt) {
-  const el = $('pk'); if (!el || !pkField) return;
-  const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
-  paintClock(); pkField.draw(ms, dt);
+  v.setAttribute('aria-label', film ? T.punkt.alt : `${T.punkt.sceneAlt} ${x[S.lang === 'de' ? 1 : 2]}`);
+  $('pk-pick').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pkv === x[0])));
+  if (!still.matches && (spielen || pkSicht)) v.play().catch(() => {});
 }
 
 /* ---------- Bewegung beim Scrollen ---------- */
@@ -573,7 +525,6 @@ function tick(t) {
       if (cur) { cx0 += (tx - cx0) * 0.24; cy0 += (ty - cy0) * 0.24; cur.style.transform = `translate3d(${cx0.toFixed(1)}px,${cy0.toFixed(1)}px,0)`; }
     }
     if (heroOn) drawField(still.matches ? 0 : t, dt);
-    drawPunktum(still.matches ? 0 : t, dt);
   }
   if (!still.matches) raf = requestAnimationFrame(tick);
 }
