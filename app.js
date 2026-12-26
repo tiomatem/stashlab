@@ -27,7 +27,7 @@ de: {
   cursor: { platform: 'Windows 10 und 11', name: 'Cursor-Sets', line: '14 animierte Sets für Windows.', setsLabel: 'Set wählen', fits: 'Passt zu', all: 'Alle 14 Sets', gifAlt: 'Animation der Zeiger Normal, Link, Beschäftigt und Text', pngAlt: 'Alle 17 Zeiger des Sets auf hellem und dunklem Grund', steps: ['ZIP entpacken.', 'Rechtsklick auf „Installieren.inf“, dann „Installieren“.', 'In den Mauseinstellungen „Übernehmen“.'], facts: [['System', 'Windows 10 und 11'], ['Sets', '14'], ['Zeiger je Set', '17'], ['Lizenz', 'CC BY 4.0']] },
   saver: { platform: 'Mac', name: 'Kaffee Pong', line: 'Screensaver für den Mac.', alt: 'Kurzer Film: Zwei Schläger spielen einen Ball hin und her. Oben die Uhrzeit, in der Mitte der Spielstand, unten eine Kaffeetasse.', steps: ['ZIP entpacken, „Kaffee Pong.saver“ doppelklicken.', 'Installieren bestätigen. Blockiert der Mac: unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.', 'In den Systemeinstellungen unter „Bildschirmschoner“ auswählen.'], facts: [['System', 'macOS 11 oder neuer'], ['Prozessor', 'Intel und Apple-Chip'], ['Version', '1.0'], ['Apple-Prüfung', 'nicht notarisiert']] },
   dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Würfelleiste für den Mac. Für D&amp;D und andere Rollenspiele.', viewsLabel: 'Ansicht wählen', views: ['Eingeklappt', 'Offen'], designsLabel: 'Design wählen', viewAlt: 'Würfelwerk am rechten Bildschirmrand', designAlt: 'Würfelwerk im Design', steps: ['DMG öffnen.', '„Würfelwerk“ in „Programme“ ziehen.', 'Beim ersten Start unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.7.5'], ['Apple-Prüfung', 'nicht notarisiert']] },
-  punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper aus Punkten. Mit Uhr, Wetter und fünfzehn Szenen.', alt: 'Kurzer Film: Ein Punktfeld weicht der Maus aus, es regnet und schneit, dann wechseln fünfzehn Szenen von der Punkt-Uhr bis zum Kugelpendel.', sceneAlt: 'Kurzer Film der Szene', looksLabel: 'Szene wählen', film: 'Film', steps: ['ZIP öffnen.', '„Punktum“ in „Programme“ ziehen.', 'Beim ersten Start unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.7.2, Vorabversion'], ['Apple-Prüfung', 'nicht notarisiert'], ['Sprache', 'Deutsch'], ['Szenen', 'Punktfeld und fünfzehn weitere'], ['Wetter', 'Open-Meteo.com, CC BY 4.0']] },
+  punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper aus Punkten. Mit Uhr, Wetter und fünfzehn Szenen.', alt: 'Kurzer Film: Ein Punktfeld weicht der Maus aus, es regnet und schneit, dann wechseln fünfzehn Szenen von der Punkt-Uhr bis zum Kugelpendel.', sceneAlt: 'Kurzer Film der Szene', looksLabel: 'Szene wählen', steps: ['ZIP öffnen.', '„Punktum“ in „Programme“ ziehen.', 'Beim ersten Start unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.7.2, Vorabversion'], ['Apple-Prüfung', 'nicht notarisiert'], ['Sprache', 'Deutsch'], ['Szenen', 'Punktfeld und fünfzehn weitere'], ['Wetter', 'Open-Meteo.com, CC BY 4.0']] },
   morse: { platform: 'Mac', name: 'Morse', line: 'Mail-App, neu gedacht.', mailAlt: 'Beispielansicht von Morse: Postfächer, Mailliste und eine geöffnete Mail', listLabel: 'Mails', stepsTitle: 'Stand', steps: ['Design steht.', 'Bau läuft an.', 'Freie Fassung geplant.'], facts: [['System', 'macOS'], ['Download', 'noch keiner'], ['KI', 'optional']] },
   dash: { platform: 'Home Assistant · Handy und Tablet', name: 'Zuhause Dots', line: 'Dashboard für Home Assistant. Am Handy und an der Wand.', picsLabel: 'Bild wählen', pics: ['Überblick', 'Am Tablet', 'Am Handy'], shotsLabel: 'Ansicht wählen', shots: ['Grundriss', 'Start', 'Licht', 'Rollos', 'Küche', 'Energie', 'Szene'], shotAlt: 'Ansicht mit Beispieldaten', steps: ['„zuhause-dots-card.js“ nach „config/www“ kopieren.', 'Als Ressource eintragen (JavaScript-Modul).', 'Beispiel für Handy oder Tablet einfügen, eigene Geräte eintragen.'], facts: [['System', 'Home Assistant'], ['Geräte', 'Handy und Tablet'], ['Tablet', 'mit Grundriss in 3D'], ['Version', '0.10.0, Beta'], ['Oberfläche', 'Deutsch'], ['Lizenz', 'MIT']] }
 },
@@ -39,7 +39,7 @@ en: {
   cursor: { platform: 'Windows 10 and 11', name: 'Cursor sets', line: '14 animated sets for Windows.', setsLabel: 'Choose a set', fits: 'Fits', all: 'All 14 sets', gifAlt: 'Animation of the pointers Normal, Link, Busy and Text', pngAlt: 'All 17 pointers of the set on light and dark ground', steps: ['Unpack the ZIP.', 'Right-click “Installieren.inf”, then “Install”.', 'Click “Apply” in the mouse settings.'], facts: [['System', 'Windows 10 and 11'], ['Sets', '14'], ['Pointers per set', '17'], ['License', 'CC BY 4.0']] },
   saver: { platform: 'Mac', name: 'Kaffee Pong', line: 'Screensaver for the Mac.', alt: 'Short clip: two paddles play a ball back and forth. The time on top, the score in the middle, a coffee cup below.', steps: ['Unpack the ZIP, double-click “Kaffee Pong.saver”.', 'Confirm the installation. If the Mac blocks it: choose “Open Anyway” under “Privacy & Security”.', 'Select it in System Settings under “Screen Saver”.'], facts: [['System', 'macOS 11 or later'], ['Processor', 'Intel and Apple silicon'], ['Version', '1.0'], ['Apple check', 'not notarised']] },
   dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Dice bar for the Mac. For D&amp;D and other tabletop RPGs.', viewsLabel: 'Choose a view', views: ['Collapsed', 'Open'], designsLabel: 'Choose a design', viewAlt: 'Würfelwerk at the right edge of the screen', designAlt: 'Würfelwerk in the design', steps: ['Open the DMG.', 'Drag “Würfelwerk” to “Applications”.', 'On first launch choose “Open Anyway” under “Privacy & Security”.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.7.5'], ['Apple check', 'not notarised']] },
-  punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper made of dots. With clock, weather and fifteen scenes.', alt: 'Short clip: a dot field moves away from the pointer, it rains and snows, then fifteen scenes follow, from a dot clock to Newton’s cradle.', sceneAlt: 'Short clip of the scene', looksLabel: 'Choose a scene', film: 'Film', steps: ['Open the ZIP.', 'Drag “Punktum” to “Applications”.', 'On first launch choose “Open Anyway” under “Privacy & Security”.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.7.2, preview'], ['Apple check', 'not notarised'], ['Language', 'German'], ['Scenes', 'Dot field and fifteen more'], ['Weather', 'Open-Meteo.com, CC BY 4.0']] },
+  punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper made of dots. With clock, weather and fifteen scenes.', alt: 'Short clip: a dot field moves away from the pointer, it rains and snows, then fifteen scenes follow, from a dot clock to Newton’s cradle.', sceneAlt: 'Short clip of the scene', looksLabel: 'Choose a scene', steps: ['Open the ZIP.', 'Drag “Punktum” to “Applications”.', 'On first launch choose “Open Anyway” under “Privacy & Security”.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.7.2, preview'], ['Apple check', 'not notarised'], ['Language', 'German'], ['Scenes', 'Dot field and fifteen more'], ['Weather', 'Open-Meteo.com, CC BY 4.0']] },
   morse: { platform: 'Mac', name: 'Morse', line: 'A mail app, rethought.', mailAlt: 'Sample view of Morse: mailboxes, mail list and an open mail', listLabel: 'Mails', stepsTitle: 'Status', steps: ['Design settled.', 'Build starting.', 'Free version planned.'], facts: [['System', 'macOS'], ['Download', 'none yet'], ['AI', 'optional']] },
   dash: { platform: 'Home Assistant · phone and tablet', name: 'Zuhause Dots', line: 'Dashboard for Home Assistant. On the phone and on the wall.', picsLabel: 'Choose an image', pics: ['Overview', 'On the tablet', 'On the phone'], shotsLabel: 'Choose a view', shots: ['Floor plan', 'Home', 'Lights', 'Blinds', 'Kitchen', 'Energy', 'Scene'], shotAlt: 'view with sample data', steps: ['Copy “zuhause-dots-card.js” to “config/www”.', 'Add it as a resource (JavaScript module).', 'Paste the sample for phone or tablet, enter your own devices.'], facts: [['System', 'Home Assistant'], ['Devices', 'phone and tablet'], ['Tablet', 'with a 3D floor plan'], ['Version', '0.10.0, beta'], ['Interface', 'German'], ['License', 'MIT']] }
 }
@@ -75,7 +75,7 @@ const firstLang = () => {
   if (m) return m[1];
   return (navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en';
 };
-const S = { lang: firstLang(), open: null, cset: 'chroma', shot: 'ueberblick', wview: 'mac-offen', pkv: 'film', mail: 0 };
+const S = { lang: firstLang(), open: null, cset: 'chroma', shot: 'ueberblick', wview: 'mac-offen', pkv: '', mail: 0 };
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 const still = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -99,7 +99,7 @@ const stages = {
 </div>`,
 
   punkt: (t) => `<div class="shots pkw"><div class="pk-film"><video id="pk-film" width="1280" height="800" muted loop playsinline preload="none"${still.matches ? ' controls' : ''}></video></div>
-<div class="pills" role="group" aria-label="${t.looksLabel}" id="pk-pick">${PSZ.map((x) => `<button class="pill" type="button" data-pkv="${x[0]}">${x[0] === 'film' ? t.film : x[S.lang === 'de' ? 1 : 2]}</button>`).join('')}</div></div>`,
+<div class="pills" role="group" aria-label="${t.looksLabel}" id="pk-pick">${PSZ.map((x) => `<button class="pill" type="button" data-pkv="${x[0]}">${x[S.lang === 'de' ? 1 : 2]}</button>`).join('')}</div></div>`,
 
   morse: (t) => `<div class="shots mo"><div class="mc" role="group" aria-label="${esc(t.mailAlt)}">
 <div class="mc-head" aria-hidden="true"><span class="mc-brand"><i></i>Mail</span><span class="mc-cmd"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.2"/><path d="m10.2 10.2 3.3 3.3"/></svg>Suchen, springen, befehlen, KI fragen<kbd>⌘K</kbd></span><span class="mc-new">Schreiben</span></div>
@@ -289,7 +289,7 @@ document.addEventListener('click', (e) => {
   if (d.cset) { S.cset = d.cset; paintCursor(); return; }
   if (d.shot) { S.shot = d.shot; paintShot(); return; }
   if (d.wview) { S.wview = d.wview; paintWW(); return; }
-  if (d.pkv) { S.pkv = d.pkv; paintPunktum(true); return; }
+  if (d.pkv) { S.pkv = S.pkv === d.pkv ? '' : d.pkv; paintPunktum(true); return; } // noch einmal tippen: zurück zum ganzen Film
   if (d.mail) { S.mail = +d.mail; mcGelesen.add(S.mail); paintMail(true); return; }
 });
 
@@ -432,8 +432,8 @@ function makeField(cv, host, zone, look) {
 const heroField = makeField(field, hero, () => $('nav').getBoundingClientRect());
 const drawField = (ms, dt) => heroField.draw(ms, dt);
 
-/* Punktum: Film und Einzelfilme der Szenen (Version 0.7.2). Geladen wird ein Film erst, wenn er zu sehen ist oder gewählt wird. */
-const PSZ = [['film'], ['01-punktfeld', 'Punktfeld', 'Dot field'], ['02-punkt-uhr', 'Punkt-Uhr', 'Dot clock'], ['03-punktschrift', 'Punktschrift', 'Dot type'], ['04-jahr-in-punkten', 'Jahr in Punkten', 'Year in dots'],
+/* Punktum: ganzer Film als Ausgangszustand, dazu Einzelfilme der Szenen (Version 0.7.2). Geladen wird ein Film erst, wenn er zu sehen ist oder gewählt wird. */
+const PSZ = [['01-punktfeld', 'Punktfeld', 'Dot field'], ['02-punkt-uhr', 'Punkt-Uhr', 'Dot clock'], ['03-punktschrift', 'Punktschrift', 'Dot type'], ['04-jahr-in-punkten', 'Jahr in Punkten', 'Year in dots'],
   ['05-stroemung', 'Strömung', 'Flow'], ['06-wasser', 'Wasser', 'Water'], ['07-magnet', 'Magnet', 'Magnet'], ['08-relief', 'Relief', 'Relief'], ['09-netz', 'Netz', 'Mesh'], ['10-schwarm', 'Schwarm', 'Swarm'],
   ['11-zellen', 'Zellen', 'Cells'], ['12-frost', 'Frost', 'Frost'], ['13-atem', 'Atem', 'Breath'], ['14-strand', 'Strand', 'Shore'], ['15-saiten', 'Saiten', 'Strings'], ['16-kugelpendel', 'Kugelpendel', 'Newton’s cradle']];
 let pkIO = null, pkSicht = false;
@@ -450,7 +450,7 @@ function bindPunktum() {
 }
 function paintPunktum(spielen) {
   const v = $('pk-film'); if (!v) return;
-  const x = PSZ.find((y) => y[0] === S.pkv) || PSZ[0], film = x[0] === 'film';
+  const x = PSZ.find((y) => y[0] === S.pkv), film = !x; // ohne gewählte Szene läuft der ganze Film
   const src = film ? `punktum/vorschau/film${window.innerWidth < 700 ? '-klein' : ''}.mp4` : `punktum/vorschau/szenen/${x[0]}.mp4`;
   if (v.dataset.src !== src) {
     v.pause(); v.dataset.src = src;
@@ -458,7 +458,7 @@ function paintPunktum(spielen) {
     v.src = src;
   }
   v.setAttribute('aria-label', film ? T.punkt.alt : `${T.punkt.sceneAlt} ${x[S.lang === 'de' ? 1 : 2]}`);
-  $('pk-pick').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pkv === x[0])));
+  $('pk-pick').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(!film && b.dataset.pkv === x[0])));
   if (!still.matches && (spielen || pkSicht)) v.play().catch(() => {});
 }
 
