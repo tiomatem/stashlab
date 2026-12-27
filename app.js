@@ -9,13 +9,14 @@ const WERKE = {
   saver: { stand: 'ok', laden: 'saver/Kaffee-Pong-1.0.zip', kb: 41 },
   dice: { stand: 'ok', laden: 'wuerfelwerk/Wuerfelwerk-0.7.5.dmg', kb: 1208 },
   punkt: { stand: 'beta', laden: 'punktum/Punktum-0.7.2.zip', kb: 553 },
+  knips: { stand: 'beta', laden: 'knips/Knips-0.4.0.dmg', kb: 277 },
   morse: { stand: 'wip', laden: '' },
   dash: { stand: 'beta', laden: 'dashboard/zuhause-dots.zip', kb: 5383 }
 };
-const ORDER = ['cursor', 'saver', 'dice', 'punkt', 'morse', 'dash'];
+const ORDER = ['cursor', 'saver', 'dice', 'punkt', 'knips', 'morse', 'dash'];
 /* Geräte-Icons vor der Plattformzeile. Eigene, neutrale Zeichen, keine Markenlogos. */
-const GERAET = { cursor: ['pc'], saver: ['laptop'], dice: ['laptop'], punkt: ['laptop'], morse: ['laptop'], dash: ['handy', 'tablet'] };
-const C = { cursor: '#a8e6b4', saver: '#f2d39b', dice: '#f2b8c6', punkt: '#f5e39a', morse: '#b9cdf5', dash: '#cdbff5' };
+const GERAET = { cursor: ['pc'], saver: ['laptop'], dice: ['laptop'], punkt: ['laptop'], knips: ['laptop'], morse: ['laptop'], dash: ['handy', 'tablet'] };
+const C = { cursor: '#a8e6b4', saver: '#f2d39b', dice: '#f2b8c6', punkt: '#f5e39a', knips: '#f5b9a3', morse: '#b9cdf5', dash: '#cdbff5' };
 const SC = { ok: '#a8e6b4', beta: '#a8e6b4', soon: '#f2d39b', wip: '#cdbff5' };
 
 const COPY = {
@@ -28,6 +29,7 @@ de: {
   saver: { platform: 'Mac', name: 'Kaffee Pong', line: 'Screensaver für den Mac.', alt: 'Kurzer Film: Zwei Schläger spielen einen Ball hin und her. Oben die Uhrzeit, in der Mitte der Spielstand, unten eine Kaffeetasse.', steps: ['ZIP entpacken, „Kaffee Pong.saver“ doppelklicken.', 'Installieren bestätigen. Blockiert der Mac: unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.', 'In den Systemeinstellungen unter „Bildschirmschoner“ auswählen.'], facts: [['System', 'macOS 11 oder neuer'], ['Prozessor', 'Intel und Apple-Chip'], ['Version', '1.0'], ['Apple-Prüfung', 'nicht notarisiert']] },
   dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Würfelleiste für den Mac. Für D&amp;D und andere Rollenspiele.', viewsLabel: 'Ansicht wählen', views: ['Eingeklappt', 'Offen'], designsLabel: 'Design wählen', viewAlt: 'Würfelwerk am rechten Bildschirmrand', designAlt: 'Würfelwerk im Design', steps: ['DMG öffnen.', '„Würfelwerk“ in „Programme“ ziehen.', 'Beim ersten Start unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.7.5'], ['Apple-Prüfung', 'nicht notarisiert']] },
   punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper aus Punkten. Mit Uhr, Wetter und fünfzehn Szenen.', alt: 'Kurzer Film: Ein Punktfeld weicht der Maus aus, es regnet und schneit, dann wechseln fünfzehn Szenen von der Punkt-Uhr bis zum Kugelpendel.', sceneAlt: 'Kurzer Film der Szene', looksLabel: 'Szene wählen', steps: ['ZIP öffnen.', '„Punktum“ in „Programme“ ziehen.', 'Beim ersten Start unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.7.2, Vorabversion'], ['Apple-Prüfung', 'nicht notarisiert'], ['Sprache', 'Deutsch'], ['Szenen', 'Punktfeld und fünfzehn weitere'], ['Wetter', 'Open-Meteo.com, CC BY 4.0']] },
+  knips: { platform: 'Mac', name: 'Knips', line: 'Screenshots mit einem Kürzel. Der Rest passiert in der Notch.', alt: 'Kurzer Film: Ein Kürzel dunkelt den Bildschirm ab, ein Ausschnitt wird gezogen, oben öffnet sich die Notch. Dort bekommt das Bild einen Pfeil und einen Kasten, eine Zeile wird verpixelt, dann liegt es in der Zwischenablage.', steps: ['DMG öffnen.', '„Knips“ in „Programme“ ziehen.', 'Beim ersten Start unter „Datenschutz & Sicherheit“ auf „Dennoch öffnen“.', 'Beim ersten Screenshot die Freigabe „Bildschirmaufnahme“ erteilen und Knips neu starten.'], facts: [['System', 'macOS 14 oder neuer, Apple-Chip'], ['Version', '0.4.0, Vorabversion'], ['Apple-Prüfung', 'nicht notarisiert'], ['Sprache', 'Deutsch'], ['Kürzel', '⌃⌥S, änderbar'], ['Freigabe', 'Bildschirmaufnahme'], ['Werkzeuge', 'Pfeil, Kasten, Zeichnen, Verpixeln, Zuschneiden'], ['Daten', 'Alles bleibt auf dem Mac, keine Verbindung ins Netz']] },
   morse: { platform: 'Mac', name: 'Morse', line: 'Mail-App, neu gedacht.', mailAlt: 'Beispielansicht von Morse: Postfächer, Mailliste und eine geöffnete Mail', listLabel: 'Mails', stepsTitle: 'Stand', steps: ['Design steht.', 'Bau läuft an.', 'Freie Fassung geplant.'], facts: [['System', 'macOS'], ['Download', 'noch keiner'], ['KI', 'optional']] },
   dash: { platform: 'Home Assistant · Handy und Tablet', name: 'Zuhause Dots', line: 'Dashboard für Home Assistant. Am Handy und an der Wand.', picsLabel: 'Bild wählen', pics: ['Überblick', 'Am Tablet', 'Am Handy'], shotsLabel: 'Ansicht wählen', shots: ['Grundriss', 'Start', 'Licht', 'Rollos', 'Küche', 'Energie', 'Szene'], shotAlt: 'Ansicht mit Beispieldaten', steps: ['„zuhause-dots-card.js“ nach „config/www“ kopieren.', 'Als Ressource eintragen (JavaScript-Modul).', 'Beispiel für Handy oder Tablet einfügen, eigene Geräte eintragen.'], facts: [['System', 'Home Assistant'], ['Geräte', 'Handy und Tablet'], ['Tablet', 'mit Grundriss in 3D'], ['Version', '0.10.0, Beta'], ['Oberfläche', 'Deutsch'], ['Lizenz', 'MIT']] }
 },
@@ -40,6 +42,7 @@ en: {
   saver: { platform: 'Mac', name: 'Kaffee Pong', line: 'Screensaver for the Mac.', alt: 'Short clip: two paddles play a ball back and forth. The time on top, the score in the middle, a coffee cup below.', steps: ['Unpack the ZIP, double-click “Kaffee Pong.saver”.', 'Confirm the installation. If the Mac blocks it: choose “Open Anyway” under “Privacy & Security”.', 'Select it in System Settings under “Screen Saver”.'], facts: [['System', 'macOS 11 or later'], ['Processor', 'Intel and Apple silicon'], ['Version', '1.0'], ['Apple check', 'not notarised']] },
   dice: { platform: 'Mac', name: 'Würfelwerk', line: 'Dice bar for the Mac. For D&amp;D and other tabletop RPGs.', viewsLabel: 'Choose a view', views: ['Collapsed', 'Open'], designsLabel: 'Choose a design', viewAlt: 'Würfelwerk at the right edge of the screen', designAlt: 'Würfelwerk in the design', steps: ['Open the DMG.', 'Drag “Würfelwerk” to “Applications”.', 'On first launch choose “Open Anyway” under “Privacy & Security”.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.7.5'], ['Apple check', 'not notarised']] },
   punkt: { platform: 'Mac', name: 'Punktum', line: 'Wallpaper made of dots. With clock, weather and fifteen scenes.', alt: 'Short clip: a dot field moves away from the pointer, it rains and snows, then fifteen scenes follow, from a dot clock to Newton’s cradle.', sceneAlt: 'Short clip of the scene', looksLabel: 'Choose a scene', steps: ['Open the ZIP.', 'Drag “Punktum” to “Applications”.', 'On first launch choose “Open Anyway” under “Privacy & Security”.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.7.2, preview'], ['Apple check', 'not notarised'], ['Language', 'German'], ['Scenes', 'Dot field and fifteen more'], ['Weather', 'Open-Meteo.com, CC BY 4.0']] },
+  knips: { platform: 'Mac', name: 'Knips', line: 'Screenshots with one shortcut. The rest happens in the notch.', alt: 'Short clip: a shortcut dims the screen, an area is selected, and the notch opens at the top. There the image gets an arrow and a box, one line is pixelated, then it is on the clipboard.', steps: ['Open the DMG.', 'Drag “Knips” to “Applications”.', 'On first launch choose “Open Anyway” under “Privacy & Security”.', 'On the first screenshot allow “Screen Recording” and restart Knips.'], facts: [['System', 'macOS 14 or later, Apple silicon'], ['Version', '0.4.0, preview'], ['Apple check', 'not notarised'], ['Language', 'German'], ['Shortcut', '⌃⌥S, can be changed'], ['Permission', 'Screen Recording'], ['Tools', 'Arrow, box, draw, pixelate, crop'], ['Data', 'Everything stays on the Mac, no network connection']] },
   morse: { platform: 'Mac', name: 'Morse', line: 'A mail app, rethought.', mailAlt: 'Sample view of Morse: mailboxes, mail list and an open mail', listLabel: 'Mails', stepsTitle: 'Status', steps: ['Design settled.', 'Build starting.', 'Free version planned.'], facts: [['System', 'macOS'], ['Download', 'none yet'], ['AI', 'optional']] },
   dash: { platform: 'Home Assistant · phone and tablet', name: 'Zuhause Dots', line: 'Dashboard for Home Assistant. On the phone and on the wall.', picsLabel: 'Choose an image', pics: ['Overview', 'On the tablet', 'On the phone'], shotsLabel: 'Choose a view', shots: ['Floor plan', 'Home', 'Lights', 'Blinds', 'Kitchen', 'Energy', 'Scene'], shotAlt: 'view with sample data', steps: ['Copy “zuhause-dots-card.js” to “config/www”.', 'Add it as a resource (JavaScript module).', 'Paste the sample for phone or tablet, enter your own devices.'], facts: [['System', 'Home Assistant'], ['Devices', 'phone and tablet'], ['Tablet', 'with a 3D floor plan'], ['Version', '0.10.0, beta'], ['Interface', 'German'], ['License', 'MIT']] }
 }
@@ -100,6 +103,7 @@ const stages = {
 
   punkt: (t) => `<div class="shots pkw"><div class="pk-film"><video id="pk-film" width="1280" height="800" muted loop playsinline preload="none"${still.matches ? ' controls' : ''}></video></div>
 <div class="pills" role="group" aria-label="${t.looksLabel}" id="pk-pick">${PSZ.map((x) => `<button class="pill" type="button" data-pkv="${x[0]}">${x[S.lang === 'de' ? 1 : 2]}</button>`).join('')}</div></div>`,
+  knips: () => `<div class="shots kn"><div class="pk-film"><video id="kn-film" width="1280" height="800" muted loop playsinline preload="none"${still.matches ? ' controls' : ''}></video></div></div>`,
 
   morse: (t) => `<div class="shots mo"><div class="mc" role="group" aria-label="${esc(t.mailAlt)}">
 <div class="mc-head" aria-hidden="true"><span class="mc-brand"><i></i>Mail</span><span class="mc-cmd"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.2"/><path d="m10.2 10.2 3.3 3.3"/></svg>Suchen, springen, befehlen, KI fragen<kbd>⌘K</kbd></span><span class="mc-new">Schreiben</span></div>
@@ -183,7 +187,7 @@ function build() {
   io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); seen.add(e.target.id); io.unobserve(e.target); } }), { threshold: 0.18 });
   works.forEach((w) => { if (!seen.has(w.id)) io.observe(w.el); });
 
-  paintCursor(); paintWW(); paintMail(); paintShot(); bindPunktum(); paintZahlen();
+  paintCursor(); paintWW(); paintMail(); paintShot(); bindPunktum(); bindKnips(); paintZahlen();
   onScroll();
   if (still.matches) drawField(0);
 }
@@ -460,6 +464,19 @@ function paintPunktum(spielen) {
   v.setAttribute('aria-label', film ? T.punkt.alt : `${T.punkt.sceneAlt} ${x[S.lang === 'de' ? 1 : 2]}`);
   $('pk-pick').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(!film && b.dataset.pkv === x[0])));
   if (!still.matches && (spielen || pkSicht)) v.play().catch(() => {});
+}
+
+/* Knips: ein Film (Version 0.4.0), geladen erst, wenn er zu sehen ist. */
+let knIO = null;
+function bindKnips() {
+  const v = $('kn-film'); if (!v) return;
+  if (knIO) knIO.disconnect();
+  v.poster = 'knips/vorschau/poster.webp';
+  v.src = `knips/vorschau/film${window.innerWidth < 700 ? '-klein' : ''}.mp4`;
+  v.setAttribute('aria-label', T.knips.alt);
+  if (!('IntersectionObserver' in window) || still.matches) return;
+  knIO = new IntersectionObserver((es) => { if (es[0].isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.35 });
+  knIO.observe(v);
 }
 
 /* ---------- Bewegung beim Scrollen ---------- */

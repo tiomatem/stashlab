@@ -182,6 +182,7 @@ a.more{display:inline-flex;align-items:center;text-decoration:none}
 
 /* Punktum: Film der App */
 .shots.pkw{--p:var(--gelb);--pi:#2a2408;align-items:stretch}
+.shots.kn{align-items:stretch}
 .pk-film{border-radius:18px;overflow:hidden;background:#050505;aspect-ratio:16/10}
 .pk-film video{display:block;width:100%;height:100%;object-fit:cover}
 @keyframes pkpuls{50%{transform:scale(.55);opacity:.5}}
